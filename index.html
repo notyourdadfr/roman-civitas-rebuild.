@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.30.1)</title>
+<title>Roman Civitas — Day 3 (v0.30.2)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -492,6 +492,7 @@ function sBuy(sd,q){const cost=EC.seed[sd]*q;if(wal.d<cost||room(sd)<q)return fa
 const legacy={rod:false,stage:0,chronicle:[],contribution:0,storage:{},caught:0,boat:false};
 const work={nelayan:0,petani:0,kayu:0,bahan:0,buruh:0},JN={nelayan:'Nelayan',petani:'Petani',kayu:'Pencari kayu',bahan:'Pengumpul bahan',buruh:'Buruh'},JOB={'Panen gandum':'petani','Petik sayur':'petani','Ambil kayu':'kayu','Ambil air':'bahan','Ambil telur':'bahan','Beri makan ayam':'buruh','Beri makan kambing':'buruh'},PK='rc_progress_v1';
 {let sv=null;try{sv=JSON.parse(localStorage.getItem(PK))}catch(e){}if(sv){for(const k in inv)if(Number.isFinite(sv.inv&&sv.inv[k]))inv[k]=sv.inv[k];for(const k in work)if(Number.isFinite(sv.work&&sv.work[k]))work[k]=sv.work[k];if(Number.isFinite(sv.wal))wal.d=sv.wal;loadEco(sv.eco);if(sv.legacy&&typeof sv.legacy==='object')Object.assign(legacy,sv.legacy);for(const k in CAP)inv[k]=Math.min(inv[k]|0,CAP[k])}}
+if(!legacy.playtestFishingKit){legacy.rod=true;inv.umpan=Math.max(inv.umpan,20);legacy.playtestFishingKit=true;saveP()}
 function saveP(){try{localStorage.setItem(PK,JSON.stringify({inv,work,wal:wal.d,eco,legacy}))}catch(e){}}
 const need=(k,m)=>{if(inv[k]<1)return 'Butuh '+m;inv[k]--;return null};
 const acts=[
@@ -777,7 +778,7 @@ function commit(t){if(t)record(t);saveP();showInv();syncProperty()}
 function closeLegacy(){fishing=null;fishModel.visible=false;rod.visible=false;legacyOpen=false;panel.style.display='none'}
 function modal(title,html){legacyOpen=true;panel.style.display='flex';body.innerHTML='<h2>'+title+'</h2>'+html+'<button id="legacyClose" style="margin-top:14px">Tutup / Batal</button>';body.querySelector('#legacyClose').onclick=closeLegacy;try{document.exitPointerLock()}catch(e){}}
 function btn(id,label,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.disabled=disabled;b.style.cssText='display:block;margin:8px 0;width:100%;padding:12px';b.onclick=fn;body.insertBefore(b,body.lastChild);return b}
-function labelAt(text,x,y,z){const c=document.createElement('canvas');c.width=512;c.height=96;const a=c.getContext('2d');a.fillStyle='#302719';a.fillRect(0,0,512,96);a.fillStyle='#f1d99b';a.font='bold 29px Georgia';a.textAlign='center';a.fillText(text,256,58);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));sp.position.set(x,y,z);sp.scale.set(5, .94,1);scene.add(sp);return sp}
+function labelAt(text,x,y,z){const c=document.createElement('canvas');c.width=1024;c.height=160;const a=c.getContext('2d');a.fillStyle='#513820';a.fillRect(0,0,1024,160);a.strokeStyle='#bd9860';a.lineWidth=12;a.strokeRect(8,8,1008,144);a.fillStyle='#f1d99b';a.font='bold 48px Georgia';a.textAlign='center';a.fillText(text,512,99,960);const tex=new THREE.CanvasTexture(c);const sign=new THREE.Mesh(new THREE.BoxGeometry(5,.78,.12),[mat(0x513820),mat(0x513820),mat(0x513820),mat(0x513820),new THREE.MeshBasicMaterial({map:tex}),new THREE.MeshBasicMaterial({map:tex})]);sign.position.set(x,y,z);sign.rotation.y=-Math.PI/2;scene.add(sign);return sign}
 // Portus Fertilis: visible riverfront, walkable pier and navigation.
 const dz=48;let dx=riverX(dz)-15;while(H(dx,dz)<-.7)dx-=.5;const dy=H(dx,dz);
 const pierEnd=riverX(dz)-2, pierY=Math.max(-.65,dy+.15), pierWidth=3.4;
@@ -790,8 +791,6 @@ box(.25,.35,4.5,0x795637,dx-3,H(dx-3,dz)+2.8,dz);
 labelAt('PORTUS FERTILIS · MANCING',dx-3,H(dx-3,dz)+3.4,dz);
 labelAt('SPOT MANCING',pierEnd-1,pierY+2.1,dz);
 for(const z of [54,62,70]){const x=HX+9;labelAt('PORTUS FERTILIS → TIMUR',x,H(x,z)+2.1,z)}
-const portGuide=document.createElement('div');portGuide.style.cssText='position:fixed;top:26%;right:10px;z-index:8;background:rgba(25,20,12,.78);color:#f1d99b;padding:8px 10px;border-radius:8px;font:12px sans-serif;pointer-events:none;text-align:right';document.body.appendChild(portGuide);
-function updatePortGuide(){const vx=dx-P.x,vz=dz-P.z,d=Math.hypot(vx,vz),angle=Math.atan2(vx,-vz)+yaw;const arrows=['↑','↗','→','↘','↓','↙','←','↖'];const arrow=arrows[(Math.round(angle/(Math.PI/4))+800)%8];portGuide.textContent=d<5?'🎣 Portus Fertilis · dekati dermaga':arrow+' Portus Fertilis · '+Math.round(d)+' m';}
 const rod=new THREE.Group();cam.add(rod);scene.add(cam);rod.position.set(.45,-.55,-.8);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.014,.035,1.5,7),mat(0x79502d));pole.rotation.x=-.8;pole.position.set(0,.45,-.45);rod.add(pole);rod.visible=false;
 const fishModel=new THREE.Group();const fishBody=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),mat(0x829b9c));fishBody.scale.set(1.7,.65,.55);fishModel.add(fishBody);const tail=new THREE.Mesh(new THREE.ConeGeometry(.16,.28,3),mat(0x627b80));tail.rotation.z=-Math.PI/2;tail.position.x=-.4;fishModel.add(tail);const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,6,5),mat(0x181818));eye.position.set(.23,.05,.11);fishModel.add(eye);fishModel.visible=false;rod.add(fishModel);fishModel.position.set(-.2,.3,-.5);
 function startFish(){if(!legacy.rod)return 'Butuh joran dari Lucius';if(inv.umpan<1)return 'Butuh umpan';if(!['ikanK','ikanB','belut'].some(k=>room(k)>0))return 'Belum muat, tas ikan penuh';inv.umpan--;commit();fishing={time:0,score:0,phase:'wait',held:false};rod.visible=true;fishModel.visible=false;modal('Memancing','<p id="fishStatus">Menunggu ikan menggigit...</p><div style="height:18px;background:#594c39;position:relative;border-radius:8px"><div style="position:absolute;left:38%;width:28%;height:100%;background:#779b59"></div><div id="fishMarker" style="position:absolute;width:5px;height:100%;background:white"></div></div><p id="fishProgress">0%</p>');const b=btn('pull','Tarik / tahan',()=>{});b.onpointerdown=e=>{if(fishing){fishing.held=true;b.setPointerCapture(e.pointerId)}};b.onpointerup=b.onpointercancel=()=>{if(fishing)fishing.held=false};return 'Mulai memancing'}
@@ -810,7 +809,18 @@ for(let i=0;i<4;i++){const x=8+i*1.5,z=33,y=H(x,z);const m=new THREE.Mesh(new TH
 acts.push({x:dx-4,z:dz+3,r:2.5,t:'Olah garum',f:()=>{if(inv.ikanK<2)return 'Butuh 2 ikan kecil';if(!room('garum'))return 'Belum muat';inv.ikanK-=2;give('garum',1);return 'Garum dibuat'}});cyl(.45,.85,0xa7653e,dx-4,H(dx-4,dz+3)+.43,dz+3);
 const publicUpgrade=new THREE.Group();scene.add(publicUpgrade);for(let i=0;i<10;i++){const x=dx-8+i*.7,z=dz;box(.68,.12,2,0x9b998e,x,H(x,z)+.05,z,publicUpgrade)}
 const cx=dx-7,cz0=dz+5;labelAt('FORUM · CHRONICLE',cx,H(cx,cz0)+2.2,cz0);acts.push({x:cx,z:cz0,r:3,t:'Catatan warga & pembangunan',f:()=>{modal('Civitas Chronicle','<p>Kontribusi dermaga: '+legacy.contribution+'/100 D</p>');for(const e of legacy.chronicle.slice(-12).reverse()){const p=document.createElement('p');p.textContent=e.t;body.insertBefore(p,body.lastChild)}btn('donate','Sumbang 20 D',()=>{if(wal.d>=20&&legacy.contribution<100){wal.d-=20;legacy.contribution+=20;commit('Kontribusi pembangunan');closeLegacy()}},wal.d<20||legacy.contribution>=100);return ''}});
-const citizenNPC=buildAvatar(Object.assign({},DEF,{tc:2}));scene.add(citizenNPC);function legacyTick(dt){updatePortGuide();fishTick(dt);const phase=(T/40)%1,x=dx-6+Math.sin(phase*Math.PI*2)*2,z=dz+6+Math.cos(phase*Math.PI*2)*2;citizenNPC.position.set(x,H(x,z),z);citizenNPC.rotation.y=phase*Math.PI*2;if(wal.d>=100&&!legacy.chronicle.some(e=>e.t==='100 Denarius pertama'))commit('100 Denarius pertama')}
+const citizenNPC=buildAvatar(Object.assign({},DEF,{g:0,ts:0,tc:2}));scene.add(citizenNPC);
+const npcLegs=[],npcArms=[];
+function npcPivot(parts,x,y){const g=new THREE.Group();g.position.set(x,y,0);citizenNPC.add(g);for(const m of parts){m.position.x-=x;m.position.y-=y;g.add(m)}return g}
+const npcMeshes=citizenNPC.children.filter(m=>m.isMesh);
+for(const side of [-1,1]){npcLegs.push(npcPivot(npcMeshes.filter(m=>m.position.x*side>.05&&m.position.y<.7),side*.14,.65));npcArms.push(npcPivot(npcMeshes.filter(m=>m.position.x*side>.34&&m.position.y>.7&&m.position.y<1.4),side*.45,1.33))}
+const npcRoute=[[dx-7,dz+5],[dx-7,dz+2],[dx-4,dz+2],[dx-7,dz+5]],npcState={i:0,wait:4,phase:0};citizenNPC.position.set(npcRoute[0][0],H(...npcRoute[0]),npcRoute[0][1]);
+function legacyTick(dt){fishTick(dt);let moving=false;const n=npcState,p=citizenNPC.position,nearPlayer=Math.hypot(P.x-p.x,P.z-p.z)<3.5;
+if(nearPlayer){const target=Math.atan2(P.x-p.x,P.z-p.z);citizenNPC.rotation.y+=Math.atan2(Math.sin(target-citizenNPC.rotation.y),Math.cos(target-citizenNPC.rotation.y))*Math.min(1,dt*4)}
+else if(n.wait>0)n.wait-=dt;
+else{const target=npcRoute[(n.i+1)%npcRoute.length],vx=target[0]-p.x,vz=target[1]-p.z,d=Math.hypot(vx,vz);if(d<.15){n.i=(n.i+1)%npcRoute.length;n.wait=n.i===0?12:5}else{const speed=Math.min(d,dt*.85);p.x+=vx/d*speed;p.z+=vz/d*speed;const angle=Math.atan2(vx,vz);citizenNPC.rotation.y+=Math.atan2(Math.sin(angle-citizenNPC.rotation.y),Math.cos(angle-citizenNPC.rotation.y))*Math.min(1,dt*5);moving=true}}
+n.phase+=dt*(moving?7:2);for(let i=0;i<2;i++){const swing=moving?Math.sin(n.phase+i*Math.PI)*.43:0;npcLegs[i].rotation.x+=(swing-npcLegs[i].rotation.x)*Math.min(1,dt*10);const arm=moving?-swing*.7:Math.sin(n.phase+i)*.035;npcArms[i].rotation.x+=(arm-npcArms[i].rotation.x)*Math.min(1,dt*8)}p.y=H(p.x,p.z)+(moving?Math.abs(Math.sin(n.phase))*.035:Math.sin(n.phase)*.008);
+if(wal.d>=100&&!legacy.chronicle.some(e=>e.t==='100 Denarius pertama'))commit('100 Denarius pertama')}
 addEventListener('keydown',e=>{if(e.code==='Escape'&&legacyOpen)closeLegacy()});syncProperty();
 requestAnimationFrame(loop);
 })();

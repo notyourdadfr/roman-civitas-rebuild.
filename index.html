@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.30.5)</title>
+<title>Roman Civitas — Day 3 (v0.30.6)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -68,6 +68,36 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);overflow:hid
 #pick b{display:block;margin-bottom:8px;color:#d9b866}#pick button{display:block;width:100%;margin-top:8px;padding:11px;font:inherit;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px}#pick button:disabled{opacity:.35}#pick button:last-child{background:none;opacity:.7}
 
 #legacyPanel .sbox{box-sizing:border-box;touch-action:pan-y;max-height:85vh}#legacyPanel button{touch-action:manipulation}
+
+/* Mobile-first Civitas interface */
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif}
+h1,h2,.coin{font-family:Georgia,serif}
+#hud,#inv,#menub,#bagb,#runb{background:rgba(25,28,24,.76);border:1px solid #c8ad7355;box-shadow:0 2px 8px #0002}
+#hud{font-size:11px;padding:6px 10px;border-radius:9px}
+#inv{top:calc(env(safe-area-inset-top,0px) + 42px);max-width:calc(100vw - 82px);padding:8px 10px;border-radius:12px}
+.coin{font-size:19px}.chs{gap:5px}.ch{font-size:11px;padding:3px 6px;border-radius:6px}
+#menub,#bagb{width:46px;height:46px;border-radius:12px;color:#e5c98b;display:grid;place-items:center}
+#bagb{top:calc(env(safe-area-inset-top,0px) + 64px)}
+#menub svg,#bagb svg,#civitasMapButton svg{width:23px;height:23px;display:block;pointer-events:none}
+#runb{right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 155px);width:54px;height:54px}
+#act{right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:58px;height:58px}
+#prompt{max-width:calc(100vw - 100px);white-space:normal;text-align:center;font-size:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);padding:9px 12px;border-radius:10px}
+.sbox{background:#24271f;border-color:#b69a6155;border-radius:18px;padding:16px;max-height:85dvh;box-shadow:0 12px 32px #0003}
+.sbox h2{font-size:21px}.sbox h3{color:#e0c68a;opacity:1}.srow{font-size:13px;padding:7px 0;border-bottom:1px solid #ffffff12}
+.sbox button{min-height:38px;border-radius:9px;margin-left:3px;background:#ffffff0e;font-family:inherit}
+.bgrid{gap:7px}.bc{border-radius:9px;padding:10px 4px}.bn{font-size:12px}.bq{font-variant-numeric:tabular-nums}
+#legacyPanel.fishing-ui{padding:10px 12px max(14px,env(safe-area-inset-bottom))!important}
+#legacyPanel.fishing-ui .sbox{background:rgba(23,28,23,.76)!important;padding:12px 14px;border-radius:16px;box-shadow:none}
+#legacyPanel.fishing-ui h2{font-size:17px;margin:0 0 5px}
+#legacyPanel.fishing-ui p{font-size:12px;line-height:1.4;margin:6px 0}
+#legacyPanel.fishing-ui button{margin:6px 0!important;min-height:44px}
+#legacyPanel.fishing-ui #legacyClose{min-height:32px;font-size:11px;padding:5px 10px;background:transparent}
+#legacyPanel.fishing-ui button:not(#legacyClose){background:#bca16b;color:#1d241b;font-weight:700;touch-action:none}
+#fishMarker{border-radius:3px;box-shadow:0 0 4px #fff8}
+body:has(#legacyPanel.fishing-ui[style*="flex"]) #prompt,body:has(#legacyPanel.fishing-ui[style*="flex"]) #act,body:has(#legacyPanel.fishing-ui[style*="flex"]) #runb{visibility:hidden}
+#intro h1::before{content:'◇';display:block;font-size:34px;line-height:1.2;color:#d9b86a}
+@media(max-width:360px){.srow{font-size:12px}.sbox button{padding:7px}.ch{font-size:10px}}
 </style></head><body>
 <div id="c"></div>
 <div id="reg"><div class="rbox"><h1>ROMAN CIVITAS</h1><p>Insula Fertilis · Day 1<br>Siapa pun boleh jadi warga. Tidak perlu izin.</p>
@@ -78,10 +108,10 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);overflow:hid
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2>🎒 Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
-<button id="bagb" aria-label="Tas">🎒</button><button id="menub" aria-label="Menu">☰</button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
+<button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.30</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.30.6</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -776,7 +806,7 @@ const body=panel.firstChild;
 function record(t){if(!Array.isArray(legacy.chronicle))legacy.chronicle=[];legacy.chronicle.push({t,at:NOW()});legacy.chronicle=legacy.chronicle.slice(-80)}
 function commit(t){if(t)record(t);saveP();showInv();syncProperty()}
 function closeLegacy(){floatBob.visible=false;fishingLine.visible=false;fishing=null;fishModel.visible=false;rod.visible=false;legacyOpen=false;panel.style.display='none'}
-function modal(title,html){const fishingUI=['Memancing','Hasil tangkapan','Ikan lepas'].includes(title);panel.style.background=fishingUI?'transparent':'rgba(15,13,9,.88)';panel.style.alignItems=fishingUI?'flex-end':'center';panel.style.padding=fishingUI?'12px 12px max(22px, env(safe-area-inset-bottom))':'14px';panel.style.pointerEvents=fishingUI?'none':'auto';body.style.pointerEvents='auto';body.style.background=fishingUI?'rgba(24,22,16,.66)':'';body.style.maxWidth=fishingUI?'440px':'';body.style.width=fishingUI?'100%':'';legacyOpen=true;panel.style.display='flex';body.innerHTML='<h2>'+title+'</h2>'+html+'<button id="legacyClose" style="margin-top:14px">Tutup / Batal</button>';body.querySelector('#legacyClose').onclick=closeLegacy;try{document.exitPointerLock()}catch(e){}}
+function modal(title,html){const fishingUI=['Memancing','Hasil tangkapan','Ikan lepas'].includes(title);panel.classList.toggle('fishing-ui',fishingUI);panel.style.background=fishingUI?'transparent':'rgba(15,13,9,.88)';panel.style.alignItems=fishingUI?'flex-end':'center';panel.style.padding=fishingUI?'12px 12px max(22px, env(safe-area-inset-bottom))':'14px';panel.style.pointerEvents=fishingUI?'none':'auto';body.style.pointerEvents='auto';body.style.background=fishingUI?'rgba(24,22,16,.66)':'';body.style.maxWidth=fishingUI?'440px':'';body.style.width=fishingUI?'100%':'';legacyOpen=true;panel.style.display='flex';body.innerHTML='<h2>'+title+'</h2>'+html+'<button id="legacyClose" style="margin-top:14px">Tutup / Batal</button>';body.querySelector('#legacyClose').onclick=closeLegacy;try{document.exitPointerLock()}catch(e){}}
 function btn(id,label,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.disabled=disabled;b.style.cssText='display:block;margin:8px 0;width:100%;padding:12px';b.onclick=fn;body.insertBefore(b,body.lastChild);return b}
 function labelAt(text,x,y,z){return new THREE.Group();}
 function unusedLabelAt(text,x,y,z){const c=document.createElement('canvas');c.width=1024;c.height=160;const a=c.getContext('2d');a.fillStyle='#513820';a.fillRect(0,0,1024,160);a.strokeStyle='#bd9860';a.lineWidth=12;a.strokeRect(8,8,1008,144);a.fillStyle='#f1d99b';a.font='bold 48px Georgia';a.textAlign='center';a.fillText(text,512,99,960);const tex=new THREE.CanvasTexture(c);const sign=new THREE.Mesh(new THREE.BoxGeometry(5,.78,.12),[mat(0x513820),mat(0x513820),mat(0x513820),mat(0x513820),new THREE.MeshBasicMaterial({map:tex}),new THREE.MeshBasicMaterial({map:tex})]);sign.position.set(x,y,z);sign.rotation.y=-Math.PI/2;scene.add(sign);return sign}
@@ -792,7 +822,7 @@ box(.25,.35,4.5,0x795637,dx-3,H(dx-3,dz)+2.8,dz);
 labelAt('PORTUS FERTILIS · MANCING',dx-3,H(dx-3,dz)+3.4,dz);
 labelAt('SPOT MANCING',pierEnd-1,pierY+2.1,dz);
 for(const z of [54,62,70]){const x=HX+9;labelAt('PORTUS FERTILIS → TIMUR',x,H(x,z)+2.1,z)}
-const mapButton=document.createElement('button');mapButton.textContent='Peta';mapButton.style.cssText='position:fixed;right:12px;top:32%;z-index:12;background:#29281fdd;color:#e8d4a2;border:1px solid #a48d58;border-radius:10px;padding:10px';document.body.appendChild(mapButton);const mapCanvas=document.createElement('canvas');mapCanvas.width=320;mapCanvas.height=320;mapCanvas.style.cssText='position:fixed;right:12px;top:39%;width:min(76vw,320px);height:auto;z-index:13;border:2px solid #b69a61;border-radius:10px;display:none;pointer-events:none';document.body.appendChild(mapCanvas);const mapBase=document.createElement('canvas');mapBase.width=mapBase.height=320;const mg=mapBase.getContext('2d'),portMapContext=mapCanvas.getContext('2d'),mp=v=>(v+190)/380*320;for(let j=0;j<320;j+=2)for(let i=0;i<320;i+=2){const x=i/320*380-190,z=j/320*380-190,h=H(x,z);mg.fillStyle=h< -1.5?'#568eab':h<-.7?'#c5b58a':h>5?'#77866a':'#8eae64';mg.fillRect(i,j,2,2)}function mapDraw(){if(mapCanvas.style.display==='none')return;portMapContext.drawImage(mapBase,0,0);portMapContext.font='11px sans-serif';for(const [x,z,label] of [[HX,HZ,'Rumah'],[HX+5,HZ+44,'Lucius'],[100,20,'Lahan tani'],[dx,dz,'Mancing'],[4,24,'Lahan warga']]){portMapContext.fillStyle='#523a25';portMapContext.fillRect(mp(x)-3,mp(z)-3,6,6);portMapContext.fillStyle='#172217';portMapContext.fillText(label,mp(x)+5,mp(z)-5)}portMapContext.save();portMapContext.translate(mp(P.x),mp(P.z));portMapContext.rotate(-yaw);portMapContext.fillStyle='#fff';portMapContext.strokeStyle='#202020';portMapContext.beginPath();portMapContext.moveTo(0,-9);portMapContext.lineTo(6,6);portMapContext.lineTo(0,3);portMapContext.lineTo(-6,6);portMapContext.closePath();portMapContext.fill();portMapContext.stroke();portMapContext.restore();portMapContext.fillStyle='#172217';portMapContext.fillText('N ↑',8,15)}mapButton.onclick=()=>{mapCanvas.style.display=mapCanvas.style.display==='none'?'block':'none';mapDraw()};
+const mapButton=document.createElement('button');mapButton.id='civitasMapButton';mapButton.setAttribute('aria-label','Peta');mapButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>';mapButton.style.cssText='position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 118px);width:46px;height:46px;z-index:12;background:#29281fdd;color:#e8d4a2;border:1px solid #a48d58;border-radius:10px;padding:10px';document.body.appendChild(mapButton);const mapCanvas=document.createElement('canvas');mapCanvas.width=320;mapCanvas.height=320;mapCanvas.style.cssText='position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 172px);width:min(76vw,320px);height:auto;z-index:13;border:2px solid #b69a61;border-radius:10px;display:none;pointer-events:none';document.body.appendChild(mapCanvas);const mapBase=document.createElement('canvas');mapBase.width=mapBase.height=320;const mg=mapBase.getContext('2d'),portMapContext=mapCanvas.getContext('2d'),mp=v=>(v+190)/380*320;for(let j=0;j<320;j+=2)for(let i=0;i<320;i+=2){const x=i/320*380-190,z=j/320*380-190,h=H(x,z);mg.fillStyle=h< -1.5?'#568eab':h<-.7?'#c5b58a':h>5?'#77866a':'#8eae64';mg.fillRect(i,j,2,2)}function mapDraw(){if(mapCanvas.style.display==='none')return;portMapContext.drawImage(mapBase,0,0);portMapContext.font='11px sans-serif';for(const [x,z,label] of [[HX,HZ,'Rumah'],[HX+5,HZ+44,'Lucius'],[100,20,'Lahan tani'],[dx,dz,'Mancing'],[4,24,'Lahan warga']]){portMapContext.fillStyle='#523a25';portMapContext.fillRect(mp(x)-3,mp(z)-3,6,6);portMapContext.fillStyle='#172217';portMapContext.fillText(label,mp(x)+5,mp(z)-5)}portMapContext.save();portMapContext.translate(mp(P.x),mp(P.z));portMapContext.rotate(-yaw);portMapContext.fillStyle='#fff';portMapContext.strokeStyle='#202020';portMapContext.beginPath();portMapContext.moveTo(0,-9);portMapContext.lineTo(6,6);portMapContext.lineTo(0,3);portMapContext.lineTo(-6,6);portMapContext.closePath();portMapContext.fill();portMapContext.stroke();portMapContext.restore();portMapContext.fillStyle='#172217';portMapContext.fillText('N ↑',8,15)}mapButton.onclick=()=>{mapCanvas.style.display=mapCanvas.style.display==='none'?'block':'none';mapDraw()};
 const rod=new THREE.Group();cam.add(rod);scene.add(cam);rod.position.set(.45,-.55,-.8);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.014,.035,1.5,7),mat(0x79502d));pole.rotation.x=-.8;pole.position.set(0,.45,-.45);rod.add(pole);rod.visible=false;
 const floatBob=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),mat(0xe54b38));scene.add(floatBob);floatBob.visible=false;const fishingLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xe4e1ce}));scene.add(fishingLine);fishingLine.visible=false;
 const fishModel=new THREE.Group();const fishBody=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),mat(0x829b9c));fishBody.scale.set(1.7,.65,.55);fishModel.add(fishBody);const tail=new THREE.Mesh(new THREE.ConeGeometry(.16,.28,3),mat(0x627b80));tail.rotation.z=-Math.PI/2;tail.position.x=-.4;fishModel.add(tail);const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,6,5),mat(0x181818));eye.position.set(.23,.05,.11);fishModel.add(eye);fishModel.visible=false;rod.add(fishModel);fishModel.position.set(-.2,.3,-.5);

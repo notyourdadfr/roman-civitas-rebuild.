@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.32.6)</title>
+<title>Roman Civitas — Day 3 (v0.32.7)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -104,14 +104,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvw"><canvas id="pv"></canvas><button id="rnd">Acak</button></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span></div>
+<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.32.7</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.32.6</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.32.7</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -536,7 +536,7 @@ PZS.forEach(z=>PXS.forEach(x=>{const i=PLOT.length;PLOT.push([x,z]);const a={x,z
 acts.push({ins:1,x:HX-3.4,z:HZ+.8,r:2.4,t:'Tidur',f:()=>{if(dayF>.5)return 'Belum waktunya tidur';const p=(T/DAYLEN+.4/6.283)%1,q=.35/6.283;T+=((q-p+1)%1)*DAYLEN;return 'Tidur sampai pagi'}});
 const campCook=Object.assign({x:fx,z:fz,r:3.4,t:'Masak sup sayur',f:()=>{if(campT<=0)return 'Butuh api unggun menyala';if(inv.sayur<1||inv.air<1)return 'Butuh sayur dan air';if(room('sup')<1)return 'Belum muat, tas penuh (sup)';inv.sayur--;inv.air--;inv.sup++;return 'Memasak sup sayur'}},{ms:6500,ing:'Memasak sup sayur'});
 function campMenu(){modal('Api unggun','<p>'+(campT>0?'Api menyala · '+Math.ceil(campT)+' detik':'Api padam · membutuhkan 1 kayu')+'</p>');btn('fuel',campT>0?'Tambah 1 kayu · 180 detik':'Nyalakan api · 1 kayu',()=>{if(inv.kayu<1)return;inv.kayu--;campT+=180;commit();campMenu()},inv.kayu<1);if(campT>0){btn('cook','Masak sup · 1 sayur + 1 air',()=>{closeLegacy();begin(campCook)},inv.sayur<1||inv.air<1||room('sup')<1);btn('off','Padamkan api',()=>{campT=0;campMenu()})}}
-acts.push({x:fx,z:fz,r:3.4,t:()=>campT>0?'Api unggun · Masak / tambah kayu':'Nyalakan api unggun',f:()=>{campMenu();return ''}});
+const campAction={x:fx,z:fz,r:3.4,t:()=>campT>0?'Api unggun · Masak / tambah kayu':'Nyalakan api unggun',f:()=>{campMenu();return ''}};for(let i=acts.length-1;i>=0;i--){if(acts[i].x===fx&&acts[i].z===fz)acts.splice(i,1)}acts.push(campAction);
 acts.push({ins:1,x:HX-2.6,z:HZ-2.4,r:2.6,t:'Nyalakan perapian',f:()=>hearthT>0?'Perapian sudah menyala':(need('kayu','kayu')||(hearthT=90,'Perapian dinyalakan'))});
 function hearth(dt){campT=Math.max(0,campT-dt);eggT=Math.max(0,eggT-dt);hearthT=Math.max(0,hearthT-dt);const on=hearthT>0;glow.visible=on;inl.intensity=on?.9+.25*Math.sin(T*13)*Math.sin(T*5):0}
 const invEl=document.getElementById('inv'),prEl=document.getElementById('prompt'),acBtn=document.getElementById('act');
@@ -554,7 +554,7 @@ function updBar(){document.getElementById('pbf').style.width=Math.min(100,curT/c
 function dry(a){const sn=JSON.stringify({inv,eco,w:wal.d,h:hearthT,wk:work});let r;try{r=a.f()}catch(e){r=''}const o=JSON.parse(sn);Object.assign(inv,o.inv);eco.plots=o.eco.plots;eco.prod=o.eco.prod;eco.sat=o.eco.sat;eco.trees=o.eco.trees;eco.rocks=o.eco.rocks;wal.d=o.w;hearthT=o.h;Object.assign(work,o.wk);return /^(Butuh|Belum)/.test(r)?r:null}
 function finishAct(a){msg=a.f();msgT=2;const jb=a.job||JOB[a.t];if(jb&&!/^(Butuh|Belum)/.test(msg))work[jb]++;saveP();showInv();updAll()}
 function begin(a){const ms=a.ms?(typeof a.ms==='function'?a.ms():a.ms):0;if(ms>0){const r=dry(a);if(r){msg=r;msgT=2;return}cur=a;curT=0;curMs=ms;pbar.style.display='block';updBar()}else finishAct(a)}
-function doAct(){if(legacyOpen||cur||pickA||!near||bagOpen||shopE.style.display==='flex')return;navigator.vibrate&&navigator.vibrate(15);if(near.ch&&near.ch()){openPick(near);return}begin(near)}
+function doAct(){if(legacyOpen||cur||pickA||!near||bagOpen||shopE.style.display==='flex')return;navigator.vibrate&&navigator.vibrate(15);if(Math.hypot(P.x-fx,P.z-fz)<campAction.r){campMenu();return}if(near.ch&&near.ch()){openPick(near);return}begin(near)}
 function actTick(dt){if(!cur)return;const d=Math.hypot(P.x-cur.x,P.z-cur.z);if(d>cur.r+.6||bagOpen||shopE.style.display==='flex'){cur=null;pbar.style.display='none';msg='Dibatalkan, terlalu jauh';msgT=1.5;return}
  curT+=dt*1000;if(curT>=curMs){const a=cur;cur=null;pbar.style.display='none';finishAct(a);return}updBar()}
 function openPick(a){pickA=a;const bs=pickE.querySelectorAll('button');bs[0].textContent='🥬 Sayur · benih ×'+inv.benihS+' · '+fmt(EC.crop.S.ms);bs[1].textContent='🌾 Gandum · benih ×'+inv.benihG+' · '+fmt(EC.crop.G.ms);bs[0].disabled=inv.benihS<1;bs[1].disabled=inv.benihG<1;pickE.style.display='block';try{document.exitPointerLock()}catch(e){}if(inv.benihS<1&&inv.benihG<1){msg='Butuh benih (beli dari Lucius)';msgT=2}}
@@ -564,7 +564,7 @@ pickE.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.d
 addEventListener('keydown',e=>{if(!pickA)return;if(e.code==='Digit1'&&inv.benihS>0)choose('S');else if(e.code==='Digit2'&&inv.benihG>0)choose('G');else if(e.code==='Escape')closePick()});
 addEventListener('keydown',e=>{if(e.code==='KeyE')doAct()});
 acBtn.addEventListener('touchstart',e=>{e.stopPropagation();e.preventDefault();doAct()},{passive:false});acBtn.addEventListener('click',doAct);
-function checkNear(dt){actTick(dt);if(pickA&&Math.hypot(P.x-pickA.x,P.z-pickA.z)>pickA.r+.6)closePick();near=null;let b=1e9;for(const a of acts){if(a.ins&&!(Math.abs(P.x-HX)<4.1&&Math.abs(P.z-HZ)<2.6))continue;const d=Math.hypot(P.x-a.x,P.z-a.z);if(d<a.r&&d<b){b=d;near=a}}
+function checkNear(dt){actTick(dt);if(pickA&&Math.hypot(P.x-pickA.x,P.z-pickA.z)>pickA.r+.6)closePick();near=null;let b=1e9;for(const a of acts){if(a.ins&&!(Math.abs(P.x-HX)<4.1&&Math.abs(P.z-HZ)<2.6))continue;const d=Math.hypot(P.x-a.x,P.z-a.z);if(d<a.r&&d<b){b=d;near=a}}if(Math.hypot(P.x-fx,P.z-fz)<campAction.r)near=campAction;
   msgT-=dt;const tx=cur?'':msgT>0?msg:(near?'[E] '+(typeof near.t==='function'?near.t():near.t):'');if(prEl.textContent!==tx)prEl.textContent=tx;prEl.style.display=tx?'block':'none';acBtn.style.display=near&&('ontouchstart' in window)?'block':'none'}
 let T=0,swT=0;
 function anim(dt){T+=dt;swT+=dt;if(swT>(('ontouchstart' in window)?.09:.05)){swT=0;const dw=Math.hypot(P.x-(HX+11),P.z-(HZ+23));wh.visible=dw<120;if(dw<70)sway(T)}dome.position.copy(P);

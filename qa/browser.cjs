@@ -1,1 +1,17 @@
-const {chromium}=require('playwright');const fs=require('fs');(async()=>{const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{const page=await browser.newPage({viewport:{width:393,height:873}});const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto('http://127.0.0.1:8000/playtest.html');await page.waitForFunction(()=>!!window.RCQA,{},{timeout:60000});const results=await page.evaluate(()=>[...RCQA.run(),...RCQA.walkTest()]);await page.screenshot({path:'qa-screen.png'});fs.writeFileSync('qa-report.json',JSON.stringify({results,errors},null,2));if(errors.length||results.some(r=>!r.pass))process.exitCode=1;}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+const {chromium}=require('playwright');
+const fs=require('fs');
+(async()=>{let browser,page;const report={results:[],errors:[],fatal:null};try{
+browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+page=await browser.newPage({viewport:{width:393,height:873},hasTouch:true});
+page.on('pageerror',e=>report.errors.push(String(e)));
+await page.goto('http://127.0.0.1:8000/playtest.html');
+await page.waitForFunction(()=>!!window.RCQA,{},{timeout:60000});
+await page.evaluate(()=>{document.getElementById('intro').style.display='none'});
+report.results=await page.evaluate(()=>[...RCQA.run(),...RCQA.walkTest()]);
+}catch(e){report.fatal=String(e)}finally{
+if(page)try{await page.screenshot({path:'qa-screen.png',timeout:10000})}catch(e){report.errors.push(String(e))}
+fs.writeFileSync('qa-report.json',JSON.stringify(report,null,2));
+console.log(JSON.stringify(report,null,2));
+if(browser)await browser.close();
+if(report.fatal||report.errors.length||report.results.length!==17||report.results.some(r=>!r.pass))process.exitCode=1;
+}})().catch(e=>{console.error(e);process.exitCode=1});

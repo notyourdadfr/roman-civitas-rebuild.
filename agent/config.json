@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "interval_minutes": 30,
+  "target_daily_usd": 0.5,
+  "max_attempts": 3,
+  "repository": "notyourdadfr/roman-civitas-rebuild.",
+  "allowed_game_files": [
+    "playtest.html",
+    "qa/browser.cjs"
+  ],
+  "protected_files": [
+    "index.html"
+  ],
+  "provider": null,
+  "model": null
+}

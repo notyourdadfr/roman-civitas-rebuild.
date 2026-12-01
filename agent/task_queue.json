@@ -1,0 +1,17 @@
+[
+  {
+    "id": "QA-001",
+    "status": "pending",
+    "task": "Verify existing 57 browser scenarios and diagnose failures"
+  },
+  {
+    "id": "QA-002",
+    "status": "pending",
+    "task": "Test homestead reload persistence and inspect visuals"
+  },
+  {
+    "id": "GAME-001",
+    "status": "blocked",
+    "task": "Private livestock after QA passes"
+  }
+]

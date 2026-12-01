@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.32.12)</title>
+<title>Roman Civitas — Day 3 (v0.32.13)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -104,14 +104,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvw"><canvas id="pv"></canvas><button id="rnd">Acak</button></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.32.12</span></div>
+<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.32.13</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.32.12</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.32.13</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -153,7 +153,7 @@ const sunD=new THREE.Mesh(new THREE.SphereGeometry(14,12,8),new THREE.MeshBasicM
 const clouds=[],cmat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,fog:false});
 for(let i=0;i<16;i++){const g=new THREE.Group();for(let j=0;j<4;j++){const m=new THREE.Mesh(new THREE.SphereGeometry(10+R()*8,8,6),cmat);m.scale.y=.45;m.position.set(j*12-18,R()*3,R()*8);g.add(m)}g.position.set((R()-.5)*600,110+R()*40,(R()-.5)*600);scene.add(g);clouds.push(g)}
 const mc={};const mat=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:c}));
-let NS=false;function box(w,h,d,c,x,y,z,p){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=!NS;(p||scene).add(m);return m}
+let NS=false;const staticBoxGeo=new Map();function box(w,h,d,c,x,y,z,p){const key=w+','+h+','+d;let geo=staticBoxGeo.get(key);if(!geo){geo=new THREE.BoxGeometry(w,h,d);staticBoxGeo.set(key,geo)}const m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=!NS;(p||scene).add(m);return m}
 const boxes=[],circles=[];
 const colBox=(x0,x1,z0,z1)=>boxes.push([x0,x1,z0,z1]);
 
@@ -865,7 +865,7 @@ function legacyTick(dt){mapDraw();fishTick(dt);let moving=false;const n=npcState
 if(nearPlayer){const target=Math.atan2(P.x-p.x,P.z-p.z);citizenNPC.rotation.y+=Math.atan2(Math.sin(target-citizenNPC.rotation.y),Math.cos(target-citizenNPC.rotation.y))*Math.min(1,dt*4)}
 else if(n.wait>0)n.wait-=dt;
 else{const target=npcRoute[(n.i+1)%npcRoute.length],vx=target[0]-p.x,vz=target[1]-p.z,d=Math.hypot(vx,vz);if(d<.15){n.i=(n.i+1)%npcRoute.length;n.wait=n.i===0?12:5}else{const speed=Math.min(d,dt*.85);p.x+=vx/d*speed;p.z+=vz/d*speed;const angle=Math.atan2(vx,vz);citizenNPC.rotation.y+=Math.atan2(Math.sin(angle-citizenNPC.rotation.y),Math.cos(angle-citizenNPC.rotation.y))*Math.min(1,dt*5);moving=true}}
-n.phase+=dt*(moving?7:2);for(let i=0;i<2;i++){const swing=moving?Math.sin(n.phase+i*Math.PI)*.43:0;npcLegs[i].rotation.x+=(swing-npcLegs[i].rotation.x)*Math.min(1,dt*10);const arm=moving?-swing*.7:Math.sin(n.phase+i)*.035;npcArms[i].rotation.x+=(arm-npcArms[i].rotation.x)*Math.min(1,dt*8)}p.y=H(p.x,p.z)+(moving?Math.abs(Math.sin(n.phase))*.035:Math.sin(n.phase)*.008);
+citizenNPC.visible=Math.hypot(P.x-p.x,P.z-p.z)<90;if(citizenNPC.visible){n.phase+=dt*(moving?7:2);for(let i=0;i<2;i++){const swing=moving?Math.sin(n.phase+i*Math.PI)*.43:0;npcLegs[i].rotation.x+=(swing-npcLegs[i].rotation.x)*Math.min(1,dt*10);const arm=moving?-swing*.7:Math.sin(n.phase+i)*.035;npcArms[i].rotation.x+=(arm-npcArms[i].rotation.x)*Math.min(1,dt*8)}p.y=H(p.x,p.z)+(moving?Math.abs(Math.sin(n.phase))*.035:Math.sin(n.phase)*.008);}else p.y=H(p.x,p.z);
 if(wal.d>=100&&!legacy.chronicle.some(e=>e.t==='100 Denarius pertama'))commit('100 Denarius pertama')}
 addEventListener('keydown',e=>{if(e.code==='Escape'&&legacyOpen)closeLegacy()});syncProperty();
 requestAnimationFrame(loop);

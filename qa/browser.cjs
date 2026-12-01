@@ -6,8 +6,11 @@ page=await browser.newPage({viewport:{width:393,height:873},hasTouch:true});
 page.on('pageerror',e=>report.errors.push(String(e)));
 await page.goto('http://127.0.0.1:8000/playtest.html');
 await page.waitForFunction(()=>!!window.RCQA,{},{timeout:60000});
-await page.evaluate(()=>{document.getElementById('intro').style.display='none'});
-report.results=await page.evaluate(()=>[...RCQA.run(),...RCQA.walkTest()]);
+await page.locator('#rn').fill('QA Citizen');
+await page.locator('#rgo').click();
+await page.locator('#go').click();
+report.results=await page.evaluate(()=>RCQA.run());
+report.results.push(...await page.evaluate(()=>RCQA.walkTest()));
 }catch(e){report.fatal=String(e)}finally{
 if(page)try{await page.screenshot({path:'qa-screen.png',timeout:10000})}catch(e){report.errors.push(String(e))}
 fs.writeFileSync('qa-report.json',JSON.stringify(report,null,2));

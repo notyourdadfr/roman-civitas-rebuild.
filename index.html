@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.32.5)</title>
+<title>Roman Civitas — Day 3 (v0.32.6)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -111,7 +111,7 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.32.5</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.32.6</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -521,7 +521,7 @@ const acts=[
  {x:HX-16.1,z:HZ+3.4,r:4.5,job:'bahan',t:()=>plab('Ambil telur','ayam'),f:()=>{const q=pTake('ayam','telur');return q<0?'Belum muat, tas penuh (telur)':q?'Mengambil '+q+' telur':'Belum ada telur'}},
  {x:HX+3.5,z:HZ-10,r:4.5,job:'buruh',t:()=>flab('Beri makan kambing','kambing'),f:()=>pFeed('kambing')},
  {x:HX-3.5,z:HZ-10,r:4.5,job:'bahan',t:()=>plab('Perah kambing','kambing'),f:()=>{const q=pTake('kambing','susu');return q<0?'Belum muat, tas penuh (susu)':q?'Mendapat '+q+' susu':'Belum ada susu'}},
- {x:fx,z:fz,r:3.4,t:'Masak sup sayur',f:()=>{if(campT<=0)return 'Butuh api unggun menyala';if(inv.sayur<1||inv.air<1)return 'Butuh sayur dan air';if(room('sup')<1)return 'Belum muat, tas penuh (sup)';inv.sayur--;inv.air--;inv.sup++;return 'Memasak sup sayur'}}];
+];
 [[a=>a.x===spx&&a.z===spz,2500,'Menimba air'],[a=>a.t==='Masak sup sayur',6500,'Memasak sup sayur'],[a=>a.x===HX-14&&a.z===HZ+5,1500,'Memberi makan ayam'],[a=>a.x===HX-16.1,1500,'Mengambil telur'],[a=>a.x===HX+3.5&&a.z===HZ-10,1500,'Memberi makan kambing'],[a=>a.x===HX-3.5&&a.z===HZ-10,2500,'Memerah susu']].forEach(([p,ms,ing])=>{const a=acts.find(p);if(a){a.ms=ms;a.ing=ing}});
 acts.push({x:86,z:32,r:4,t:'Baca papan',f:()=>'Lahan rencana Agricultural Village (belum dibangun)'});
 let eggT=0;
@@ -534,7 +534,9 @@ function plotAct(i,pt){const pl=eco.plots[i],n=NOW();
  const c=EC.crop[pl.t];if(pl.at+c.ms>n)return 'Belum siap, '+fmt(pl.at+c.ms-n)+' lagi';if(room(c.nm)<c.y)return 'Belum muat, tas penuh ('+inv[c.nm]+'/'+CAP[c.nm]+')';inv[c.nm]+=c.y;eco.plots[i]=null;return 'Panen '+c.y+' '+c.nm}
 PZS.forEach(z=>PXS.forEach(x=>{const i=PLOT.length;PLOT.push([x,z]);const a={x,z,r:1.9,job:'petani',pt:null,t:()=>plotLab(i),f:()=>plotAct(i,a.pt),ms:()=>eco.plots[i]?2000:2500,ing:()=>eco.plots[i]?'Memanen':'Menanam '+(a.pt==='G'?'gandum':'sayur'),ch:()=>!eco.plots[i]};acts.push(a)}));
 acts.push({ins:1,x:HX-3.4,z:HZ+.8,r:2.4,t:'Tidur',f:()=>{if(dayF>.5)return 'Belum waktunya tidur';const p=(T/DAYLEN+.4/6.283)%1,q=.35/6.283;T+=((q-p+1)%1)*DAYLEN;return 'Tidur sampai pagi'}});
-acts.push({x:fx,z:fz,r:3.4,t:()=>campT>0?'Api unggun · '+Math.ceil(campT)+' detik':'Nyalakan api unggun',f:()=>{modal('Api unggun','<p>'+ (campT>0?'Api menyala':'Api padam')+'</p>');btn('fuel','Tambah 1 kayu · 180 detik',()=>{if(inv.kayu>0){inv.kayu--;campT+=180;commit();closeLegacy()}},inv.kayu<1);btn('off','Padamkan api',()=>{campT=0;closeLegacy()},campT<=0);return ''}});
+const campCook=Object.assign({x:fx,z:fz,r:3.4,t:'Masak sup sayur',f:()=>{if(campT<=0)return 'Butuh api unggun menyala';if(inv.sayur<1||inv.air<1)return 'Butuh sayur dan air';if(room('sup')<1)return 'Belum muat, tas penuh (sup)';inv.sayur--;inv.air--;inv.sup++;return 'Memasak sup sayur'}},{ms:6500,ing:'Memasak sup sayur'});
+function campMenu(){modal('Api unggun','<p>'+(campT>0?'Api menyala · '+Math.ceil(campT)+' detik':'Api padam · membutuhkan 1 kayu')+'</p>');btn('fuel',campT>0?'Tambah 1 kayu · 180 detik':'Nyalakan api · 1 kayu',()=>{if(inv.kayu<1)return;inv.kayu--;campT+=180;commit();campMenu()},inv.kayu<1);if(campT>0){btn('cook','Masak sup · 1 sayur + 1 air',()=>{closeLegacy();begin(campCook)},inv.sayur<1||inv.air<1||room('sup')<1);btn('off','Padamkan api',()=>{campT=0;campMenu()})}}
+acts.push({x:fx,z:fz,r:3.4,t:()=>campT>0?'Api unggun · Masak / tambah kayu':'Nyalakan api unggun',f:()=>{campMenu();return ''}});
 acts.push({ins:1,x:HX-2.6,z:HZ-2.4,r:2.6,t:'Nyalakan perapian',f:()=>hearthT>0?'Perapian sudah menyala':(need('kayu','kayu')||(hearthT=90,'Perapian dinyalakan'))});
 function hearth(dt){campT=Math.max(0,campT-dt);eggT=Math.max(0,eggT-dt);hearthT=Math.max(0,hearthT-dt);const on=hearthT>0;glow.visible=on;inl.intensity=on?.9+.25*Math.sin(T*13)*Math.sin(T*5):0}
 const invEl=document.getElementById('inv'),prEl=document.getElementById('prompt'),acBtn=document.getElementById('act');

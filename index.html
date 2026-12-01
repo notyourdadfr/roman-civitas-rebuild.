@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.31.3)</title>
+<title>Roman Civitas — Day 3 (v0.32.0)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -111,7 +111,7 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.31.3</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.32.0</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -484,11 +484,12 @@ const EC={crop:{S:{nm:'sayur',seed:'benihS',ms:120000,y:2},G:{nm:'gandum',seed:'
  price:{sayur:6,gandum:3,telur:8,susu:13,kayu:3,sup:12,ikanK:4,ikanB:16,belut:22,garum:20},seed:{benihS:3,benihG:2,umpan:1},
  ayam:{period:90000,cap:6},kambing:{period:150000,cap:4},kayu:{period:30000,cap:5},feed:240000,feedMax:3,satStep:.05,satMin:.5,satDecay:20000};
 const wal={d:0},NOW=()=>Date.now();
-const CAP={air:6,gandum:30,sayur:20,telur:12,susu:6,kayu:10,sup:6,benihS:20,benihG:20,ikanK:20,ikanB:10,belut:6,umpan:30,garum:10,batu:20};
+const CAP={air:6,gandum:30,sayur:20,telur:12,susu:6,kayu:30,sup:6,benihS:20,benihG:20,ikanK:20,ikanB:10,belut:6,umpan:30,garum:10,batu:30};
 const room=k=>Math.max(0,CAP[k]-(inv[k]|0)),give=(k,q)=>{const a=Math.min(q,room(k));inv[k]+=a;return a};
-const eco={trees:Array.from({length:8},()=>({l:3,at:0})),plots:[null,null,null,null,null,null],prod:{ayam:{tick:NOW(),fed:0,stock:0},kambing:{tick:NOW(),fed:0,stock:0},kayu:{tick:NOW(),fed:1e15,stock:3}},sat:{}};
+const eco={trees:Array.from({length:120},(_,i)=>({l:i<8?3:3+i%3,at:0})),rocks:Array.from({length:80},(_,i)=>({l:3+i%4,at:0})),plots:[null,null,null,null,null,null],prod:{ayam:{tick:NOW(),fed:0,stock:0},kambing:{tick:NOW(),fed:0,stock:0},kayu:{tick:NOW(),fed:1e15,stock:3}},sat:{}};
 function loadEco(e){if(!e)return;try{
- if(Array.isArray(e.trees))e.trees.slice(0,8).forEach((t,i)=>{if(t&&Number.isFinite(t.l)&&Number.isFinite(t.at))eco.trees[i]={l:Math.max(0,Math.min(3,t.l|0)),at:t.at}});
+ if(Array.isArray(e.trees))e.trees.slice(0,120).forEach((t,i)=>{if(t&&Number.isFinite(t.l)&&Number.isFinite(t.at))eco.trees[i]={l:Math.max(0,Math.min(i<8?3:3+i%3,t.l|0)),at:t.at}});
+ if(Array.isArray(e.rocks))e.rocks.slice(0,80).forEach((t,i)=>{if(t&&Number.isFinite(t.l)&&Number.isFinite(t.at))eco.rocks[i]={l:Math.max(0,Math.min(3+i%4,t.l|0)),at:t.at}});
  if(Array.isArray(e.plots))e.plots.slice(0,6).forEach((p,i)=>{eco.plots[i]=p&&EC.crop[p.t]&&Number.isFinite(p.at)?{t:p.t,at:p.at}:null});
  for(const k of ['ayam','kambing','kayu']){const q=e.prod&&e.prod[k];if(q&&Number.isFinite(q.tick)&&Number.isFinite(q.fed)&&Number.isFinite(q.stock))eco.prod[k]={tick:q.tick,fed:q.fed,stock:Math.max(0,Math.min(EC[k].cap,q.stock|0))}}
  if(e.sat)for(const k in EC.price){const q=e.sat[k];if(q&&Number.isFinite(q.v)&&Number.isFinite(q.t))eco.sat[k]={v:q.v,t:q.t}}}catch(x){}}
@@ -543,7 +544,7 @@ let cur=null,curT=0,curMs=0,pickA=null;
 const pbar=document.createElement('div');pbar.id='pbar';pbar.innerHTML='<span id="pbl"></span><div><u id="pbf"></u></div>';document.body.appendChild(pbar);
 const pickE=document.createElement('div');pickE.id='pick';pickE.innerHTML='<b>Tanam apa?</b><button data-t="S"></button><button data-t="G"></button><button data-t="">Batal</button>';document.body.appendChild(pickE);
 function updBar(){document.getElementById('pbf').style.width=Math.min(100,curT/curMs*100)+'%';const g=cur.ing;document.getElementById('pbl').textContent=(typeof g==='function'?g():g||'Bekerja')+'… '+Math.max(0,(curMs-curT)/1000).toFixed(1)+' dtk'}
-function dry(a){const sn=JSON.stringify({inv,eco,w:wal.d,h:hearthT,wk:work});let r;try{r=a.f()}catch(e){r=''}const o=JSON.parse(sn);Object.assign(inv,o.inv);eco.plots=o.eco.plots;eco.prod=o.eco.prod;eco.sat=o.eco.sat;eco.trees=o.eco.trees;wal.d=o.w;hearthT=o.h;Object.assign(work,o.wk);return /^(Butuh|Belum)/.test(r)?r:null}
+function dry(a){const sn=JSON.stringify({inv,eco,w:wal.d,h:hearthT,wk:work});let r;try{r=a.f()}catch(e){r=''}const o=JSON.parse(sn);Object.assign(inv,o.inv);eco.plots=o.eco.plots;eco.prod=o.eco.prod;eco.sat=o.eco.sat;eco.trees=o.eco.trees;eco.rocks=o.eco.rocks;wal.d=o.w;hearthT=o.h;Object.assign(work,o.wk);return /^(Butuh|Belum)/.test(r)?r:null}
 function finishAct(a){msg=a.f();msgT=2;const jb=a.job||JOB[a.t];if(jb&&!/^(Butuh|Belum)/.test(msg))work[jb]++;saveP();showInv();updAll()}
 function begin(a){const ms=a.ms?(typeof a.ms==='function'?a.ms():a.ms):0;if(ms>0){const r=dry(a);if(r){msg=r;msgT=2;return}cur=a;curT=0;curMs=ms;pbar.style.display='block';updBar()}else finishAct(a)}
 function doAct(){if(legacyOpen||cur||pickA||!near||bagOpen||shopE.style.display==='flex')return;navigator.vibrate&&navigator.vibrate(15);if(near.ch&&near.ch()){openPick(near);return}begin(near)}
@@ -702,14 +703,16 @@ const PL=[];let updPlot;{const gs=new THREE.BoxGeometry(2.3,.22,2.3),gf=new THRE
 
 }
 // ===== Pohon tebang di lahan rencana Agricultural Village (angka uji) =====
-EC.tree={y:3,ms:240000};
+EC.tree={y:3,ms:300000};
 const TRP=[];[106,110,114,118].forEach(x=>[25,29.5].forEach(z=>TRP.push([x+(R()-.5)*1.2,z+(R()-.5)*1.2])));
+for(let i=0;i<112;i++){const x=68+(i%14)*5.8,z=-65+Math.floor(i/14)*5.8;TRP.push([x,z])}
+const treeGeo={st:new THREE.CylinderGeometry(.34,.42,.5,7),tk:new THREE.CylinderGeometry(.26,.34,2.4,7),cn:new THREE.SphereGeometry(1.5,8,6)};
 const TR=TRP.map(([x,z])=>{const g=new THREE.Group();g.position.set(x,H(x,z),z);
- const st=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.5,7),mat(0x6b5236));st.position.y=.25;st.castShadow=true;g.add(st);
- const top=new THREE.Group();g.add(top);const tk=new THREE.Mesh(new THREE.CylinderGeometry(.26,.34,2.4,7),mat(0x6b5236));tk.position.y=1.7;tk.castShadow=true;top.add(tk);
- const cn=new THREE.Mesh(new THREE.SphereGeometry(1.5,8,6),mat(0x5f8a3a));cn.position.y=3.5;cn.scale.set(1,.9,1);cn.castShadow=true;top.add(cn);
+ const st=new THREE.Mesh(treeGeo.st,mat(0x6b5236));st.position.y=.25;st.castShadow=true;g.add(st);
+ const top=new THREE.Group();g.add(top);const tk=new THREE.Mesh(treeGeo.tk,mat(0x6b5236));tk.position.y=1.7;tk.castShadow=true;top.add(tk);
+ const cn=new THREE.Mesh(treeGeo.cn,mat(0x5f8a3a));cn.position.y=3.5;cn.scale.set(1,.9,1);cn.castShadow=true;top.add(cn);
  scene.add(g);circles.push([x,z,.55]);return{top}});
-const trU=i=>{const s=eco.trees[i];if(s.l===0&&NOW()>=s.at+EC.tree.ms)s.l=EC.tree.y;return s};
+const trU=i=>{const s=eco.trees[i];if(s.l===0&&NOW()>=s.at+EC.tree.ms)s.l=i<8?3:3+i%3;return s};
 TRP.forEach(([x,z],i)=>acts.push({x,z,r:2.6,job:'kayu',ms:4000,ing:'Menebang pohon',
  t:()=>{const s=trU(i);if(s.l>0)return 'Tebang pohon ('+s.l+' kayu tersisa)';const n=NOW();return 'Pohon muda tumbuh '+Math.floor((n-s.at)/EC.tree.ms*100)+'% · '+fmt(s.at+EC.tree.ms-n)},
  f:()=>{const s=trU(i);if(s.l<1)return 'Belum tumbuh, '+fmt(s.at+EC.tree.ms-NOW())+' lagi';if(room('kayu')<1)return 'Belum muat, tas penuh (kayu '+inv.kayu+'/'+CAP.kayu+')';s.l--;inv.kayu++;let m='Menebang, dapat 1 kayu ('+inv.kayu+'/'+CAP.kayu+')';if(s.l===0){s.at=NOW();m+='. Pohon tumbang, tumbuh lagi '+fmt(EC.tree.ms)}return m}}));
@@ -723,7 +726,7 @@ const updAll=()=>{for(let i=0;i<PL.length;i++)updPlot(i);updTrees()};updAll();se
 const shopE=document.getElementById('shop'),shopL=document.getElementById('sl'),shopW=document.getElementById('sw'),LBL={sayur:'Sayur',gandum:'Gandum',telur:'Telur',susu:'Susu',kayu:'Kayu',sup:'Sup',benihS:'Benih sayur',benihG:'Benih gandum'};
 function renderShop(){shopW.textContent='Denarius: '+wal.d;let h='<h3>Jual hasil</h3>';
  for(const it of Object.keys(EC.price)){const q=inv[it]|0,d=q<1?' disabled':'';h+='<div class="srow"><span>'+(NM[it]||it)+' ×'+q+' <i>@'+sPrice(it)+'</i></span><span><button data-s="'+it+'" data-q="1"'+d+'>Jual 1</button><button data-s="'+it+'" data-q="999"'+d+'>Semua</button></span></div>'}
- h+='<h3>Beli benih & umpan</h3>';for(const sd of Object.keys(EC.seed)){const c=EC.seed[sd];h+='<div class="srow"><span>'+(NM[sd]||sd)+' ×'+inv[sd]+'/'+CAP[sd]+' <i>@'+c+'</i></span><span><button data-b="'+sd+'" data-q="1"'+(wal.d<c||room(sd)<1?' disabled':'')+'>+1</button><button data-b="'+sd+'" data-q="5"'+(wal.d<c*5||room(sd)<5?' disabled':'')+'>+5</button></span></div>'}
+ h+='<h3>Beli benih, umpan & material</h3>';for(const sd of Object.keys(EC.seed)){const c=EC.seed[sd];h+='<div class="srow"><span>'+(NM[sd]||sd)+' ×'+inv[sd]+'/'+CAP[sd]+' <i>@'+c+'</i></span><span><button data-b="'+sd+'" data-q="1"'+(wal.d<c||room(sd)<1?' disabled':'')+'>+1</button><button data-b="'+sd+'" data-q="5"'+(wal.d<c*5||room(sd)<5?' disabled':'')+'>+5</button></span></div>'}
  h+='<h3>Peralatan</h3><button data-rod="1"'+(legacy.rod||wal.d<25?' disabled':'')+'>'+(legacy.rod?'Joran dimiliki':'Beli joran · 25 D')+'</button>';shopL.innerHTML=h}
 function openShop(){renderShop();shopE.style.display='flex';try{document.exitPointerLock()}catch(e){}}
 shopL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.rod){if(!legacy.rod&&wal.d>=25){wal.d-=25;legacy.rod=true;record("Membeli joran pertama")}}else if(b.dataset.s)sSell(b.dataset.s,+b.dataset.q);else if(b.dataset.b)sBuy(b.dataset.b,+b.dataset.q);saveP();showInv();renderShop()});
@@ -822,7 +825,10 @@ function syncProperty(){foundation.visible=legacy.stage>=2;walls.visible=legacy.
 function property(){const names=['Tanah tersedia','Tanah milik warga','Fondasi selesai','Dinding selesai','Rumah pribadi'];modal('Properti · '+names[legacy.stage],'<p>Saldo: '+wal.d+' D</p><p>PF-001 · '+(legacy.stage?'Milik warga lokal':'Belum dimiliki')+'</p>');const costs=[[150,0,0],[30,0,5],[40,6,4],[40,8,0]];if(legacy.stage<4){const c=costs[legacy.stage];btn('build',['Beli tanah','Bangun fondasi','Bangun dinding','Pasang atap'][legacy.stage]+' · '+c[0]+' D / '+c[1]+' kayu / '+c[2]+' batu',()=>{if(wal.d<c[0]||inv.kayu<c[1]||inv.batu<c[2])return;wal.d-=c[0];inv.kayu-=c[1];inv.batu-=c[2];legacy.stage++;commit(names[legacy.stage]);property()},wal.d<c[0]||inv.kayu<c[1]||inv.batu<c[2]);if(legacy.stage===0)btn('ready','Beli rumah jadi · 500 D',()=>{if(wal.d<500)return;wal.d-=500;legacy.stage=4;commit('Membeli rumah');property()},wal.d<500)}else{btn('deed','Sertifikat kepemilikan',()=>{modal('TABULA POSSESSIONIS','<p>Property ID: PF-001</p><p>Rumah pribadi · Insula Fertilis</p>');const n=document.createElement('p');n.textContent='Pemilik: '+(cz?cz.name:'Warga');body.insertBefore(n,body.lastChild)});btn('sleep','Tidur sampai pagi',()=>{const p=(T/DAYLEN+.4/6.283)%1,q=.35/6.283;T+=((q-p+1)%1)*DAYLEN;closeLegacy()});btn('storage','Peti pribadi',storage)}}
 function storage(){modal('Peti pribadi','<p>Simpan atau ambil barang, kapasitas 30 per jenis.</p>');for(const k of Object.keys(inv)){const q=legacy.storage[k]||0;if(!q&&!inv[k])continue;btn(k,'Simpan '+NM[k]+' ('+inv[k]+' / peti '+q+')',()=>{if(inv[k]&&q<30){inv[k]--;legacy.storage[k]=q+1;commit();storage()}},!inv[k]||q>=30);btn(k+'out','Ambil '+NM[k],()=>{if(q&&room(k)){legacy.storage[k]=q-1;give(k,1);commit();storage()}},!q||!room(k))}}
 acts.push({x:px,z:pz+4,r:3,t:'Kelola properti pribadi',f:()=>{property();return ''}});
-for(let i=0;i<4;i++){const x=8+i*1.5,z=33,y=H(x,z);const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.45,0),mat(0x89877d));m.position.set(x,y+.2,z);scene.add(m);acts.push({x,z,r:1.6,t:'Kumpulkan batu',ms:2200,ing:'Mengumpulkan batu',f:()=>room('batu')?(give('batu',1),'Mengambil batu'):'Belum muat'})}
+const rockGeo=new THREE.DodecahedronGeometry(.65,0),rockMat=mat(0x89877d),rockMeshes=[];
+function rockStock(i){const s=eco.rocks[i];if(s.l===0&&NOW()>=s.at+300000)s.l=3+i%4;return s}
+for(let i=0;i<80;i++){const x=i<4?8+i*1.5:-135+((i-4)%10)*5,z=i<4?33:65+Math.floor((i-4)/10)*5,y=H(x,z);const m=new THREE.Mesh(rockGeo,rockMat);m.position.set(x,y+.25,z);m.rotation.y=i*2.4;scene.add(m);rockMeshes.push(m);acts.push({x,z,r:2.1,job:'bahan',t:()=>{const s=rockStock(i);return s.l?'Kumpulkan batu ('+s.l+' tersisa)':'Batu pulih '+fmt(s.at+300000-NOW())},ms:2200,ing:'Mengumpulkan batu',f:()=>{const s=rockStock(i);if(!s.l)return 'Belum pulih';if(!room('batu'))return 'Belum muat';give('batu',1);if(--s.l===0)s.at=NOW();return 'Mengambil batu'}})}
+function refreshRocks(){for(let i=0;i<rockMeshes.length;i++){const s=rockStock(i);rockMeshes[i].scale.setScalar(s.l?.65+.35*s.l/(3+i%4):.18)}}refreshRocks();setInterval(refreshRocks,1000);
 acts.push({x:dx-4,z:dz+3,r:2.5,t:'Olah garum',f:()=>{if(inv.ikanK<2)return 'Butuh 2 ikan kecil';if(!room('garum'))return 'Belum muat';inv.ikanK-=2;give('garum',1);return 'Garum dibuat'}});cyl(.45,.85,0xa7653e,dx-4,H(dx-4,dz+3)+.43,dz+3);
 const publicUpgrade=new THREE.Group();scene.add(publicUpgrade);for(let i=0;i<10;i++){const x=dx-8+i*.7,z=dz;box(.68,.12,2,0x9b998e,x,H(x,z)+.05,z,publicUpgrade)}
 const cx=dx-7,cz0=dz+5;labelAt('FORUM · CHRONICLE',cx,H(cx,cz0)+2.2,cz0);acts.push({x:cx,z:cz0,r:3,t:'Catatan warga & pembangunan',f:()=>{modal('Civitas Chronicle','<p>Kontribusi dermaga: '+legacy.contribution+'/100 D</p>');for(const e of legacy.chronicle.slice(-12).reverse()){const p=document.createElement('p');p.textContent=e.t;body.insertBefore(p,body.lastChild)}btn('donate','Sumbang 20 D',()=>{if(wal.d>=20&&legacy.contribution<100){wal.d-=20;legacy.contribution+=20;commit('Kontribusi pembangunan');closeLegacy()}},wal.d<20||legacy.contribution>=100);return ''}});

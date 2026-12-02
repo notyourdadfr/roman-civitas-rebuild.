@@ -34,6 +34,7 @@ report.results.push(...await page.evaluate(()=>RCQA.industryTest()));
 report.results.push(...await page.evaluate(()=>RCQA.industryStabilityTest()));
 report.results.push(...await page.evaluate(()=>RCQA.visualTest()));
 report.results.push(...await page.evaluate(()=>RCQA.environmentTest()));
+report.results.push(...await page.evaluate(()=>RCQA.rebuildTest()));
 report.performance=await page.evaluate(()=>new Promise(resolve=>{const times=[];let last;function frame(t){if(last!==undefined)times.push(t-last);last=t;if(times.length<90)requestAnimationFrame(frame);else{const sorted=[...times].sort((a,b)=>a-b);resolve({samples:times.length,meanFrameMs:times.reduce((a,b)=>a+b,0)/times.length,p95FrameMs:sorted[Math.floor(sorted.length*.95)],viewport:[innerWidth,innerHeight],hud:document.getElementById('fps')?.textContent||''})}}requestAnimationFrame(frame)}));
 await page.screenshot({path:'qa-screen.png',timeout:10000});
 }catch(e){report.fatal=String(e)}finally{
@@ -41,5 +42,5 @@ if(page)try{await page.screenshot({path:'qa-screen.png',timeout:10000})}catch(e)
 fs.writeFileSync('qa-report.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
 if(browser)await browser.close();
-if(report.fatal||report.errors.length||report.results.length!==188||report.results.some(r=>!r.pass))process.exitCode=1;
+if(report.fatal||report.errors.length||report.results.length!==191||report.results.some(r=>!r.pass))process.exitCode=1;
 }})().catch(e=>{console.error(e);process.exitCode=1});

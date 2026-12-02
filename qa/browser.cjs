@@ -21,6 +21,8 @@ report.results.push(...await page.evaluate(()=>RCQA.landscapeTest()));
 report.results.push(...await page.evaluate(()=>RCQA.interiorTest()));
 report.results.push(...await page.evaluate(()=>RCQA.economyTest()));
 report.results.push(...await page.evaluate(()=>RCQA.survivalTest()));
+for(const width of [320,360,393,430]){await page.setViewportSize({width,height:873});await page.waitForTimeout(400);report.results.push(await page.evaluate(()=>{const inv=document.getElementById('inv'),s=document.getElementById('survivalHUD'),menu=document.getElementById('menub'),bag=document.getElementById('bagb');const a=inv.getBoundingClientRect(),b=s?.getBoundingClientRect();const overlap=(x,y)=>x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top;return {name:'HUD layout '+innerWidth+'px',pass:!!b&&s.parentNode===inv&&b.top>=a.top&&b.bottom<=a.bottom+1&&b.right<=a.right+1&&a.right<=innerWidth&&!overlap(a,menu.getBoundingClientRect())&&!overlap(a,bag.getBoundingClientRect())}}))}
+await page.setViewportSize({width:393,height:873});
 report.performance=await page.evaluate(()=>new Promise(resolve=>{const times=[];let last;function frame(t){if(last!==undefined)times.push(t-last);last=t;if(times.length<90)requestAnimationFrame(frame);else{const sorted=[...times].sort((a,b)=>a-b);resolve({samples:times.length,meanFrameMs:times.reduce((a,b)=>a+b,0)/times.length,p95FrameMs:sorted[Math.floor(sorted.length*.95)],viewport:[innerWidth,innerHeight],hud:document.getElementById('fps')?.textContent||''})}}requestAnimationFrame(frame)}));
 await page.screenshot({path:'qa-screen.png',timeout:10000});
 }catch(e){report.fatal=String(e)}finally{
@@ -28,5 +30,5 @@ if(page)try{await page.screenshot({path:'qa-screen.png',timeout:10000})}catch(e)
 fs.writeFileSync('qa-report.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
 if(browser)await browser.close();
-if(report.fatal||report.errors.length||report.results.length!==123||report.results.some(r=>!r.pass))process.exitCode=1;
+if(report.fatal||report.errors.length||report.results.length!==127||report.results.some(r=>!r.pass))process.exitCode=1;
 }})().catch(e=>{console.error(e);process.exitCode=1});

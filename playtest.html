@@ -946,6 +946,28 @@ const HOME_MODULES=[
 for(const p of housingPlots){p.homeDecor=[];for(const specs of HOME_MODULES){const g=new THREE.Group();p.parts[2].add(g);romanBatch(g,specs.map(([w,h,d,c,x,y,z])=>[w,h,d,c,p.x+3.5+x,p.floor+.58+y,p.z-5.35+z]));g.visible=false;p.homeDecor.push(g)}p.homeTrim=[];for(let i=0;i<3;i++){const g=new THREE.Group();p.parts[2].add(g);const specs=[];for(const a of [-5.4,5.4]){if(i===0)specs.push([.38,.18,.38,0x9b9384,p.x+a,p.floor+.09,p.z-4.35]);if(i===1)specs.push([.32,1.9,.32,0xc6b89f,p.x+a,p.floor+1.13,p.z-4.35]);if(i===2)specs.push([.42,.18,.42,0xc6b89f,p.x+a,p.floor+2.15,p.z-4.35])}romanBatch(g,specs);g.visible=false;p.homeTrim.push(g)}}
 const oldSyncHR=syncHR;syncHR=function(){oldSyncHR();for(const p of housingPlots){const active=hrOwned(p.id)&&hrStage()===3;p.homeDecor.forEach((g,i)=>g.visible=active&&legacy.homeRole===i);p.homeTrim.forEach((g,i)=>g.visible=active&&homeLevel()>i)}};
 RCQA.architectureTest=()=>{const old={h:legacy.homestead,s:legacy.hrStage,l:legacy.homeLevel,d:wal.d,p:inv.papan,b:inv.balok};try{legacy.homestead='HR-001';legacy.hrStage=3;legacy.homeLevel=0;wal.d=90;inv.papan=6;inv.balok=4;const ok=homeUpgrade('HR-001');return [{name:'Modular facades',pass:!!founderFacade&&housingPlots.every(p=>p.arch.children.length===3&&p.arch.children.every(m=>m.isInstancedMesh))},{name:'Housing upgrade atomic',pass:ok&&homeLevel()===1&&wal.d===0&&inv.papan===0&&inv.balok===0},{name:'Housing upgrade rejects insufficient',pass:!homeUpgrade('HR-001')},{name:'Profession variants',pass:housingPlots.every(p=>p.homeDecor.length===4)}]}finally{legacy.homestead=old.h;legacy.hrStage=old.s;legacy.homeLevel=old.l;wal.d=old.d;inv.papan=old.p;inv.balok=old.b;syncHR()}};
+// Visual QA: enabled only by explicit query parameter in the sandbox.
+if(new URLSearchParams(location.search).get('visualQA')==='1'){
+ const shots={
+ 'founder-front':[HX+6,by+2.4,HZ+10,HX,by+1.9,HZ],
+ 'founder-side':[HX-10,by+3,HZ+3,HX,by+2,HZ],
+ 'door-close':[HX+.9,by+1.9,HZ+4.4,HX+.65,by+1.5,HZ+3],
+ 'interior-wide':[HX+2.8,by+2.1,HZ+2,HX-1,by+1.7,HZ-1],
+ 'fireplace':[HX-.5,by+2,HZ+.4,HX-2.6,by+1.8,HZ-2.4],
+ 'roof-interior':[HX+2,by+2,HZ+1,HX-2,by+3.5,HZ-1],
+ 'furniture':[HX+1.8,by+2.1,HZ+1.6,HX-.6,by+1,HZ-.9]
+ };
+ RCQA.visualShots=()=>Object.keys(shots);
+ RCQA.captureView=(name,night=false,fire=false)=>{
+ const a=shots[name];if(!a)throw Error('Unknown shot '+name);
+ T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
+ cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);
+ ren.shadowMap.needsUpdate=true;ren.render(scene,cam);
+ const stats={name,night,fire,calls:ren.info.render.calls,triangles:ren.info.render.triangles,geometries:ren.info.memory.geometries};
+ return {stats,png:ren.domElement.toDataURL('image/png')};
+ };
+ RCQA.inspectGeometry=()=>{const issues=[];let meshes=0;scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh)return;meshes++;const a=o.geometry?.attributes?.position?.array;if(!a||!a.every(Number.isFinite))issues.push({type:'invalid-vertices',id:o.id});if(!o.matrixWorld.elements.every(Number.isFinite))issues.push({type:'invalid-transform',id:o.id});if(o.isInstancedMesh&&!o.instanceMatrix.array.every(Number.isFinite))issues.push({type:'invalid-instance',id:o.id})});return {meshes,issues}};
+}
 const qaButton=document.createElement('button');qaButton.textContent='QA';qaButton.style.cssText='position:fixed;left:12px;bottom:110px;z-index:90;padding:10px;background:#243447;color:white;border:1px solid #b99b64;border-radius:8px';document.body.appendChild(qaButton);qaButton.onclick=()=>{const results=[...RCQA.run(),...RCQA.walkTest(),...RCQA.activityTest(),...RCQA.navigationTest(),...RCQA.resourceTest(),...RCQA.homesteadTest(),...RCQA.livestockTest(),...RCQA.warehouseTest(),...RCQA.landscapeTest(),...RCQA.interiorTest(),...RCQA.economyTest(),...RCQA.survivalTest(),...RCQA.foodTest(),...RCQA.comfortTest(),...RCQA.stabilityTest(),...RCQA.woodTest(),...RCQA.stoneTest(),...RCQA.workshopTest(),...RCQA.productionTest(),...RCQA.industryTest(),...RCQA.industryStabilityTest(),...RCQA.visualTest(),...RCQA.environmentTest(),...RCQA.rebuildTest(),...RCQA.villageTest(),...RCQA.citizenTest(),...RCQA.heritageTest(),...RCQA.cleanTerrainTest(),...RCQA.lightRemasterTest(),...RCQA.architectureTest()];modal('Automated QA',results.map(r=>'<p>'+ (r.pass?'PASS':'FAIL')+' · '+r.name+'</p>').join(''));for(const p of housingPlots)btn('go'+p.id,'Teleport '+p.id,()=>{RCQA.go(p.id);closeLegacy()})};requestAnimationFrame(loop);
 })();
 </script></body></html>

@@ -41,8 +41,18 @@ async function run(){
  await p.goto(url);await p.waitForFunction(()=>!!window.RCQA);await p.locator('#rn').fill('QA V4 Synthetic');await p.locator('#rgo').click();await p.locator('#go').click();
  const identity=await p.evaluate(()=>localStorage.getItem('rc_qa_identity_v1'));
  check('Synthetic identity created',!!identity);
+ // The game legitimately initializes starter progress on first load. Verify isolation
+ // with distinct synthetic markers in the real QA storage key, not absence of defaults.
+ const fresh=await other.storageState();
+ const original=await p.evaluate(()=>{const k='rc_qa_progress_v1',raw=localStorage.getItem(k);if(!raw)throw Error('Synthetic progress missing');const v=JSON.parse(raw);v.__qaIsolationProbe='context-A';localStorage.setItem(k,JSON.stringify(v));return raw});
+ try{
  await q.goto(url);await q.waitForFunction(()=>!!window.RCQA);
- check('Separate context cannot see identity or progress',await q.evaluate(()=>!localStorage.getItem('rc_qa_identity_v1')&&!localStorage.getItem('rc_qa_progress_v1')));
+ const second=await q.evaluate(()=>({identity:localStorage.getItem('rc_qa_identity_v1'),progress:JSON.parse(localStorage.getItem('rc_qa_progress_v1')||'null')}));
+ const initialPass=fresh.origins.length===0&&second.identity===null&&second.progress!==null&&second.progress.__qaIsolationProbe===undefined;
+ await q.evaluate(()=>{const k='rc_qa_progress_v1',v=JSON.parse(localStorage.getItem(k));v.__qaIsolationProbe='context-B';localStorage.setItem(k,JSON.stringify(v))});
+ const first=await p.evaluate(()=>JSON.parse(localStorage.getItem('rc_qa_progress_v1')).__qaIsolationProbe);
+ check('Separate context cannot see identity or progress',initialPass&&first==='context-A',{freshStorage:fresh.origins.length===0,secondIdentityAbsent:second.identity===null,secondDefaultProgress:!!second.progress,firstMarkerRetained:first==='context-A',secondSawFirstMarker:second.progress?.__qaIsolationProbe!==undefined});
+ }finally{await p.evaluate(raw=>localStorage.setItem('rc_qa_progress_v1',raw),original)}
  for(let i=0;i<3;i++){const result=await p.evaluate(()=>[...RCQA.run(),...RCQA.navigationTest(),...RCQA.stabilityTest()]);check('Repeated isolated gameplay batch '+(i+1),result.length>0&&result.every(r=>r.pass),{total:result.length,failed:result.filter(r=>!r.pass)});}
  await p.reload();await p.waitForFunction(()=>!!window.RCQA);
  check('Synthetic identity survives reload',await p.evaluate(()=>localStorage.getItem('rc_qa_identity_v1'))===identity);

@@ -2,16 +2,22 @@ name: Roman Civitas QA
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - playtest.html
       - qa/**
       - .github/workflows/qa.yml
+concurrency:
+  group: roman-qa-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   browser:
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,15 +28,13 @@ jobs:
       - run: |
           python3 -m http.server 8000 &
           node qa/browser.cjs
-      - name: Capture visual evidence
+      - name: Capture and validate visual evidence
         if: always()
         run: |
           python3 -m http.server 8001 >/tmp/visual-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
-          # Existing QA server may have been stopped between steps.
-          sed 's/127.0.0.1:8000/127.0.0.1:8001/g' qa/visual.cjs > qa/visual-ci.cjs
-          node qa/visual-ci.cjs
+          QA_PORT=8001 node qa/visual.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,3 +44,20 @@ jobs:
             qa-screen.png
             qa-visual/
           retention-days: 7
+      - name: Publish synthetic screenshots for ChatGPT review
+        if: always() && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f qa-evidence/report.json
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" || exit 0
+          # A single disposable branch contains only synthetic QA images/report, not saves or source.
+          export GIT_INDEX_FILE="$(mktemp)"
+          rm -f "$GIT_INDEX_FILE"
+          trap 'rm -f "$GIT_INDEX_FILE"' EXIT
+          git add -f qa-evidence/*.b64 qa-evidence/report.json
+          git config user.name 'Roman Civitas QA'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tree="$(git write-tree)"
+          commit="$(printf 'Visual evidence for %s\n' "$GITHUB_SHA" | git commit-tree "$tree")"
+          git push --force origin "$commit:refs/heads/qa-visual-evidence"

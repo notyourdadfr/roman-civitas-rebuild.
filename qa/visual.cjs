@@ -11,6 +11,7 @@ const port=process.env.QA_PORT||8000;
  browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  page=await browser.newPage({viewport:{width:393,height:873},hasTouch:true});
  page.on('pageerror',e=>report.errors.push(String(e)));
+ page.on('console',m=>{if(m.type()==='error'&&/shader|webglprogram|gl_invalid|glsl/i.test(m.text()))report.errors.push('WebGL: '+m.text().slice(0,2000));});
  await page.goto('http://127.0.0.1:'+port+'/playtest.html?visualQA=1');
  await page.waitForFunction(()=>!!window.RCQA?.architectureDiagnostics,{},{timeout:60000});
  await page.locator('#rn').fill('Visual QA');await page.locator('#rgo').click();await page.locator('#go').click();

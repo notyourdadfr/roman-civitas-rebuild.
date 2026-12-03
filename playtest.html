@@ -228,12 +228,12 @@ function heritageSurface(kind,color){
 }
 function skinHeritage(m,kind,color,sector){m.material=heritageSurface(kind,color);masonryRegistry.push({mesh:m,kind,sector});return m;}
 function masonryBox(w,h,d,kind,color,x,y,z,p,sector){return skinHeritage(box(w,h,d,color,x,y,z,p),kind,color,sector);}
-function quoinBand(parent,x,y,z,w,d,h,sector){
- const group=new THREE.Group();parent.add(group);const rows=Math.ceil(h/.30),n=rows*8,geo=new THREE.BoxGeometry(1,1,1),m=new THREE.InstancedMesh(geo,heritageSurface('brick',0xa45138),n),o=new THREE.Object3D();let i=0;
+function quoinBand(parent,x,y,z,w,d,h,sector,door=0){
+ const group=new THREE.Group();parent.add(group);const rows=Math.ceil(h/.30),n=rows*(door?10:8),geo=new THREE.BoxGeometry(1,1,1),m=new THREE.InstancedMesh(geo,heritageSurface('brick',0xa45138),n),o=new THREE.Object3D();let i=0;
  for(let j=0;j<rows;j++){const v=h/rows,wide=j%2?.29:.48;for(const a of [-1,1])for(const b of [-1,1]){
   o.position.set(x+a*(w/2-wide/2),y+(j+.5)*v,z+b*(d/2+.018));o.scale.set(wide,v-.018,.065);o.updateMatrix();m.setMatrixAt(i++,o.matrix);
   o.position.set(x+a*(w/2+.018),y+(j+.5)*v,z+b*(d/2-(j%2?.48:.29)/2));o.scale.set(.065,v-.018,j%2?.48:.29);o.updateMatrix();m.setMatrixAt(i++,o.matrix);
- }}m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;group.add(m);masonryRegistry.push({mesh:m,kind:'brick',sector});return group;
+ }if(door){for(const a of [-1,1]){const ww=j%2?.20:.28;o.position.set(x+a*(door/2+.17+ww/2),y+(j+.5)*v,z+d/2+.018);o.scale.set(ww,v-.018,.065);o.updateMatrix();m.setMatrixAt(i++,o.matrix);}}}m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;group.add(m);masonryRegistry.push({mesh:m,kind:'brick',sector});return group;
 }
 const bmat=heritageSurface('stone',0xd9ccb2);
 function wall(w,h,d,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bmat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;scene.add(m)}
@@ -271,7 +271,7 @@ function romanShell(x,y,z,w,d,h,door,parent){
  romanBatch(shell,specs);
  const sector=w===9?'founder':'residential';
  for(const m of shell.children){const c=m.material.color.getHex();if(c===plaster)skinHeritage(m,'stone',0xe1d3b9,sector);if(c===stone)skinHeritage(m,'plinth',0xb2a391,sector);}
- quoinBand(parent,x,y,z,w,d,h,sector);
+ quoinBand(parent,x,y,z,w,d,h,sector,door);
  return shell;
 }
 function romanRoof(x,y,z,w,d,rise,parent){const half=d/2,angle=Math.atan2(rise,half),len=Math.hypot(half,rise);for(const s of [-1,1]){const m=masonryBox(w,.2,len,'roof',0xb56849,x,y+rise/2,z+s*half/2,parent,w===10?'founder':'residential');m.rotation.x=s*angle;const count=Math.ceil(w/.48),tiles=new THREE.InstancedMesh(new THREE.BoxGeometry(.10,.09,len),mat(0x96513d),count),o=new THREE.Object3D();for(let i=0;i<count;i++){o.position.set(x-w/2+(i+.5)*w/count,y+rise/2+.14,z+s*half/2);o.rotation.x=s*angle;o.updateMatrix();tiles.setMatrixAt(i,o.matrix)}tiles.frustumCulled=false;tiles.castShadow=true;parent.add(tiles);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([x+s*(w/2-.45),y,z-half,x+s*(w/2-.45),y,z+half,x+s*(w/2-.45),y+rise,z],3));geo.computeVertexNormals();const gm=new THREE.Mesh(geo,heritageSurface('stone',0xe1d3b9));gm.material=gm.material.clone();gm.material.onBeforeCompile=heritageSurface('stone',0xe1d3b9).onBeforeCompile;gm.material.customProgramCacheKey=()=> 'heritage-v1-stone-double';gm.material.side=THREE.DoubleSide;parent.add(gm);masonryRegistry.push({mesh:gm,kind:'stone',sector:w===10?'founder':'residential'})}box(w,.22,.3,0x854733,x,y+rise,z,parent)}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.40.6 QA)</title>
+<title>Roman Civitas — Day 3 (v0.40.7 QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -106,14 +106,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvw"><canvas id="pv"></canvas><button id="rnd">Acak</button></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.40.6 QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.40.7 QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.40.6 QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.40.7 QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -389,21 +389,38 @@ const spx=HX-16,spz=HZ-8,spy=H(spx,spz);
   const l2=box(.5,.04,.04,0x6b4f33,spx+1.95,spy+.45,spz+.2);l2.rotation.y=.4;l2.rotation.z=.25;box(.08,.9,.08,0x4e3a25,spx-2.1,spy+.45,spz+1.1)}
 circles.push([spx,spz,2.3]);
 // Pohon (instanced)
+// Heritage vegetation: local-space branch and crown silhouettes, batched per species.
+const landscapeTreeQA=[];
+function treeSilhouette(o){
+ const p=[],kind=o.kind||'olive',wood=o.tc;
+ const add=(g,c,x,y,z,sx=1,sy=1,sz=1,rz=0)=>p.push([g,c,g=>{g.scale(sx,sy,sz);g.rotateZ(rz);g.translate(x,y,z)}]);
+ const limb=(a,b,r,c)=>{const v=new THREE.Vector3(...b).sub(new THREE.Vector3(...a)),mid=new THREE.Vector3(...a).addScaledVector(v,.5),m=new THREE.Matrix4().compose(mid,new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize()),new THREE.Vector3(1,1,1));p.push([new THREE.CylinderGeometry(r*.65,r,v.length(),5),c,g=>g.applyMatrix4(m)])};
+ add(new THREE.CylinderGeometry(o.tr*.72,o.tr,o.th+.12,7),wood,0,o.th/2-.06,0);
+ if(kind==='pine'){
+ const shades=[0x385c36,0x456c3e,0x547646];for(let i=0;i<3;i++){const r=[1.85,1.47,1.02][i],h=[3.15,3.0,2.75][i],base=[2.25,3.65,5.0][i];add(new THREE.CylinderGeometry(.12,r,h,7),shades[i],0,base+h/2,0,1,1,1,.025*(i-1));}
+ }else if(kind==='poplar'){
+ limb([0,1.8,0],[.28,4.1,0],.13,wood);limb([0,2.3,0],[-.24,4.8,.10],.12,wood);
+ for(let i=0;i<4;i++)add(new THREE.IcosahedronGeometry(1,1),[0x708b4c,0x829957,0x638244,0x91a362][i],Math.sin(i*2.4)*.27,3.65+i*.86,Math.cos(i*2.4)*.20,[1.05,1.18,.92,.65][i],1.5,.87,.05*Math.sin(i));
+ }else{
+ for(let i=0;i<3;i++){const a=i*2.094,x=Math.cos(a),z=Math.sin(a);limb([0,1.05,0],[x*.83,2.62,z*.83],.16,wood);add(new THREE.IcosahedronGeometry(1,1),[0x7b8e61,0x8b9e69,0x71865a][i],x*.78,3.05+.18*Math.sin(i*2),z*.78,1.16,.91,1.07,.09*Math.sin(i));}
+ add(new THREE.IcosahedronGeometry(1,1),0x94a473,0,3.55,0,1.07,.78,.94);
+ }
+ const geo=mergeGeo(p);geo.computeBoundingBox();for(const [g] of p)g.dispose();return geo;
+}
 function trees(list,o){
-  const n=list.length,tm=new THREE.InstancedMesh(new THREE.CylinderGeometry(o.tr*.8,o.tr,o.th,6),mat(o.tc),n),cm=new THREE.InstancedMesh(o.cg,mat(o.cc),n);
-  list.forEach((t,i)=>{const y=H(t.x,t.z);
-    dm.rotation.set(0,0,0);dm.scale.set(t.s,t.s,t.s);dm.position.set(t.x,y+o.th/2*t.s,t.z);dm.updateMatrix();tm.setMatrixAt(i,dm.matrix);
-    dm.scale.set(t.s*(o.sx||1),t.s,t.s*(o.sx||1));dm.position.set(t.x,y+o.cy*t.s,t.z);dm.updateMatrix();cm.setMatrixAt(i,dm.matrix);
-    circles.push([t.x,t.z,.5*t.s+.2])});
-  tm.castShadow=cm.castShadow=false;const pr=o.parent||scene;pr.add(tm);pr.add(cm)}
+ const geo=treeSilhouette(o),n=list.length,m=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}),n),d=new THREE.Object3D();
+ list.forEach((t,i)=>{const y=H(t.x,t.z);d.position.set(t.x,y,t.z);d.scale.setScalar(t.s);d.rotation.set(0,i*2.399,0);d.updateMatrix();m.setMatrixAt(i,d.matrix);circles.push([t.x,t.z,.5*t.s+.2]);});
+ m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;const pr=o.parent||scene;pr.add(m);
+ landscapeTreeQA.push({kind:o.kind||'olive',mesh:m,count:n,base:geo.boundingBox.min.y,top:geo.boundingBox.max.y});
+}
 const olives=[];let tries=0;
 while(olives.length<30&&tries++<400){const a=R()*6.283,r=14+R()*22,x=HX+Math.cos(a)*r,z=HZ+Math.sin(a)*r;
   if((Math.abs(x-(HX+14))<6&&Math.abs(z-(HZ+2))<6)||inForum(x,z)||inHousing(x,z)||roadDistance(x,z)<2.8||Math.hypot(x-HX,z-(HZ+10))<14||(z>HZ+13&&Math.abs(x-HX)<24)||Math.hypot(x-spx,z-spz)<4||H(x,z)<-.5)continue;olives.push({x,z,s:.8+R()*.5})}
-trees(olives,{th:2,tr:.28,tc:0x6b5a45,cg:new THREE.SphereGeometry(1.7,7,6),cc:0x8e9f6b,cy:3,sx:1.3});
+trees(olives,{th:2,tr:.28,tc:0x6b5a45,kind:'olive',cc:0x8e9f6b,cy:3,sx:1.3});
 
 // Orchard row removed for homestead boundary.
 const wood=[];for(let i=0;i<60;i++){const x=-125+R()*65,z=-95+R()*65;if(H(x,z)>-.5)wood.push({x,z,s:.9+R()*.9})}
-const zW=new THREE.Group();scene.add(zW);trees(wood,{th:3,tr:.35,tc:0x4e3a25,cg:new THREE.ConeGeometry(2,6,7),cc:0x2f5a34,cy:5.5,parent:zW});
+const zW=new THREE.Group();scene.add(zW);trees(wood,{th:3,tr:.35,tc:0x4e3a25,kind:'pine',cc:0x2f5a34,cy:5.5,parent:zW});
 
 // Hewan
 const animals=[];
@@ -456,7 +473,7 @@ for(let i=0;i<12;i++){const a=i/12*6.283,x=100+Math.cos(a)*14,z=20+Math.sin(a)*1
 for(let i=0;i<20;i++){const t=i/19,x=58+t*30,z=62-t*32;box(1.6,.06,1.6,0x9b7b4e,x,H(x,z)+.04,z,zE)}
 for(let i=0;i<8;i++){const x=riverX(62)-8+i*2.4;cyl(.55,.2,0x8a857a,x,-1.35,62+Math.sin(i)*.8)}
 const ef=[];for(let t=0;ef.length<22&&t<300;t++){const x=70+R()*80,z=-20+R()*90;if(H(x,z)<-.3||Math.hypot(x-100,z-20)<24)continue;ef.push({x,z,s:.8+R()*.5})}
-trees(ef,{th:2,tr:.28,tc:0x6b5a45,cg:new THREE.SphereGeometry(1.7,7,6),cc:0x8e9f6b,cy:3,sx:1.3,parent:zE});
+trees(ef,{th:2,tr:.28,tc:0x6b5a45,kind:'olive',cc:0x8e9f6b,cy:3,sx:1.3,parent:zE});
 {const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');g.fillStyle='#8a6a42';g.fillRect(0,0,256,96);g.fillStyle='#2b1d0e';g.font='bold 20px Georgia';g.textAlign='center';g.fillText('LAHAN RENCANA',128,40);g.fillText('Agricultural Village',128,70);
   const sx=86,sz=32,sy=H(sx,sz);box(.15,2,.15,0x4e3a25,sx,sy+1,sz,zE);const sm=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.9),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}));sm.position.set(sx,sy+1.9,sz+.1);zE.add(sm)}
 // Gubuk Tani (pondok kerja di lahan Eastern Farmlands; bukan Agricultural Village)
@@ -493,7 +510,7 @@ trees(ef,{th:2,tr:.28,tc:0x6b5a45,cg:new THREE.SphereGeometry(1.7,7,6),cc:0x8e9f
   rk.count=k;rk.instanceColor.needsUpdate=true;rk.castShadow=true;scene.add(rk);dm.scale.set(1,1,1)}
 const zP=new THREE.Group();scene.add(zP);zones.push({g:zP,x:30,z:40,r:170});
 {const pl=[];for(let t=0;pl.length<45&&t<600;t++){const z=-70+R()*190,x=riverX(z)+(R()<.5?-1:1)*(7+R()*20);if(H(x,z)<-.3||Math.hypot(x-HX,z-HZ)<24)continue;pl.push({x,z,s:.8+R()*.7})}
-  trees(pl,{th:3,tr:.25,tc:0x7a6a55,cg:new THREE.ConeGeometry(1.2,8,6),cc:0x5f8a3a,cy:6,parent:zP})}
+  trees(pl,{th:3,tr:.25,tc:0x7a6a55,kind:'poplar',cc:0x5f8a3a,cy:6,parent:zP})}
 // Kupu-kupu
 const bf=[];{const wgU=new THREE.CircleGeometry(.1,8),wgL=new THREE.CircleGeometry(.065,8),dot=new THREE.CircleGeometry(.028,6),bgeo=new THREE.CylinderGeometry(.012,.012,.15,4),hg=new THREE.SphereGeometry(.022,5,4),bm=new THREE.MeshBasicMaterial({color:0x2a2018}),dmt=new THREE.MeshBasicMaterial({color:0x2a2018,side:THREE.DoubleSide});
   for(let i=0;i<12;i++){const wm=new THREE.MeshBasicMaterial({color:[0xf4d03f,0xffffff,0xe86a6a,0x7fb8ff][i%4],side:THREE.DoubleSide}),m=new THREE.Group();
@@ -783,12 +800,15 @@ const PL=[];let updPlot;{const gs=new THREE.BoxGeometry(2.3,.22,2.3),gf=new THRE
 EC.tree={y:3,ms:300000};
 const TRP=[];[106,110,114,118].forEach(x=>[25,29.5].forEach(z=>TRP.push([x+(R()-.5)*1.2,z+(R()-.5)*1.2])));
 {let seed=72193;const rand=()=> (seed=seed*16807%2147483647)/2147483647;for(let t=0;TRP.length<120&&t<50000;t++){const x=65+rand()*86,z=-69+rand()*54;if(reserved(x,z)||H(x,z)<-.35||TRP.some(p=>Math.hypot(p[0]-x,p[1]-z)<3.8)||Math.hypot(x-105,z+40)<8)continue;TRP.push([x,z])}if(TRP.length!==120)throw Error('Forest placement capacity')}
-const treeGeo={st:new THREE.CylinderGeometry(.34,.42,.5,7),tk:new THREE.CylinderGeometry(.26,.34,2.4,7),cn:new THREE.SphereGeometry(1.5,8,6)};
+// Harvestable trees retain their stable resource IDs and growth schedule.
+const harvestCrown=mergeGeo([[new THREE.IcosahedronGeometry(1,1),0xffffff,g=>{g.scale(1.32,1.20,1.12);g.translate(-.43,-.10,0)}],[new THREE.IcosahedronGeometry(1,1),0xe2e8d9,g=>{g.scale(1.20,1.10,1.13);g.translate(.48,.10,.18)}],[new THREE.IcosahedronGeometry(1,1),0xf1f4e8,g=>{g.scale(.92,1.06,.91);g.translate(.05,.72,-.22)}]]);
+const harvestTrunk=mergeGeo([[new THREE.CylinderGeometry(.21,.34,2.4,7),0xffffff,g=>{}],[new THREE.CylinderGeometry(.10,.16,1.38,5),0xe2d4c4,g=>{g.rotateZ(-.55);g.translate(.34,.72,0)}],[new THREE.CylinderGeometry(.08,.14,1.16,5),0xf2e6d8,g=>{g.rotateZ(.62);g.translate(-.31,.60,.08)}]]);
+const treeGeo={st:new THREE.CylinderGeometry(.34,.42,.5,7),tk:harvestTrunk,cn:harvestCrown};
 const forestChunks=new Map(),treeDummy=new THREE.Object3D(),treeColors=[0x5f8a3a,0x527b36,0x698e42,0x477437];
 const TR=TRP.map(([x,z],i)=>{const key=Math.floor(x/24)+','+Math.floor(z/24);if(!forestChunks.has(key))forestChunks.set(key,{items:[],x:Math.floor(x/24)*24+12,z:Math.floor(z/24)*24+12});const chunk=forestChunks.get(key),o={x,z,y:H(x,z),i,size:i<8?1:.78+.48*((Math.sin(i*78.233)*43758.5453)%1+1)%1,chunk,slot:chunk.items.length,last:-1};chunk.items.push(o);circles.push([x,z,.55]);return o});
 function treeMatrix(o,mesh,y,sx,sy,sz){treeDummy.position.set(o.x,o.y+y,o.z);treeDummy.rotation.set(0,o.i*2.399,0);treeDummy.scale.set(sx,sy,sz);treeDummy.updateMatrix();mesh.setMatrixAt(o.slot,treeDummy.matrix);mesh.instanceMatrix.needsUpdate=true}
 function treeGrowth(o,p){if(o.last===p)return;o.last=p;const s=o.size,k=s*p,i=o.i;treeMatrix(o,o.chunk.tk,1.7*k,k,k,k);treeMatrix(o,o.chunk.cn,3.5*k,k*(.85+.25*Math.abs(Math.sin(i*3))),k*(.85+.35*Math.abs(Math.cos(i*2))),k*(.9+.25*Math.abs(Math.cos(i*4))))}
-for(const ch of forestChunks.values()){const n=ch.items.length;ch.g=new THREE.Group();ch.st=new THREE.InstancedMesh(treeGeo.st,mat(0x6b5236),n);ch.tk=new THREE.InstancedMesh(treeGeo.tk,mat(0x6b5236),n);ch.cn=new THREE.InstancedMesh(treeGeo.cn,new THREE.MeshLambertMaterial({color:0xffffff}),n);for(const m of [ch.st,ch.tk,ch.cn]){m.frustumCulled=false;m.castShadow=false;ch.g.add(m)}for(const o of ch.items){treeMatrix(o,ch.st,.25*o.size,o.size,o.size,o.size);ch.cn.setColorAt(o.slot,new THREE.Color(treeColors[o.i%4]));treeGrowth(o,1)}ch.cn.instanceColor.needsUpdate=true;scene.add(ch.g)}
+for(const ch of forestChunks.values()){const n=ch.items.length;ch.g=new THREE.Group();ch.st=new THREE.InstancedMesh(treeGeo.st,mat(0x6b5236),n);ch.tk=new THREE.InstancedMesh(treeGeo.tk,new THREE.MeshLambertMaterial({color:0x6b5236,vertexColors:true}),n);ch.cn=new THREE.InstancedMesh(treeGeo.cn,new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true}),n);for(const m of [ch.st,ch.tk,ch.cn]){m.frustumCulled=false;m.castShadow=false;ch.g.add(m)}for(const o of ch.items){treeMatrix(o,ch.st,.25*o.size,o.size,o.size,o.size);ch.cn.setColorAt(o.slot,new THREE.Color(treeColors[o.i%4]));treeGrowth(o,1)}ch.cn.instanceColor.needsUpdate=true;scene.add(ch.g)}
 const trU=i=>{const s=eco.trees[i];if(s.l===0&&NOW()>=s.at+EC.tree.ms)s.l=i<8?3:3+i%3;return s};
 TRP.forEach(([x,z],i)=>acts.push({x,z,r:2.6,job:'kayu',ms:4000,ing:'Menebang pohon',
  t:()=>{const s=trU(i);if(s.l>0)return 'Tebang pohon ('+s.l+' kayu tersisa)';const n=NOW();return 'Pohon muda tumbuh '+Math.floor((n-s.at)/EC.tree.ms*100)+'% · '+fmt(s.at+EC.tree.ms-n)},
@@ -1017,7 +1037,10 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  'crates-sacks':[HX+1.5,by+1.45,HZ-.62,HX+3.1,by+1.02,HZ-2.18],
  'hanging-herbs':[HX+.55,by+2.18,HZ+.30,HX+2.5,by+2.66,HZ-1.35],
  'service-alcove':[HX+14,sy+2.0,HZ+6.8,HX+14,sy+1.4,HZ+1.4],
- 'rack-joints':[HX+13.4,sy+1.75,HZ+3.6,HX+15.30,sy+1.25,HZ+1.45]};
+ 'rack-joints':[HX+13.4,sy+1.75,HZ+3.6,HX+15.30,sy+1.25,HZ+1.45],
+ 'olive-grove':[olives[0].x+5,H(olives[0].x,olives[0].z)+2.2,olives[0].z+6,olives[0].x,H(olives[0].x,olives[0].z)+2.2,olives[0].z],
+ 'pine-forest':[-88,H(-88,-55)+3,-55,-93,H(-93,-63)+4,-63],
+ 'resource-tree':[TR[0].x+5,TR[0].y+2.4,TR[0].z+5,TR[0].x,TR[0].y+2.3,TR[0].z]};
  RCQA.visualShots=()=>Object.keys(shots);
  RCQA.detailShots=()=>Object.keys(detailShots);
  RCQA.architectureDiagnostics=()=>{
@@ -1045,6 +1068,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  test('Tabletop height relative to player',tables.length===4&&tables.every(b=>b.max.y-by-.555>=.5&&b.max.y-by-.555<=.9),tables.map(b=>b.max.y-by-.555));
  const legs=boxes.filter(b=>{const c=b.getCenter(new THREE.Vector3()),d=b.getSize(new THREE.Vector3());return Math.abs(Math.abs(c.x-(HX-.6))-.7)<.03&&Math.abs(Math.abs(c.z-(HZ-.9))-.35)<.03&&d.y>.5&&d.y<.6});
  test('Table supported by four legs',legs.length===4&&legs.every(b=>Math.abs(b.min.y-by-.555)<.04&&tables.some(t=>Math.abs(t.min.y-b.max.y)<.04)),legs.length);
+ test('Decorative tree species grounded and batched',landscapeTreeQA.length===4&&landscapeTreeQA.every(t=>t.count===t.mesh.count&&t.base<=0&&t.base>=-.2&&t.top>2)&&['olive','pine','poplar'].every(k=>landscapeTreeQA.some(t=>t.kind===k)),landscapeTreeQA.map(t=>({kind:t.kind,count:t.count,base:t.base,top:t.top})));
  test('Resource chunk bounds contain full growth envelope',[...forestChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,true).containsPoint(new THREE.Vector3(o.x,o.y+7,o.z))))&&[...rockChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,false).containsPoint(new THREE.Vector3(o.x,o.y+.8,o.z)))),{forestChunks:forestChunks.size,rockChunks:rockChunks.size});
  test('Storage racks use supported levels',storageQA.racks.length===2&&storageQA.racks.every(r=>r.levels.every(l=>l>.15&&l<r.h-.1)),storageQA.racks.map(r=>r.name));
  test('Pantry contains functional prop types',['crate','sack','amphora','basket'].every(t=>storageQA.props.some(p=>p.name==='Founder pantry'&&p.type===t)),storageQA.props.length);

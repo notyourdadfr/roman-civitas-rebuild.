@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.41.1 QA)</title>
+<title>Roman Civitas — Day 3 (v0.42.0 QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -106,14 +106,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvw"><canvas id="pv"></canvas><button id="rnd">Acak</button></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.41.1 QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.42.0 QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.41.1 QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.42.0 QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -504,7 +504,7 @@ const zW=new THREE.Group();scene.add(zW);trees(wood,{th:3,tr:.35,tc:0x4e3a25,kin
 // Hewan
 const animals=[];
 function animal(L,Hh,c,hx,hz,r,sp,kind){
- const g=new THREE.Group(),hd=new THREE.Group(),lg=[],tails=[],wings=[],ears=[],E=new THREE.SphereGeometry(1,10,7);
+ const g=new THREE.Group(),hd=new THREE.Group(),lg=[],tails=[],wings=[],ears=[],E=new THREE.SphereGeometry(1,8,5);
  const ell=(col,x,y,z,rx,ry,rz,p=g)=>{const m=new THREE.Mesh(E,mat(col));m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.castShadow=kind!=='chick';p.add(m);return m};
  const limb=(p,col,A,B,r1,r2)=>{const v=new THREE.Vector3(...A),w=new THREE.Vector3(...B),d=w.clone().sub(v);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),7),mat(col));m.position.copy(v.add(w).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=kind!=='chick';p.add(m);return m};
  const dark=new THREE.Color(c).multiplyScalar(.65).getHex(),light=new THREE.Color(c).lerp(new THREE.Color(0xffffff),.35).getHex();
@@ -517,10 +517,10 @@ function animal(L,Hh,c,hx,hz,r,sp,kind){
  }else{
  const d=kind==='donkey', coat=d?0x817b73:c, cream=d?0xc8c1b3:light, hoof=0x38332d;
  const neck=new THREE.Group();neck.position.set(L*.27,Hh*.77,0);g.add(neck);
- const body=ell(coat,0,Hh*.70,0,L*.43,Hh*.23,L*.19);ell(coat,-L*.29,Hh*.70,0,L*.20,Hh*.23,L*.18);ell(coat,L*.25,Hh*.73,0,L*.21,Hh*.24,L*.18);
+ const torso=new THREE.LatheGeometry([[0,-.49],[.13,-.46],[.23,-.34],[.25,-.12],[.23,.17],[.24,.32],[.18,.43],[0,.49]].map(v=>new THREE.Vector2(...v)),8);torso.rotateZ(-Math.PI/2);torso.scale(L,Hh,L*.82);const body=new THREE.Mesh(torso,mat(coat));body.position.set(0,Hh*.70,0);body.castShadow=true;g.add(body);
  const n=ell(coat,L*.10,Hh*(d?.18:.13),0,L*.115,Hh*(d?.27:.20),L*.105,neck);n.rotation.z=-.48;
  hd.position.set(L*(d?.20:.17),Hh*(d?.37:.27),0);neck.add(hd);
- const skull=ell(coat,L*.045,0,0,L*.13,Hh*.115,L*.095,hd);skull.rotation.z=-.32;
+ const skull=ell(coat,L*.045,0,0,L*.13,Hh*.105,L*.092,hd);skull.rotation.z=-.32;
  const muzzle=ell(cream,L*(d?.18:.13),-Hh*.075,0,L*(d?.13:.085),Hh*.085,L*.083,hd);muzzle.rotation.z=-.38;
  for(const s of [-1,1]){
  ell(0x27221e,L*.07,Hh*.035,s*L*.09,L*.018,Hh*.018,L*.009,hd);
@@ -532,7 +532,7 @@ function animal(L,Hh,c,hx,hz,r,sp,kind){
  }
  if(!d){limb(hd,cream,[L*.11,-Hh*.12,0],[L*.07,-Hh*.25,0],L*.038,0);ell(cream,L*.20,Hh*.68,0,L*.12,Hh*.14,L*.15);}
  else{for(let j=0;j<6;j++)ell(0x49433d,L*(.015+j*.023),Hh*(.10+j*.045),0,L*.045,Hh*.065,L*.035,neck);box(L*.32,Hh*.035,L*.37,0x934b36,-L*.04,Hh*.92,0,g);box(L*.23,Hh*.045,L*.27,0x594333,-L*.04,Hh*.96,0,g);for(const s of [-1,1]){ell(0xa58a5d,-L*.04,Hh*.79,s*L*.205,L*.13,Hh*.12,L*.075);box(L*.025,Hh*.21,L*.018,0x65492f,-L*.10,Hh*.80,s*L*.27,g);box(L*.025,Hh*.21,L*.018,0x65492f,L*.02,Hh*.80,s*L*.27,g);box(L*.20,Hh*.025,L*.025,0x65492f,-L*.04,Hh*.86,s*L*.27,g);}}
- for(const x of [-1,1])for(const z of [-1,1]){const p=new THREE.Group(),len=Hh*.58;p.position.set(x*L*.27,len,z*L*.125);g.add(p);lg.push(p);const w=L*(d?.058:.052),k=x<0?-len*.13:len*.025;ell(coat,0,-len*.08,0,w*1.5,len*.24,w*1.35,p);limb(p,coat,[0,0,0],[k,-len*.49,0],w,w*.72);ell(coat,k,-len*.49,0,w*.78,w*.85,w*.78,p);limb(p,coat,[k,-len*.49,0],[0,-len+w*.65,0],w*.64,w*.48);ell(hoof,w*.2,-len+w*.58,0,w*1.05,w*.58,w*.85,p);}
+ for(const x of [-1,1])for(const z of [-1,1]){const p=new THREE.Group(),len=Hh*.58;p.position.set(x*L*.27,len,z*L*.125);g.add(p);lg.push(p);const w=L*(d?.058:.052),k=x<0?-len*.13:len*.025;limb(p,coat,[0,0,0],[k,-len*.31,0],w*1.35,w*.85);limb(p,coat,[0,0,0],[k,-len*.49,0],w,w*.72);limb(p,coat,[k,-len*.49,0],[0,-len+w*.65,0],w*.64,w*.48);box(w*1.8,w*.95,w*1.55,hoof,w*.2,-len+w*.475,0,p);}
  const tail=new THREE.Group();tail.position.set(-L*.43,Hh*.81,0);g.add(tail);tails.push(tail);const end=[-L*.08,Hh*(d?-.36:.14),0];limb(tail,coat,[0,0,0],end,L*.027,L*.015);ell(d?0x49433d:coat,...end,L*.035,Hh*.055,L*.03,tail);
  g.userData.neck=neck;
  }
@@ -779,11 +779,11 @@ function buildAvatar(a){
   const Sp=(r,w,h,a1,a2,a3,a4)=>new THREE.SphereGeometry(r,w||12,h||8,a1,a2,a3,a4),Cy=(t,b,h,s)=>new THREE.CylinderGeometry(t,b,h,s||12),Bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
   const sk=SKN[a.sk],hc=HCOL[a.hc],tc=TCOL[a.tc],F=a.g===1,cloak=a.ts===2,long=a.ts===3,tun=tc,xs=F?.28:.38;
   // kaki
-  [-1,1].forEach(s=>{ad(Cy(F?.085:.12,F?.07:.1,.62),sk,s*(F?.11:.14),.34,0);ad(Bx(F?.17:.22,.06,.32),0x3a2a1a,s*(F?.11:.14),.03,.05)});
+  [-1,1].forEach(s=>{ad(Cy(F?.085:.12,F?.07:.1,.62),sk,s*(F?.11:.14),.34,0);ad(Bx(F?.17:.22,.06,.32),0x3a2a1a,s*(F?.11:.14),.03,.05);for(const z of [.03,.13])ad(Bx(F?.16:.20,.035,.052),0x78543b,s*(F?.11:.14),.073,z)});
   // badan: pria = bahu lebar (V), wanita = pinggang ramping + pinggul
-  if(F){ad(Cy(.27,.22,.3,14),tun,0,1.22,0);ad(Cy(.22,.33,.28,14),tun,0,.93,0)}else ad(Cy(.38,.3,.62,14),tun,0,1.08,0);
+  if(F){ad(Cy(.27,.22,.3,14),tun,0,1.22,0);ad(Cy(.22,.33,.28,14),tun,0,.93,0)}else ad(Cy(.32,.255,.62,10),tun,0,1.08,0,g,1,.98,.72);
   const hem=long?.07:.49,rb=long?.5:.44;
-  ad(Cy(F?.31:.34,rb,.9-hem,18),tun,0,(hem+.9)/2,0);
+  ad(Cy(F?.27:.29,rb*.81,.9-hem,10),tun,0,(hem+.9)/2,0,g,1,1,.74);
   if(long){ad(Cy(rb+.005,rb+.005,.04,18),0xd8a840,0,hem+.03,0);ad(Cy(F?.255:.385,F?.255:.385,.04,16),0xd8a840,0,F?1.1:1.0,0)}
   if(a.ts===1){if(F){ad(Cy(.235,.235,.06,16),0x5a3b22,0,1.03,0);ad(Bx(.08,.08,.03),0xd8a840,0,1.03,.24)}else{ad(Cy(.31,.32,.07,16),0x5a3b22,0,.86,0);ad(Bx(.09,.09,.03),0xd8a840,0,.86,.33)}}
   // lengan
@@ -795,13 +795,13 @@ function buildAvatar(a){
     cm(F?.4:.47,F?.62:.7,1.1,.86,cc);cm(F?.619:.699,F?.625:.705,.05,.32,0xd8a840);
     ad(Sp(.055,8,6),0xd8a840,-.42,1.37,-.14)}
   ad(Cy(F?.08:.13,F?.09:.14,.16),sk,0,1.42,0);
-  const hd=new THREE.Group();hd.position.set(0,1.82,0);g.add(hd);
-  ad(Sp(.43,20,14),sk,0,0,0,hd,F?.96:1.04,F?1:.96,F?.98:1);
-  [-1,1].forEach(s=>{ad(Sp(.075),sk,s*(F?.41:.44),-.02,0,hd,.6,1,1);ad(Sp(.075,8,6),F?'#e08a78':'#d9907e',s*.23,-.12,.37,hd,1,.8,.25)});
-  ad(Sp(.045),sk,0,-.05,.43,hd);
+  const hd=new THREE.Group();hd.position.set(0,1.62,0);hd.scale.set(.67,.70,.67);g.add(hd);
+  const faceGeo=new THREE.LatheGeometry([[0,-.42],[.16,-.40],[.28,-.32],[.34,-.18],[.40,.02],[.40,.20],[.33,.35],[.20,.43],[0,.46]].map(p=>new THREE.Vector2(...p)),12);ad(faceGeo,sk,0,0,0,hd,F?.91:1.02,1,.94);
+  [-1,1].forEach(s=>{ad(Sp(.075),sk,s*(F?.41:.44),-.02,0,hd,.6,1,1);ad(Sp(.045,6,4),sk,s*.23,-.12,.28,hd,1,.7,.4)});
+  ad(new THREE.CylinderGeometry(.035,.072,.18,5),sk,0,-.035,.38,hd,1,1,.9).rotation.x=.24;
   [-1,1].forEach(s=>{const ex=s*.15;
     if(a.ey===2)ad(Bx(.13,.03,.03),0x15110c,ex,.04,.4,hd).rotation.z=-s*.12;
-    else{const r=(a.ey===1?.078:.056)*(F?1.08:1);ad(Sp(r,10,8),0x15110c,ex,.04,.395,hd,1,1.25,.55);ad(Sp(r*.32,6,5),0xffffff,ex+r*.25,.04+r*.45,.43,hd)}
+    else{const r=a.ey===1?.049:.040;ad(Sp(r,8,5),0xe5ded0,ex,.065,.345,hd,1.35,.65,.30);ad(Sp(r*.55,6,4),0x2c2119,ex,.065,.358,hd,.85,1,.40)}
     if(F)ad(Bx(.07,.02,.03),0x15110c,ex+s*.07,.1,.395,hd).rotation.z=-s*.55;
     if(F)ad(Bx(.12,.02,.03),hc,ex,.215,.385,hd).rotation.z=-s*.14;else ad(Bx(.16,.042,.03),hc,ex,.18,.39,hd).rotation.z=s*.05});
   const lc=F?0xc2455a:0x8a2f2f;
@@ -1006,7 +1006,7 @@ function collide(){const r=.3;
     const l=P.x-(a-r),rt=(b+r)-P.x,u=P.z-(c-r),dn=(d+r)-P.z,m=Math.min(l,rt,u,dn);
     if(m===l)P.x=a-r;else if(m===rt)P.x=b+r;else if(m===u)P.z=c-r;else P.z=d+r}}
   for(const [x,z,rad] of circles){const dx=P.x-x,dz=P.z-z,d=Math.hypot(dx,dz),m=rad+r;if(d<m&&d>0){P.x=x+dx/d*m;P.z=z+dz/d*m}}}
-function gY(x,z){for(const p of housingPlots)if(hrOwned(p.id)&&hrStage()>=1){const dz=z-(p.z-10),dx=Math.abs(x-p.x);if(dx<6&&dz>=-4&&dz<6)return p.floor;if(dx<1.5)for(const s of p.steps||[])if(dz>=s.near&&dz<s.far)return s.top;}const port=portSurface(x,z);if(port!==null)return port;const dx=Math.abs(x-HX),dz=z-HZ;
+function gY(x,z){for(const p of housingPlots)if(p.evolution&&hrOwned(p.id)&&hrStage()===3)for(const e of p.evolution)if(e.g.visible&&x>=e.floor[0]&&x<=e.floor[1]&&z>=e.floor[2]&&z<=e.floor[3])return e.y;for(const p of housingPlots)if(hrOwned(p.id)&&hrStage()>=1){const dz=z-(p.z-10),dx=Math.abs(x-p.x);if(dx<6&&dz>=-4&&dz<6)return p.floor;if(dx<1.5)for(const s of p.steps||[])if(dz>=s.near&&dz<s.far)return s.top;}const port=portSurface(x,z);if(port!==null)return port;const dx=Math.abs(x-HX),dz=z-HZ;
   if(dx<4.3&&Math.abs(dz)<3)return by+.555;
   if(dx<4.3&&dz>=3&&dz<3.3)return by+.5;
   if(dx<1.2){if(dz>=3.3&&dz<3.9)return by+.33;if(dz>=3.9&&dz<4.5)return by+.17}
@@ -1132,9 +1132,52 @@ const marketSigns=[];for(const [x,label,color] of [[-52,'FRVMENTA','#963e2d'],[-
 RCQA.villageTest=()=>[{name:'Village scenery batched',pass:villageScenery.length===3&&villageScenery.every(m=>m.isInstancedMesh&&m.count>0)},{name:'Cypress collision registered',pass:cypressSites.every(([x,z])=>circles.some(b=>b[0]===x&&b[1]===z))},{name:'Merchant signs finite',pass:marketSigns.length===2&&marketSigns.every(m=>Number.isFinite(m.position.y))},{name:'Farm plots preserved',pass:PLOT.length===6}];const villagePeople=[{id:'gaius',name:'Gaius',role:'Petani',x:88,z:30,tc:2,tip:'Enam petak tersedia. Siapkan benih dan air sebelum menanam.',item:'gandum',qty:5,reward:22},{id:'titus',name:'Titus',role:'Pengrajin',x:-48,z:89,tc:1,tip:'Bawa kayu ke bengkel. Papan dapat dijual kepada Marcus.',item:'papan',qty:3,reward:15},{id:'livia',name:'Livia',role:'Warga',x:-44,z:72,tc:3,tip:'Forum adalah tempat bertemu pedagang dan warga.',item:'sayur',qty:4,reward:28}];
 function citizenQuestState(){if(!legacy.citizenQuests||typeof legacy.citizenQuests!=='object'||Array.isArray(legacy.citizenQuests))legacy.citizenQuests={};return legacy.citizenQuests}
 function citizenDeliver(id){const n=villagePeople.find(p=>p.id===id);if(!n||citizenQuestState()[id]===true||inv[n.item]<n.qty)return false;inv[n.item]-=n.qty;wal.d+=n.reward;citizenQuestState()[id]=true;return true}
-function citizenTalk(n){modal(n.name+' · '+n.role,'<p>Salve, warga! '+n.tip+'</p><p>'+(citizenQuestState()[n.id]===true?'Terima kasih atas bantuanmu.':'Aku membutuhkan '+n.qty+' '+NM[n.item]+'. Imbalan '+n.reward+' D.')+'</p>');if(citizenQuestState()[n.id]!==true)btn('deliver','Serahkan barang',()=>{if(citizenDeliver(n.id))commit();citizenTalk(n)},inv[n.item]<n.qty)}
-for(const n of villagePeople){n.g=buildAvatar(Object.assign({},DEF,{tc:n.tc}));n.g.position.set(n.x,H(n.x,n.z),n.z);scene.add(n.g);n.action={x:n.x,z:n.z,r:2.3,t:'Bicara dengan '+n.name,f:()=>{citizenTalk(n);return ''}};acts.push(n.action)}
-function villagePeopleTick(dt){for(const n of villagePeople){const d=Math.hypot(P.x-n.x,P.z-n.z);n.g.visible=d<65;if(d<5){const a=Math.atan2(P.x-n.x,P.z-n.z)-n.g.rotation.y;n.g.rotation.y+=Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*4)}}}
+function citizenTalk(n){modal(n.name+' · '+n.role,'<p>Salve, warga! '+n.tip+'</p><p>Aktivitas: '+({home:'Pulang / di rumah',work:'Bekerja',rest:'Istirahat'}[n.mode]||'Bekerja')+'</p><p>'+(citizenQuestState()[n.id]===true?'Terima kasih atas bantuanmu.':'Aku membutuhkan '+n.qty+' '+NM[n.item]+'. Imbalan '+n.reward+' D.')+'</p>');if(citizenQuestState()[n.id]!==true)btn('deliver','Serahkan barang',()=>{if(citizenDeliver(n.id))commit();citizenTalk(n)},inv[n.item]<n.qty)}
+// Living citizens: role-specific homes and a game-clock schedule. No quest or economy state mutations.
+const villageHomes=[[109,15],[-61,94],[-27,94]];
+function citizenHome(n,i){
+ const [x,z]=villageHomes[i],g=new THREE.Group();scene.add(g);const w=3.6,d=3.0,h=2.35;let lo=Infinity,hi=-Infinity;
+ for(const a of [-1.8,0,1.8])for(const b of [-1.5,0,1.5]){const v=H(x+a,z+b);lo=Math.min(lo,v);hi=Math.max(hi,v);}
+ const y=hi+.09; masonryBox(w,y-lo+.15,d,'plinth',0xb2a391,x,y-(y-lo+.15)/2,z,g,'residential');
+ masonryBox(w,h,.24,'stone',0xe1d3b9,x,y+h/2,z-1.38,g,'residential');
+ for(const a of [-1,1]){masonryBox(.24,h,d-.24,'stone',0xe1d3b9,x+a*1.68,y+h/2,z+.12,g,'residential');masonryBox(1.05,h,.24,'stone',0xe1d3b9,x+a*1.275,y+h/2,z+1.38,g,'residential');}
+ masonryBox(1.5,.35,.24,'stone',0xe1d3b9,x,y+h-.175,z+1.38,g,'residential');quoinBand(g,x,y,z,w,d,h,'residential',1.5);romanRoof(x,y+h,z,w+.5,d+.5,.88,g);
+ const kit=storageKit('Citizen home '+n.id,g);kit.b(1.5,.14,.6,0x765334,x-.85,y+.45,z-.8);for(const a of [-.55,.55])kit.b(.14,.38,.48,0x654831,x-.85+a,y+.19,z-.8);kit.jar(x+1.15,y,z-.78,.65,0xb56d45);kit.finish();
+ const walls=[[x-1.8,x-1.56,z-1.5,z+1.5],[x+1.56,x+1.8,z-1.5,z+1.5],[x-1.8,x+1.8,z-1.5,z-1.26],[x-1.8,x-.75,z+1.26,z+1.5],[x+.75,x+1.8,z+1.26,z+1.5]];boxes.push(...walls);
+ return {g,x,z,y,entry:[x,z+2.2],rest:[x,z+.4],walls};
+}
+function citizenClear(x,z){
+ if(H(x,z)<-.55)return false;const pad=.38;
+ return !boxes.some(b=>x>b[0]-pad&&x<b[1]+pad&&z>b[2]-pad&&z<b[3]+pad)&&!circles.some(b=>Math.hypot(x-b[0],z-b[1])<b[2]+pad);
+}
+function citizenRoute(start,goal){
+ // A bounded local grid search, evaluated only when a schedule changes or a route is blocked.
+ const step=1.25,baseX=Math.min(start[0],goal[0])-8,baseZ=Math.min(start[1],goal[1])-8,nx=Math.ceil((Math.abs(start[0]-goal[0])+16)/step)+1,nz=Math.ceil((Math.abs(start[1]-goal[1])+16)/step)+1;
+ const ix=x=>Math.round((x-baseX)/step),iz=z=>Math.round((z-baseZ)/step),key=(x,z)=>z*nx+x,world=k=>[baseX+(k%nx)*step,baseZ+Math.floor(k/nx)*step];
+ const from=key(ix(start[0]),iz(start[1])),to=key(ix(goal[0]),iz(goal[1])),open=[from],cost=new Map([[from,0]]),prev=new Map(),closed=new Set(),heur=k=>{const a=world(k);return Math.hypot(a[0]-goal[0],a[1]-goal[1])};
+ const segment=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/.30));for(let i=1;i<=n;i++)if(!citizenClear(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true;};
+ if(segment(start,goal))return [goal];
+ let best=from;for(let iter=0;open.length&&iter<1800;iter++){open.sort((a,b)=>cost.get(b)+heur(b)-cost.get(a)-heur(a));const k=open.pop();if(closed.has(k))continue;closed.add(k);if(heur(k)<heur(best))best=k;if(k===to||heur(k)<2&&segment(world(k),goal)){best=k;break;}const x=k%nx,z=Math.floor(k/nx);for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const X=x+a,Z=z+b;if(X<0||Z<0||X>=nx||Z>=nz)continue;const j=key(X,Z);if(closed.has(j)||!segment(k===from?start:world(k),world(j)))continue;const c=cost.get(k)+Math.hypot(a,b)*step;if(c<(cost.get(j)??Infinity)){cost.set(j,c);prev.set(j,k);open.push(j);}}}
+ const route=[];for(let k=best;k!==from&&prev.has(k);k=prev.get(k))route.unshift(world(k));const end=route[route.length-1]||start;if(segment(end,goal))route.push(goal);return route;
+}
+function citizenPhase(t){const phase=((t/DAYLEN+.4/6.283)%1+1)%1;return phase<.10||phase>=.83?'home':phase<.47?'work':phase<.59?'rest':phase<.75?'work':'home';}
+function citizenPose(n,moving,mode,dt){n.phase+=dt*(moving?8:2.2);for(let i=0;i<2;i++){const sign=i?1:-1,walk=moving?Math.sin(n.phase+i*Math.PI)*.38:0;n.legs[i].rotation.x+=(walk-n.legs[i].rotation.x)*Math.min(1,dt*9);let arm=-walk*.7;if(!moving&&mode==='work')arm=-.30+Math.sin(n.phase*1.5+i*.6)*.20;if(!moving&&mode==='rest')arm=-.11;n.arms[i].rotation.x+=(arm-n.arms[i].rotation.x)*Math.min(1,dt*8);}}
+for(const [i,n] of villagePeople.entries()){
+ n.work=[n.x,n.z];n.home=citizenHome(n,i);n.rest=i===0?[92,24]:i===1?[-49,80]:[-42,80];n.mode='work';n.phase=0;n.route=[];n.retry=0;
+ n.g=buildAvatar(Object.assign({},DEF,{g:i===2?1:0,sk:i===1?3:1,hs:i===2?3:1,hc:i===1?2:1,ts:1,tc:n.tc,bd:i===1?1:0,hw:i===0?2:0}));n.g.position.set(n.x,H(n.x,n.z),n.z);scene.add(n.g);
+ const meshes=n.g.children.filter(m=>m.isMesh);const pivot=(parts,x,y)=>{const g=new THREE.Group();g.position.set(x,y,0);n.g.add(g);for(const m of parts){m.position.x-=x;m.position.y-=y;g.add(m);}return g;};
+ n.legs=[-1,1].map(k=>pivot(meshes.filter(m=>m.position.x*k>.05&&m.position.y<.7),k*.14,.65));n.arms=[-1,1].map(k=>pivot(meshes.filter(m=>m.position.x*k>.28&&m.position.y>.7&&m.position.y<1.4),k*.40,1.33));
+ n.action={get x(){return n.x},get z(){return n.z},r:2.3,t:()=> 'Bicara dengan '+n.name,f:()=>{citizenTalk(n);return ''}};acts.push(n.action);
+}
+function villagePeopleTick(dt){
+ const mode=citizenPhase(T);for(const n of villagePeople){let moving=false;const dist=Math.hypot(P.x-n.x,P.z-n.z),goal=mode==='home'?n.home.entry:mode==='rest'?n.rest:n.work;
+ if(n.mode!==mode){n.mode=mode;n.route=citizenRoute([n.x,n.z],goal);n.retry=3;}
+ n.retry-=dt;if(!n.route.length&&Math.hypot(goal[0]-n.x,goal[1]-n.z)>.5&&n.retry<=0){n.route=citizenRoute([n.x,n.z],goal);n.retry=5;}
+ if(dist<2.2){const ang=Math.atan2(P.x-n.x,P.z-n.z)-n.g.rotation.y;n.g.rotation.y+=Math.atan2(Math.sin(ang),Math.cos(ang))*Math.min(1,dt*5);}
+ else if(n.route.length){const target=n.route[0],dx=target[0]-n.x,dz=target[1]-n.z,d=Math.hypot(dx,dz);if(d<.16)n.route.shift();else{const step=Math.min(d,dt*1.5),x=n.x+dx/d*step,z=n.z+dz/d*step;if(citizenClear(x,z)){n.x=x;n.z=z;moving=true;const a=Math.atan2(dx,dz)-n.g.rotation.y;n.g.rotation.y+=Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*6);}else{n.route=[];n.retry=.5;}}}
+ n.g.position.set(n.x,H(n.x,n.z),n.z);n.g.visible=dist<65; if(n.g.visible)citizenPose(n,moving,mode,dt);
+ }}
+
 RCQA.citizenTest=()=>{const old={...inv},d=wal.d,prev=legacy.citizenQuests,out=[];const test=(name,f)=>{try{out.push({name,pass:!!f()})}catch(e){out.push({name,pass:false,error:String(e)})}};try{legacy.citizenQuests={};test('Three grounded interactive citizens',()=>villagePeople.length===3&&villagePeople.every(n=>acts.includes(n.action)&&n.g.parent===scene&&Math.abs(n.g.position.y-H(n.x,n.z))<.001));inv.gandum=5;test('Citizen delivery reward',()=>citizenDeliver('gaius')&&inv.gandum===0&&wal.d===d+22);test('Citizen reward cannot duplicate',()=>!citizenDeliver('gaius')&&wal.d===d+22);inv.papan=0;test('Citizen rejects insufficient items',()=>!citizenDeliver('titus'));test('Citizen rejects unknown identity',()=>!citizenDeliver('toString'));test('Citizen quest persists in JSON',()=>JSON.parse(JSON.stringify(legacy.citizenQuests)).gaius===true)}finally{Object.assign(inv,old);wal.d=d;if(prev===undefined)delete legacy.citizenQuests;else legacy.citizenQuests=prev;showInv()}return out};RCQA.heritageTest=()=>[{name:'Heritage palette exact',pass:heritage.grass.getHex()===0x596d42&&heritage.variation.getHex()===0x87945e&&heritage.dirt.getHex()===0x80634a&&heritage.stone.getHex()===0xc6b89f&&heritage.wood.getHex()===0x614936&&heritage.roof.getHex()===0xa65b43},{name:'Shared terrain texture',pass:tmat.map===heritageMap&&heritageMap.image.width===512},{name:'Terrain UV valid',pass:scene.children.filter(o=>o.isLOD).every(o=>o.levels.every(l=>{const g=l.object.geometry;return !g||g.attributes.uv&&g.attributes.uv.count===g.attributes.position.count}))},{name:'Terrain colors finite',pass:[[-20,17],[0,0],[-44,80],[90,30]].every(([x,z])=>{const c=tcol(x,z,H(x,z));return [c.r,c.g,c.b].every(v=>Number.isFinite(v)&&v>=0&&v<=1)})}];RCQA.cleanTerrainTest=()=>{const pixels=heritageMap.image.getContext('2d').getImageData(0,0,512,512).data;let clean=true;for(let i=0;i<pixels.length;i+=4)if(pixels[i]<248||pixels[i]>255){clean=false;break}return [{name:'Terrain texture subtle nonperiodic grain',pass:clean},{name:'No opaque road overlay',pass:rebuildRoads.every(m=>!m.visible)},{name:'Smooth terrain blend',pass:terrainSmooth(-1)===0&&terrainSmooth(.5)===.5&&terrainSmooth(2)===1},{name:'Terrain noise deterministic bounded',pass:terrainNoise(-2.3,4.1)===terrainNoise(-2.3,4.1)&&terrainNoise(-2.3,4.1)>=0&&terrainNoise(-2.3,4.1)<=1}]};RCQA.lightRemasterTest=()=>{const old=T;try{sky(DAYLEN*.2);const day=sun.intensity;sky(DAYLEN*.75);return [{name:'Soft shadow filter',pass:ren.shadowMap.type===THREE.PCFSoftShadowMap},{name:'Focused shadow camera',pass:shc.left===-24&&shc.right===24},{name:'Calibrated daylight',pass:day>0&&day<=.72},{name:'Night lighting bounded',pass:sun.intensity<.1&&moonLight.intensity>0&&hemi.intensity>=.34}]}finally{sky(old)}};const HOME_ROLES=['Petani','Pengrajin','Pedagang','Nelayan'],HOME_LEVELS=['Casa','Officina','Domus','Villa Romana'],HOME_COST=[[90,6,4],[180,12,8],[360,20,16]];
 function homeLevel(){return Math.max(0,Math.min(3,legacy.homeLevel|0))}
 function homeUpgrade(id){if(!hrOwned(id)||hrStage()!==3||homeLevel()>=3)return false;const [d,p,b]=HOME_COST[homeLevel()];if(wal.d<d||inv.papan<p||inv.balok<b)return false;wal.d-=d;inv.papan-=p;inv.balok-=b;legacy.homeLevel=homeLevel()+1;return true}
@@ -1152,19 +1195,44 @@ for(const p of housingPlots){
   if(role===3){kit.basket(x-.32,y,z,.64);kit.rod([x+.06,y+.035,z+.17],[x+.59,y+.035,z-.17],0x654831,.021);for(let i=0;i<3;i++)kit.mesh(propGeo.round,0x829b9c,x-.32+(i-1)*.095,y+.23,z,.047,.055,.14,0,i*.55,0);}
   kit.finish();kit.g.visible=false;p.homeDecor.push(kit.g);
  }
- // Cumulative, physically supported upgrades on existing porch columns, not floating trim.
- p.homeTrim=[];for(let i=0;i<3;i++){
-  const g=new THREE.Group();p.parts[2].add(g);const specs=[],z=p.z-4.35,top=p.porchSupports[0].postTop;
-  for(const a of [-5.4,5.4]){
-   if(i===0)specs.push([.34,.24,.34,0xa99b83,p.x+a,p.floor+.30,z]);
-   if(i===1)specs.push([.28,top-.68,.28,0xc6b89f,p.x+a,p.floor+(.42+top-.26)/2,z]);
-   if(i===2)specs.push([.34,.26,.34,0xc6b89f,p.x+a,p.floor+top-.13,z]);
+ // Cumulative buildings occupy only the free central/front strip, leaving facilities intact.
+ p.homeTrim=[];p.evolution=[];p.roleRooms=[];
+ for(let i=0;i<3;i++){
+  const g=new THREE.Group();p.parts[2].add(g);g.visible=false;p.homeTrim.push(g);
+  const x=p.x+(i===0?-3.9:i===1?3.9:0),z=p.z+(i===2?9:1),w=i===2?10:4.2,d=i===2?4.6:5.2,h=i===2?2.65:2.6;
+  let low=Infinity,high=-Infinity;for(let a=-w/2;a<=w/2+.001;a+=.35)for(let b=-d/2;b<=d/2+.001;b+=.35){const q=H(x+a,z+b);low=Math.min(low,q);high=Math.max(high,q);}
+  // Floor remains level, foundation extends under ground.
+  const y=high+.10,base=y-low+.12,cols=[],floor=[x-w/2,x+w/2,z-d/2,z+d/2];
+  masonryBox(w,base,d,'plinth',0xb2a391,x,y-base/2,z,g,'residential');
+  const kit=storageKit('Evolution '+p.id+' '+i,g),wood=0x654831;
+  if(i<2){
+   masonryBox(w,h,.26,'stone',0xe1d3b9,x,y+h/2,z-d/2+.13,g,'residential');
+   for(const k of [-1,1]){masonryBox(.26,h,d-.26,'stone',0xe1d3b9,x+k*(w/2-.13),y+h/2,z+.13,g,'residential');masonryBox(.30,h,.30,'brick',0xa45138,x+k*(w/2-.15),y+h/2,z-d/2+.15,g,'residential');masonryBox(.32,h,.32,'brick',0xa45138,x+k*(w/2-.16),y+h/2,z+d/2-.16,g,'residential');cols.push([x+k*(w/2-.13)-.13,x+k*(w/2-.13)+.13,z-d/2,z+d/2]);}
+   cols.push([x-w/2,x+w/2,z-d/2,z-d/2+.26]);romanRoof(x,y+h,z,w+.55,d+.50,1.05,g);
+   kit.b(w,.18,.22,wood,x,y+h-.09,z+d/2-.11);
+   if(i===0){p.roleRooms=[];for(let role=0;role<4;role++){
+    const k=storageKit('Room '+HOME_ROLES[role]+' '+p.id,g),zz=z-d/2+.70;
+    k.b(2.6,.13,.70,0x936744,x,y+.82,zz);for(const a of [-1.05,1.05])k.b(.15,.75,.55,wood,x+a,y+.375,zz);
+    if(role===0){k.basket(x-.70,y+.885,zz,.75);k.sack(x+.55,y+.885,zz,.62,0xc6ad83);k.crate(x-1.15,y,z+.45,.70,.52,.55);}
+    if(role===1){k.b(.60,.12,.37,0x858176,x-.55,y+.945,zz);k.rod([x+.25,y+.93,zz],[x+.78,y+.93,zz],wood,.035);k.b(.18,.18,.20,0x575750,x+.75,y+1.02,zz);k.crate(x-1.15,y,z+.45,.70,.52,.55);}
+    if(role===2){k.jar(x-.65,y+.885,zz,.65,0xb56d45);k.crate(x+.55,y+.885,zz,.65,.40,.55);k.crate(x-1.15,y,z+.45,.70,.52,.55);}
+    if(role===3){k.basket(x-.55,y+.885,zz,.70);k.rod([x+.05,y+.93,zz],[x+.95,y+.93,zz],wood,.022);k.jar(x-1.15,y,z+.45,.66,0xab6848);}
+    k.finish();k.g.visible=false;p.roleRooms.push(k.g);
+   }cols.push([x-1.3,x+1.3,z-d/2+.35,z-d/2+1.05],[x-1.5,x-.8,z+.10,z+.8]);}
+   else{kit.b(2.4,.12,.75,0x936744,x,y+.79,z-1.7);for(const a of [-.95,.95])kit.b(.14,.73,.55,wood,x+a,y+.365,z-1.7);kit.basket(x-.45,y+.85,z-1.7,.6);kit.jar(x+.52,y+.85,z-1.7,.55,0xb56d45);kit.rack(x-1.45,y,z+.2,.65,1.5,1.65,[.2,.78,1.35]);kit.crate(x-1.45,y+.2,z+.2,.48,.42,.55);cols.push([x-1.2,x+1.2,z-2.075,z-1.325],[x-1.775,x-1.125,z-.55,z+.95]);}
+  }else{
+   // Villa: open colonnaded reception terrace, center aisle remains walkable.
+   for(const a of [-4.7,4.7])for(const b of [-1.95,1.95]){masonryBox(.48,.24,.48,'plinth',0xb2a391,x+a,y+.12,z+b,g,'residential');masonryBox(.32,h-.46,.32,'stone',0xe1d3b9,x+a,y+h/2,z+b,g,'residential');kit.b(.52,.22,.52,0xc6b89f,x+a,y+h-.11,z+b);cols.push([x+a-.26,x+a+.26,z+b-.26,z+b+.26]);}
+   for(const b of [-1.95,1.95])kit.b(10,.24,.29,wood,x,y+h+.12,z+b);romanRoof(x,y+h+.24,z,10.4,4.9,.92,g);
+   for(const a of [-3.4,3.4]){kit.b(1.8,.12,.65,wood,x+a,y+.52,z);for(const k of [-.65,.65])kit.b(.17,.46,.48,wood,x+a+k,y+.23,z);cols.push([x+a-.9,x+a+.9,z-.325,z+.325]);}
+   kit.jar(x-4.05,y,z+1.1,.72,0xb56d45);kit.jar(x+4.05,y,z+1.1,.72,0xa66546);
   }
-  if(i===2)specs.push([11.04,.12,.27,0xa99b83,p.x,p.floor+top+.11,z]);
-  romanBatch(g,specs);g.visible=false;p.homeTrim.push(g);
+  kit.finish();p.evolution.push({g,floor,y,cols,x,z,w,d});
+  acts.push({x,z:z+d/2-.65,r:1.8,enabled:()=>hrOwned(p.id)&&hrStage()===3&&homeLevel()>i,t:()=>i===0?'Ruang profesi · '+(HOME_ROLES[legacy.homeRole]||'Petani'):i===1?'Ruang keluarga':'Teras penerimaan villa',f:()=>{if(i===0){const role=legacy.homeRole|0;modal('Ruang profesi · '+HOME_ROLES[role],'<p>Ruang kerja pribadi.</p>');if(role===0&&hfAllowed(p.id,'garden'))btn('garden','Kelola kebun',()=>hfGardenMenu(p.id));if(role===1){btn('wood','Olah kayu',woodMenu);btn('stone','Pahat batu',stoneMenu);}if(role===2&&hwOwned(p.id))btn('store','Buka gudang',()=>hwMenu(p.id));if(role===3)btn('fish','Catatan memancing',()=>modal('Nelayan','<p>Bawa joran dan umpan ke Portus Fertilis.</p>'));}else if(i===1){modal('Ruang keluarga','<p>Tempat menyimpan kebutuhan dan makan bersama.</p>');if(liHas(p.id,'table'))btn('meal','Makan / minum',()=>liUse(p.id,'table'));if(liHas(p.id,'chest'))btn('store','Peti barang',()=>liUse(p.id,'chest'));}else{modal('Teras Villa Romana','<p>Tempat menerima tamu dan beristirahat.</p>');if(liHas(p.id,'chair'))btn('rest','Istirahat',()=>liUse(p.id,'chair'));}return ''}});
  }
+
 }
-const oldSyncHR=syncHR;syncHR=function(){oldSyncHR();for(const p of housingPlots){const active=hrOwned(p.id)&&hrStage()===3;p.homeDecor.forEach((g,i)=>g.visible=active&&legacy.homeRole===i);p.homeTrim.forEach((g,i)=>g.visible=active&&homeLevel()>i)}};
+const oldSyncHR=syncHR;syncHR=function(){oldSyncHR();for(const p of housingPlots){const active=hrOwned(p.id)&&hrStage()===3;p.homeDecor.forEach((g,i)=>g.visible=active&&legacy.homeRole===i);p.homeTrim.forEach((g,i)=>{g.visible=active&&homeLevel()>i;if(g.visible)for(const b of p.evolution[i].cols){hrCols.push(b);boxes.push(b)}});p.roleRooms.forEach((g,i)=>g.visible=active&&homeLevel()>0&&(legacy.homeRole|0)===i)}};
 RCQA.architectureTest=()=>{const old={h:legacy.homestead,s:legacy.hrStage,l:legacy.homeLevel,d:wal.d,p:inv.papan,b:inv.balok};try{legacy.homestead='HR-001';legacy.hrStage=3;legacy.homeLevel=0;wal.d=90;inv.papan=6;inv.balok=4;const ok=homeUpgrade('HR-001');return [{name:'Modular facades',pass:!!founderFacade&&housingPlots.every(p=>p.arch.children.length===3&&p.arch.children.every(m=>m.isInstancedMesh))},{name:'Housing upgrade atomic',pass:ok&&homeLevel()===1&&wal.d===0&&inv.papan===0&&inv.balok===0},{name:'Housing upgrade rejects insufficient',pass:!homeUpgrade('HR-001')},{name:'Profession variants',pass:housingPlots.every(p=>p.homeDecor.length===4)}]}finally{legacy.homestead=old.h;legacy.hrStage=old.s;legacy.homeLevel=old.l;wal.d=old.d;inv.papan=old.p;inv.balok=old.b;syncHR()}};
 // Visual QA: enabled only by explicit query parameter in the sandbox.
 if(new URLSearchParams(location.search).get('visualQA')==='1'){
@@ -1254,6 +1322,9 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  test('Fixed building vegetation excluded',(()=>{const m=new THREE.Matrix4(),v=new THREE.Vector3(),scale=new THREE.Vector3();return [gr,fw,fst].every(a=>{for(let i=0;i<a.count;i++){a.getMatrixAt(i,m);v.setFromMatrixPosition(m);scale.setFromMatrixScale(m);if(fixedBuildingFootprint(v.x,v.z)&&scale.length()>1e-6)return false;}return true;});})(),hiddenDecor);
  const sectors=['founder','residential','founder-storage','private-storage','legacy-house','farm','market','workshop','forum','port','livestock'];
  test('Heritage masonry across all built sectors',sectors.every(k=>masonryRegistry.some(x=>x.sector===k)),sectors.map(k=>({sector:k,surfaces:masonryRegistry.filter(x=>x.sector===k).length})));
+ test('Home evolution adds distinct usable floor areas',housingPlots.every(p=>p.evolution.length===3&&p.evolution.every(e=>e.w*e.d>15&&e.cols.length>0&&e.floor.every(Number.isFinite))&&p.roleRooms.length===4),housingPlots.map(p=>p.evolution.map(e=>e.w*e.d)));
+ test('Citizen routines and live interaction coordinates',villagePeople.every(n=>n.home.g.parent===scene&&n.action.x===n.x&&n.action.z===n.z&&n.legs.length===2&&n.arms.length===2)&&['home','work','rest'].every(k=>Array.from({length:48},(_,i)=>citizenPhase(i*DAYLEN/48)).includes(k)),villagePeople.map(n=>n.id));
+ test('Animal rigs remain articulated',animals.every(a=>a.lg.length===(a.k==='chick'?2:4)&&a.hd&&a.tails.length>0),animals.length);
  test('Heritage atlases shared and bounded',Object.keys(masonryAtlases).length===3&&Object.values(masonryAtlases).every(t=>t.image.width===256&&t.image.height===256)&&masonryRegistry.every(x=>x.mesh.material.userData.heritageSurface===x.kind),masonryRegistry.length);
  return {results,failed:results.filter(r=>!r.pass).length};
  };

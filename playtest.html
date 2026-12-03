@@ -841,8 +841,14 @@ function wander(dt){for(const a of animals){if(a.privatePen&&!hlOwned(a.privateP
  const idle=Math.max(0,Math.sin(T*(a.k==='chick'?2.8:.75)+a.ph)),target=mv?.035*Math.sin(a.phase): -idle*(a.k==='chick'?.65:.48);a.hd.rotation.z+=(target-a.hd.rotation.z)*Math.min(1,dt*7);a.hd.position.y=a.hy;if(a.k!=='chick'){const cycle=(T+a.ph*3)%14,graze=cycle>7&&cycle<12?Math.min(1,(cycle-7)*1.5,(12-cycle)*1.5):0;const bend=mv?0:-graze*1.45;a.neck.rotation.z+=(bend-a.neck.rotation.z)*Math.min(1,dt*4);a.hd.rotation.z=mv?.035*Math.sin(a.phase):-graze*.28;}a.tails.forEach(t=>t.rotation.y=Math.sin(T*2+a.ph)*.25);a.ears.forEach((e,i)=>e.rotation.z=Math.sin(T*1.7+a.ph+i)*.09);a.wings.forEach((w,i)=>w.rotation.x=(i?1:-1)*Math.max(0,Math.sin(T*.7+a.ph)-.95)*5);
 }}
 let last=performance.now(),fc=0,ft=0,fn=0;const fe=document.getElementById('fps');
+// Conservative view-frustum culling for non-shadow-casting resource chunks.
+const resourceFrustum=new THREE.Frustum(),resourceVP=new THREE.Matrix4();
+function resourceBounds(ch,tree){if(!ch.viewBounds){const b=new THREE.Box3();for(const o of ch.items){const pad=tree?3:1,up=tree?9:1.5;b.expandByPoint(new THREE.Vector3(o.x-pad,o.y-1,o.z-pad));b.expandByPoint(new THREE.Vector3(o.x+pad,o.y+up,o.z+pad));}ch.viewBounds=b;}return ch.viewBounds}
+function cullResources(camera){camera.updateMatrixWorld(true);resourceVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);resourceFrustum.setFromProjectionMatrix(resourceVP);const range=qCur==='hi'?150:qCur==='mid'?105:75;const pos=camera.position;
+for(const ch of forestChunks.values())ch.g.visible=Math.hypot(pos.x-ch.x,pos.z-ch.z)<range+17&&resourceFrustum.intersectsBox(resourceBounds(ch,true));
+for(const ch of rockChunks.values())ch.mesh.visible=Math.hypot(pos.x-ch.x,pos.z-ch.z)<range+23&&resourceFrustum.intersectsBox(resourceBounds(ch,false));}
 function loop(t){requestAnimationFrame(loop);if(window.RCQA?.visualPaused)return;const realDt=Math.max(0,(t-last)/1000),dt=Math.min(.05,realDt);last=t;
-  const px=P.x,pz=P.z;step(dt);survivalTick(dt,Math.hypot(P.x-px,P.z-pz));wander(dt);anim(dt);legacyTick(dt);villagePeopleTick(dt);if((fn%12)===0){const range=qCur==='hi'?150:qCur==='mid'?105:75;for(const ch of forestChunks.values())ch.g.visible=Math.hypot(P.x-ch.x,P.z-ch.z)<range+17;for(const ch of rockChunks.values())ch.mesh.visible=Math.hypot(P.x-ch.x,P.z-ch.z)<range+23;}ren.shadowMap.autoUpdate=false;if((fn++%(qCur==='hi'?2:4))===0&&sun.castShadow)ren.shadowMap.needsUpdate=true;ren.render(scene,cam);fc++;ft+=realDt;if(ft>.6){const f=fc/ft;fe.textContent=Math.round(f)+' fps · '+clockLbl+' · '+qCur+' · '+ren.info.render.calls+' DC';qAuto(f);fc=0;ft=0}}
+  const px=P.x,pz=P.z;step(dt);survivalTick(dt,Math.hypot(P.x-px,P.z-pz));wander(dt);anim(dt);legacyTick(dt);villagePeopleTick(dt);cullResources(cam);ren.shadowMap.autoUpdate=false;if((fn++%(qCur==='hi'?2:4))===0&&sun.castShadow)ren.shadowMap.needsUpdate=true;ren.render(scene,cam);fc++;ft+=realDt;if(ft>.6){const f=fc/ft;fe.textContent=Math.round(f)+' fps · '+clockLbl+' · '+qCur+' · '+ren.info.render.calls+' DC';qAuto(f);fc=0;ft=0}}
 // Day 3 systems: single local authority; no network or real money.
 let legacyOpen=false, fishing=null;
 const panel=document.createElement('div');panel.id='legacyPanel';panel.style.cssText='position:fixed;inset:0;z-index:59;background:rgba(15,13,9,.88);display:none;align-items:center;justify-content:center;padding:14px;touch-action:pan-y';panel.innerHTML='<div class="sbox" id="legacyBody"></div>';document.body.appendChild(panel);
@@ -996,12 +1002,13 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  test('Tabletop height relative to player',tables.length===4&&tables.every(b=>b.max.y-by-.555>=.5&&b.max.y-by-.555<=.9),tables.map(b=>b.max.y-by-.555));
  const legs=boxes.filter(b=>{const c=b.getCenter(new THREE.Vector3()),d=b.getSize(new THREE.Vector3());return Math.abs(Math.abs(c.x-(HX-.6))-.7)<.03&&Math.abs(Math.abs(c.z-(HZ-.9))-.35)<.03&&d.y>.5&&d.y<.6});
  test('Table supported by four legs',legs.length===4&&legs.every(b=>Math.abs(b.min.y-by-.555)<.04&&tables.some(t=>Math.abs(t.min.y-b.max.y)<.04)),legs.length);
+ test('Resource chunk bounds contain full growth envelope',[...forestChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,true).containsPoint(new THREE.Vector3(o.x,o.y+7,o.z))))&&[...rockChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,false).containsPoint(new THREE.Vector3(o.x,o.y+.8,o.z)))),{forestChunks:forestChunks.size,rockChunks:rockChunks.size});
  return {results,failed:results.filter(r=>!r.pass).length};
  };
  RCQA.captureView=(name,night=false,fire=false)=>{
  const a=shots[name];if(!a)throw Error('Unknown shot '+name);
  qSel='hi';if(qCur!=='hi')applyQ('hi');T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
- cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);
+ cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);cullResources(cam);
  ren.shadowMap.needsUpdate=true;ren.render(scene,cam);
  const stats={name,night,fire,calls:ren.info.render.calls,triangles:ren.info.render.triangles,geometries:ren.info.memory.geometries};
  return {stats,png:ren.domElement.toDataURL('image/png')};

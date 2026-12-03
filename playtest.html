@@ -220,7 +220,9 @@ const hearthModel=new THREE.Group();scene.add(hearthModel);
 {const x=HX-2.6,y=by+.555,z=HZ-2.4,stone=0x9b9384,trim=0xc6b89f;
 const specs=[[1.7,.14,.68,stone,0,.07,0],[1.46,.12,.56,trim,0,.2,0],[1.46,.88,.13,stone,0,.7,-.25],[.25,.88,.56,stone,-.605,.7,0],[.25,.88,.56,stone,.605,.7,0],[1.46,.16,.62,trim,0,1.22,0],[.58,2.65,.48,stone,0,2.98,0],[.76,.14,.66,trim,0,4.375,0]];
 romanBatch(hearthModel,specs.map(([w,h,d,c,a,b,k])=>[w,h,d,c,x+a,y+b,z+k]));
-const hood=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,4),mat(stone));hood.geometry.dispose();const v=[];const low=[[-.73,-.31],[.73,-.31],[.73,.31],[-.73,.31]],high=[[-.29,-.24],[.29,-.24],[.29,.24],[-.29,.24]];for(let i=0;i<4;i++){const j=(i+1)%4;const A=[...low[i]],B=[...low[j]],C=[...high[j]],D=[...high[i]];for(const [p,h] of [[A,1.30],[D,1.655],[B,1.30],[B,1.30],[D,1.655],[C,1.655]])v.push(p[0],h,p[1])}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.computeVertexNormals();hood.geometry=geo;hood.position.set(x,y,z);hood.castShadow=hood.receiveShadow=true;hearthModel.add(hood);
+// Retain part identities for geometry inspection, including instanced boxes.
+{const ids=['foundation','hearth','back','leftPier','rightPier','lintel','shaft','cap'];for(const m of hearthModel.children){if(!m.isInstancedMesh)continue;const c=m.material.color.getHex();m.userData.qaParts=specs.map((v,i)=>({v,i})).filter(o=>o.v[3]===c).map(o=>ids[o.i]);}}
+const hood=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,4),mat(stone));hood.geometry.dispose();const v=[];const low=[[-.73,-.31],[.73,-.31],[.73,.31],[-.73,.31]],high=[[-.29,-.24],[.29,-.24],[.29,.24],[-.29,.24]];for(let i=0;i<4;i++){const j=(i+1)%4;const A=[...low[i]],B=[...low[j]],C=[...high[j]],D=[...high[i]];for(const [p,h] of [[A,1.30],[D,1.655],[B,1.30],[B,1.30],[D,1.655],[C,1.655]])v.push(p[0],h,p[1])}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.computeVertexNormals();hood.geometry=geo;hood.name='QA-Hearth-Hood';hood.position.set(x,y,z);hood.castShadow=hood.receiveShadow=true;hearthModel.add(hood);
 for(const a of [-.21,.21]){const log=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.38,7),mat(0x614936));log.rotation.x=Math.PI/2;log.position.set(x+a,y+.31,z);hearthModel.add(log)}
 }
 colBox(HX-3.45,HX-1.75,HZ-2.7,HZ-2.1);
@@ -957,26 +959,56 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  'roof-interior':[HX+2,by+2,HZ+1,HX-2,by+3.5,HZ-1],
  'furniture':[HX+1.8,by+2.1,HZ+1.6,HX-.6,by+1,HZ-.9]
  };
+ shots['chimney-exterior']=[HX-7,by+6.7,HZ-8,HX-2.6,by+4,HZ-2.4];
+ shots['rear-wall']=[HX+1,by+2.1,HZ+1,HX,by+1.8,HZ-2.5];
  RCQA.visualShots=()=>Object.keys(shots);
+ RCQA.architectureDiagnostics=()=>{
+ const results=[],parts={};const test=(name,pass,details)=>results.push({name,pass:!!pass,details});
+ scene.updateMatrixWorld(true);
+ const local=new THREE.Matrix4(),world=new THREE.Matrix4();
+ for(const m of hearthModel.children){if(m.isInstancedMesh){m.geometry.computeBoundingBox();for(let i=0;i<m.count;i++){m.getMatrixAt(i,local);world.multiplyMatrices(m.matrixWorld,local);const id=m.userData.qaParts?.[i];if(id)parts[id]=m.geometry.boundingBox.clone().applyMatrix4(world)}}else if(m.name==='QA-Hearth-Hood')parts.hood=new THREE.Box3().setFromObject(m)}
+ const required=['foundation','hearth','back','leftPier','rightPier','lintel','hood','shaft','cap'];test('Hearth named physical parts',required.every(k=>parts[k]),Object.keys(parts));
+ if(required.every(k=>parts[k])){
+ const p=parts,eps=.035,center=b=>b.getCenter(new THREE.Vector3()),size=b=>b.getSize(new THREE.Vector3());
+ const join=(a,b)=>Math.abs(p[a].max.y-p[b].min.y)<=eps;
+ const width=p.rightPier.min.x-p.leftPier.max.x,height=p.lintel.min.y-p.hearth.max.y;
+ test('Foundation rests on finished floor',Math.abs(p.foundation.min.y-(by+.555))<eps,p.foundation.min.y-(by+.555));
+ for(const [a,b] of [['foundation','hearth'],['hearth','leftPier'],['hearth','rightPier'],['leftPier','lintel'],['rightPier','lintel'],['lintel','hood'],['hood','shaft'],['shaft','cap']])test(a+' joins '+b,join(a,b),p[b].min.y-p[a].max.y);
+ test('Usable fire opening',width>=.65&&width<=1.35&&height>=.55&&height<=1.15,{width,height});
+ test('Chimney aligned with hearth',Math.abs(center(p.shaft).x-center(p.hearth).x)<eps&&Math.abs(center(p.shaft).z-center(p.hearth).z)<eps,center(p.shaft).toArray());
+ test('Chimney is narrower than firebox',size(p.shaft).x<size(p.hearth).x*.6&&size(p.shaft).z<=size(p.hearth).z,size(p.shaft).toArray());
+ const roofY=by+3.35+1.65*(1-Math.abs(center(p.shaft).z-HZ)/3.5);
+ test('Chimney reaches above roof',p.shaft.min.y<roofY&&p.cap.max.y>roofY+.35,{roofY,top:p.cap.max.y});
+ const minClear=Math.min(...[-3.9,-1.95,0,1.95,3.9].map(a=>Math.abs(HX+a-center(p.shaft).x)-size(p.shaft).x/2-.075));
+ test('Chimney clear of rafter planes',minClear>.05,minClear);
+ }
+ const boxes=[];for(const m of furniture.children){if(m.isInstancedMesh){m.geometry.computeBoundingBox();for(let i=0;i<m.count;i++){m.getMatrixAt(i,local);world.multiplyMatrices(m.matrixWorld,local);boxes.push(m.geometry.boundingBox.clone().applyMatrix4(world))}}else if(m.isMesh)boxes.push(new THREE.Box3().setFromObject(m))}
+ const tables=boxes.filter(b=>{const c=b.getCenter(new THREE.Vector3()),d=b.getSize(new THREE.Vector3());return Math.abs(c.x-(HX-.6))<.05&&d.x>1.6&&d.z<.25});
+ test('Tabletop height relative to player',tables.length===4&&tables.every(b=>b.max.y-by-.555>=.5&&b.max.y-by-.555<=.9),tables.map(b=>b.max.y-by-.555));
+ const legs=boxes.filter(b=>{const c=b.getCenter(new THREE.Vector3()),d=b.getSize(new THREE.Vector3());return Math.abs(Math.abs(c.x-(HX-.6))-.7)<.03&&Math.abs(Math.abs(c.z-(HZ-.9))-.35)<.03&&d.y>.5&&d.y<.6});
+ test('Table supported by four legs',legs.length===4&&legs.every(b=>Math.abs(b.min.y-by-.555)<.04&&tables.some(t=>Math.abs(t.min.y-b.max.y)<.04)),legs.length);
+ return {results,failed:results.filter(r=>!r.pass).length};
+ };
  RCQA.captureView=(name,night=false,fire=false)=>{
  const a=shots[name];if(!a)throw Error('Unknown shot '+name);
- T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
+ qSel='hi';if(qCur!=='hi')applyQ('hi');T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
  cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);
  ren.shadowMap.needsUpdate=true;ren.render(scene,cam);
  const stats={name,night,fire,calls:ren.info.render.calls,triangles:ren.info.render.triangles,geometries:ren.info.memory.geometries};
  return {stats,png:ren.domElement.toDataURL('image/png')};
  };
  // Only exact duplicate static meshes in the same parent are eligible.
+ const hiddenByQA=[];RCQA.restoreVisualDuplicates=()=>{for(const o of hiddenByQA)o.visible=true;hiddenByQA.length=0;};
  RCQA.correctVisualDuplicates=(apply=false)=>{
  const candidates=[],seen=new Map();scene.updateMatrixWorld(true);
- scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!o.visible||o.children.length||!o.parent||Array.isArray(o.material)||o.material.transparent)return;
+ for(const root of [founderShell,hearthModel,furniture,interiorFinish])root.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!o.visible||o.children.length||!o.parent||Array.isArray(o.material)||o.material.transparent)return;
  if(!['BoxGeometry','BoxBufferGeometry'].includes(o.geometry.type))return;
  const p=o.geometry.parameters;if(!p)return;
  const key=JSON.stringify([o.parent.uuid,o.material.uuid,p,o.matrixWorld.elements,o.castShadow,o.receiveShadow]);
  if(seen.has(key))candidates.push(o);else seen.set(key,o);
  });
  // QA-only preview: never remove source objects or persist save changes.
- if(apply)for(const o of candidates)o.visible=false;
+ if(apply)for(const o of candidates){hiddenByQA.push(o);o.visible=false;}
  return {count:candidates.length,ids:candidates.map(o=>o.id),applied:apply};
  };
  RCQA.inspectGeometry=()=>{const issues=[];let meshes=0;scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh)return;meshes++;const a=o.geometry?.attributes?.position?.array;if(!a||!a.every(Number.isFinite))issues.push({type:'invalid-vertices',id:o.id});if(!o.matrixWorld.elements.every(Number.isFinite))issues.push({type:'invalid-transform',id:o.id});if(o.isInstancedMesh&&!o.instanceMatrix.array.every(Number.isFinite))issues.push({type:'invalid-instance',id:o.id})});return {meshes,issues}};

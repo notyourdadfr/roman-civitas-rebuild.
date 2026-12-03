@@ -157,7 +157,7 @@ const clouds=[],cmat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:tru
 for(let i=0;i<16;i++){const g=new THREE.Group();for(let j=0;j<4;j++){const m=new THREE.Mesh(new THREE.SphereGeometry(10+R()*8,8,6),cmat);m.scale.y=.45;m.position.set(j*12-18,R()*3,R()*8);g.add(m)}g.position.set((R()-.5)*600,110+R()*40,(R()-.5)*600);scene.add(g);clouds.push(g)}
 const mc={};const mat=c=>mc[c]||(mc[c]=new THREE.MeshLambertMaterial({color:c}));
 let NS=false;const staticBoxGeo=new Map();function box(w,h,d,c,x,y,z,p){const key=w+','+h+','+d;let geo=staticBoxGeo.get(key);if(!geo){geo=new THREE.BoxGeometry(w,h,d);staticBoxGeo.set(key,geo)}const m=new THREE.Mesh(geo,mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=!NS;(p||scene).add(m);return m}
-const boxes=[],circles=[];
+const boxes=[],circles=[],citizenHomeFloors=[];
 const colBox=(x0,x1,z0,z1)=>boxes.push([x0,x1,z0,z1]);
 
 // Terrain: chunk 80x80 + LOD (dekat detail, jauh kasar) + skirt anti-retak
@@ -1006,7 +1006,7 @@ function collide(){const r=.3;
     const l=P.x-(a-r),rt=(b+r)-P.x,u=P.z-(c-r),dn=(d+r)-P.z,m=Math.min(l,rt,u,dn);
     if(m===l)P.x=a-r;else if(m===rt)P.x=b+r;else if(m===u)P.z=c-r;else P.z=d+r}}
   for(const [x,z,rad] of circles){const dx=P.x-x,dz=P.z-z,d=Math.hypot(dx,dz),m=rad+r;if(d<m&&d>0){P.x=x+dx/d*m;P.z=z+dz/d*m}}}
-function gY(x,z){for(const p of housingPlots)if(p.evolution&&hrOwned(p.id)&&hrStage()===3)for(const e of p.evolution)if(e.g.visible&&x>=e.floor[0]&&x<=e.floor[1]&&z>=e.floor[2]&&z<=e.floor[3])return e.y;for(const p of housingPlots)if(hrOwned(p.id)&&hrStage()>=1){const dz=z-(p.z-10),dx=Math.abs(x-p.x);if(dx<6&&dz>=-4&&dz<6)return p.floor;if(dx<1.5)for(const s of p.steps||[])if(dz>=s.near&&dz<s.far)return s.top;}const port=portSurface(x,z);if(port!==null)return port;const dx=Math.abs(x-HX),dz=z-HZ;
+function gY(x,z){for(const h of citizenHomeFloors)if(Math.abs(x-h.x)<1.8&&Math.abs(z-h.z)<1.5)return h.y;for(const p of housingPlots)if(p.evolution&&hrOwned(p.id)&&hrStage()===3)for(const e of p.evolution)if(e.g.visible&&x>=e.floor[0]&&x<=e.floor[1]&&z>=e.floor[2]&&z<=e.floor[3])return e.y;for(const p of housingPlots)if(hrOwned(p.id)&&hrStage()>=1){const dz=z-(p.z-10),dx=Math.abs(x-p.x);if(dx<6&&dz>=-4&&dz<6)return p.floor;if(dx<1.5)for(const s of p.steps||[])if(dz>=s.near&&dz<s.far)return s.top;}const port=portSurface(x,z);if(port!==null)return port;const dx=Math.abs(x-HX),dz=z-HZ;
   if(dx<4.3&&Math.abs(dz)<3)return by+.555;
   if(dx<4.3&&dz>=3&&dz<3.3)return by+.5;
   if(dx<1.2){if(dz>=3.3&&dz<3.9)return by+.33;if(dz>=3.9&&dz<4.5)return by+.17}
@@ -1136,14 +1136,18 @@ function citizenTalk(n){modal(n.name+' · '+n.role,'<p>Salve, warga! '+n.tip+'</
 // Living citizens: role-specific homes and a game-clock schedule. No quest or economy state mutations.
 const villageHomes=[[109,15],[-61,94],[-27,94]];
 function citizenHome(n,i){
- const [x,z]=villageHomes[i],g=new THREE.Group();scene.add(g);const w=3.6,d=3.0,h=2.35;let lo=Infinity,hi=-Infinity;
+ const [bx,bz]=villageHomes[i],g=new THREE.Group();scene.add(g);const w=3.6,d=3.0,h=2.35;
+ const fits=(x,z)=>{for(let a=-2.05;a<=2.05;a+=.5)for(let b=-1.75;b<=2.75;b+=.5)if(!citizenClear(x+a,z+b))return false;return true;};
+ let site=null;for(let r=0;r<=12&&!site;r+=2)for(const a of r===0?[0]:[-r,0,r])for(const b of r===0?[0]:[-r,0,r]){if(site||Math.max(Math.abs(a),Math.abs(b))!==r)continue;if(fits(bx+a,bz+b))site=[bx+a,bz+b];}
+ if(!site)throw Error('No clear citizen home site '+n.id);
+ const [x,z]=site;let lo=Infinity,hi=-Infinity;
  for(const a of [-1.8,0,1.8])for(const b of [-1.5,0,1.5]){const v=H(x+a,z+b);lo=Math.min(lo,v);hi=Math.max(hi,v);}
  const y=hi+.09; masonryBox(w,y-lo+.15,d,'plinth',0xb2a391,x,y-(y-lo+.15)/2,z,g,'residential');
  masonryBox(w,h,.24,'stone',0xe1d3b9,x,y+h/2,z-1.38,g,'residential');
  for(const a of [-1,1]){masonryBox(.24,h,d-.24,'stone',0xe1d3b9,x+a*1.68,y+h/2,z+.12,g,'residential');masonryBox(1.05,h,.24,'stone',0xe1d3b9,x+a*1.275,y+h/2,z+1.38,g,'residential');}
  masonryBox(1.5,.35,.24,'stone',0xe1d3b9,x,y+h-.175,z+1.38,g,'residential');quoinBand(g,x,y,z,w,d,h,'residential',1.5);romanRoof(x,y+h,z,w+.5,d+.5,.88,g);
  const kit=storageKit('Citizen home '+n.id,g);kit.b(1.5,.14,.6,0x765334,x-.85,y+.45,z-.8);for(const a of [-.55,.55])kit.b(.14,.38,.48,0x654831,x-.85+a,y+.19,z-.8);kit.jar(x+1.15,y,z-.78,.65,0xb56d45);kit.finish();
- const walls=[[x-1.8,x-1.56,z-1.5,z+1.5],[x+1.56,x+1.8,z-1.5,z+1.5],[x-1.8,x+1.8,z-1.5,z-1.26],[x-1.8,x-.75,z+1.26,z+1.5],[x+.75,x+1.8,z+1.26,z+1.5]];boxes.push(...walls);
+ const walls=[[x-1.8,x-1.56,z-1.5,z+1.5],[x+1.56,x+1.8,z-1.5,z+1.5],[x-1.8,x+1.8,z-1.5,z-1.26],[x-1.8,x-.75,z+1.26,z+1.5],[x+.75,x+1.8,z+1.26,z+1.5]];boxes.push(...walls);citizenHomeFloors.push({x,z,y});
  return {g,x,z,y,entry:[x,z+2.2],rest:[x,z+.4],walls};
 }
 function citizenClear(x,z){
@@ -1170,18 +1174,21 @@ for(const [i,n] of villagePeople.entries()){
  n.action={get x(){return n.x},get z(){return n.z},r:2.3,t:()=> 'Bicara dengan '+n.name,f:()=>{citizenTalk(n);return ''}};acts.push(n.action);
 }
 function villagePeopleTick(dt){
- const mode=citizenPhase(T);for(const n of villagePeople){let moving=false;const dist=Math.hypot(P.x-n.x,P.z-n.z),goal=mode==='home'?n.home.entry:mode==='rest'?n.rest:n.work;
- if(n.mode!==mode){n.mode=mode;n.route=citizenRoute([n.x,n.z],goal);n.retry=3;}
- n.retry-=dt;if(!n.route.length&&Math.hypot(goal[0]-n.x,goal[1]-n.z)>.5&&n.retry<=0){n.route=citizenRoute([n.x,n.z],goal);n.retry=5;}
+ const mode=citizenPhase(T);for(const n of villagePeople){let moving=false;const dist=Math.hypot(P.x-n.x,P.z-n.z),goal=mode==='home'?n.home.rest:mode==='rest'?n.rest:n.work;
+ const plan=()=>{const inside=Math.abs(n.x-n.home.x)<1.8&&Math.abs(n.z-n.home.z)<1.5;
+ if(mode==='home'){if(inside)return [n.home.rest];const path=citizenRoute([n.x,n.z],n.home.entry);const end=path[path.length-1]||[n.x,n.z];if(Math.hypot(end[0]-n.home.entry[0],end[1]-n.home.entry[1])<.2)path.push(n.home.rest);return path;}
+ if(inside)return [n.home.entry,...citizenRoute(n.home.entry,goal)];return citizenRoute([n.x,n.z],goal);};
+ if(n.mode!==mode){n.mode=mode;n.route=plan();n.retry=3;}
+ n.retry-=dt;if(!n.route.length&&Math.hypot(goal[0]-n.x,goal[1]-n.z)>.5&&n.retry<=0){n.route=plan();n.retry=5;}
  if(dist<2.2){const ang=Math.atan2(P.x-n.x,P.z-n.z)-n.g.rotation.y;n.g.rotation.y+=Math.atan2(Math.sin(ang),Math.cos(ang))*Math.min(1,dt*5);}
  else if(n.route.length){const target=n.route[0],dx=target[0]-n.x,dz=target[1]-n.z,d=Math.hypot(dx,dz);if(d<.16)n.route.shift();else{const step=Math.min(d,dt*1.5),x=n.x+dx/d*step,z=n.z+dz/d*step;if(citizenClear(x,z)){n.x=x;n.z=z;moving=true;const a=Math.atan2(dx,dz)-n.g.rotation.y;n.g.rotation.y+=Math.atan2(Math.sin(a),Math.cos(a))*Math.min(1,dt*6);}else{n.route=[];n.retry=.5;}}}
- n.g.position.set(n.x,H(n.x,n.z),n.z);n.g.visible=dist<65; if(n.g.visible)citizenPose(n,moving,mode,dt);
+ n.g.position.set(n.x,gY(n.x,n.z),n.z);n.g.visible=dist<65; if(n.g.visible)citizenPose(n,moving,mode,dt);
  }}
 
 RCQA.citizenTest=()=>{const old={...inv},d=wal.d,prev=legacy.citizenQuests,out=[];const test=(name,f)=>{try{out.push({name,pass:!!f()})}catch(e){out.push({name,pass:false,error:String(e)})}};try{legacy.citizenQuests={};test('Three grounded interactive citizens',()=>villagePeople.length===3&&villagePeople.every(n=>acts.includes(n.action)&&n.g.parent===scene&&Math.abs(n.g.position.y-H(n.x,n.z))<.001));inv.gandum=5;test('Citizen delivery reward',()=>citizenDeliver('gaius')&&inv.gandum===0&&wal.d===d+22);test('Citizen reward cannot duplicate',()=>!citizenDeliver('gaius')&&wal.d===d+22);inv.papan=0;test('Citizen rejects insufficient items',()=>!citizenDeliver('titus'));test('Citizen rejects unknown identity',()=>!citizenDeliver('toString'));test('Citizen quest persists in JSON',()=>JSON.parse(JSON.stringify(legacy.citizenQuests)).gaius===true)}finally{Object.assign(inv,old);wal.d=d;if(prev===undefined)delete legacy.citizenQuests;else legacy.citizenQuests=prev;showInv()}return out};RCQA.heritageTest=()=>[{name:'Heritage palette exact',pass:heritage.grass.getHex()===0x596d42&&heritage.variation.getHex()===0x87945e&&heritage.dirt.getHex()===0x80634a&&heritage.stone.getHex()===0xc6b89f&&heritage.wood.getHex()===0x614936&&heritage.roof.getHex()===0xa65b43},{name:'Shared terrain texture',pass:tmat.map===heritageMap&&heritageMap.image.width===512},{name:'Terrain UV valid',pass:scene.children.filter(o=>o.isLOD).every(o=>o.levels.every(l=>{const g=l.object.geometry;return !g||g.attributes.uv&&g.attributes.uv.count===g.attributes.position.count}))},{name:'Terrain colors finite',pass:[[-20,17],[0,0],[-44,80],[90,30]].every(([x,z])=>{const c=tcol(x,z,H(x,z));return [c.r,c.g,c.b].every(v=>Number.isFinite(v)&&v>=0&&v<=1)})}];RCQA.cleanTerrainTest=()=>{const pixels=heritageMap.image.getContext('2d').getImageData(0,0,512,512).data;let clean=true;for(let i=0;i<pixels.length;i+=4)if(pixels[i]<248||pixels[i]>255){clean=false;break}return [{name:'Terrain texture subtle nonperiodic grain',pass:clean},{name:'No opaque road overlay',pass:rebuildRoads.every(m=>!m.visible)},{name:'Smooth terrain blend',pass:terrainSmooth(-1)===0&&terrainSmooth(.5)===.5&&terrainSmooth(2)===1},{name:'Terrain noise deterministic bounded',pass:terrainNoise(-2.3,4.1)===terrainNoise(-2.3,4.1)&&terrainNoise(-2.3,4.1)>=0&&terrainNoise(-2.3,4.1)<=1}]};RCQA.lightRemasterTest=()=>{const old=T;try{sky(DAYLEN*.2);const day=sun.intensity;sky(DAYLEN*.75);return [{name:'Soft shadow filter',pass:ren.shadowMap.type===THREE.PCFSoftShadowMap},{name:'Focused shadow camera',pass:shc.left===-24&&shc.right===24},{name:'Calibrated daylight',pass:day>0&&day<=.72},{name:'Night lighting bounded',pass:sun.intensity<.1&&moonLight.intensity>0&&hemi.intensity>=.34}]}finally{sky(old)}};const HOME_ROLES=['Petani','Pengrajin','Pedagang','Nelayan'],HOME_LEVELS=['Casa','Officina','Domus','Villa Romana'],HOME_COST=[[90,6,4],[180,12,8],[360,20,16]];
 function homeLevel(){return Math.max(0,Math.min(3,legacy.homeLevel|0))}
-function homeUpgrade(id){if(!hrOwned(id)||hrStage()!==3||homeLevel()>=3)return false;const [d,p,b]=HOME_COST[homeLevel()];if(wal.d<d||inv.papan<p||inv.balok<b)return false;wal.d-=d;inv.papan-=p;inv.balok-=b;legacy.homeLevel=homeLevel()+1;return true}
-function homeStyleMenu(id){if(!hrOwned(id)||hrStage()!==3)return;modal('Identitas hunian','<p>'+HOME_LEVELS[homeLevel()]+' · '+(HOME_ROLES[legacy.homeRole]||'Perintis')+'</p>');HOME_ROLES.forEach((n,i)=>btn('role'+i,n,()=>{legacy.homeRole=i;commit();homeStyleMenu(id)}));if(homeLevel()<3){const [d,p,b]=HOME_COST[homeLevel()];btn('upgrade','Upgrade '+HOME_LEVELS[homeLevel()+1]+' · '+d+' D / '+p+' papan / '+b+' balok',()=>{if(homeUpgrade(id)){commit();homeStyleMenu(id)}},wal.d<d||inv.papan<p||inv.balok<b)}btn('back','Kembali',()=>hrMenu(id))}
+function homeUpgrade(id){if(!hrOwned(id)||hrStage()!==3||homeLevel()>=3)return false;const e=housingPlots.find(p=>p.id===id)?.evolution?.[homeLevel()];if(e&&P.x>e.floor[0]-.4&&P.x<e.floor[1]+.4&&P.z>e.floor[2]-.4&&P.z<e.floor[3]+.4)return false;const [d,p,b]=HOME_COST[homeLevel()];if(wal.d<d||inv.papan<p||inv.balok<b)return false;wal.d-=d;inv.papan-=p;inv.balok-=b;legacy.homeLevel=homeLevel()+1;return true}
+function homeStyleMenu(id){if(!hrOwned(id)||hrStage()!==3)return;modal('Identitas hunian','<p>'+HOME_LEVELS[homeLevel()]+' · '+(HOME_ROLES[legacy.homeRole]||'Perintis')+'</p><p>'+['Hunian utama','+ Ruang profesi 21,8 unit²','+ Ruang keluarga 21,8 unit²','+ Teras penerimaan 46 unit²'][homeLevel()]+'</p><p>Kosongkan area perluasan sebelum membangun.</p>');HOME_ROLES.forEach((n,i)=>btn('role'+i,n,()=>{legacy.homeRole=i;commit();homeStyleMenu(id)}));if(homeLevel()<3){const [d,p,b]=HOME_COST[homeLevel()];btn('upgrade','Upgrade '+HOME_LEVELS[homeLevel()+1]+' · '+d+' D / '+p+' papan / '+b+' balok',()=>{if(homeUpgrade(id)){commit();homeStyleMenu(id)}},wal.d<d||inv.papan<p||inv.balok<b)}btn('back','Kembali',()=>hrMenu(id))}
 const founderFacade=founderShell;
 // Role indices and level costs are intentionally unchanged for existing saves.
 // Each profession gets a recognizable workstation on the existing right porch bench.
@@ -1257,7 +1264,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  'olive-grove':[olives[0].x+5,H(olives[0].x,olives[0].z)+2.2,olives[0].z+6,olives[0].x,H(olives[0].x,olives[0].z)+2.2,olives[0].z],
  'pine-forest':[-88,H(-88,-55)+3,-55,-93,H(-93,-63)+4,-63],
  'resource-tree':[TR[0].x+5,TR[0].y+2.4,TR[0].z+5,TR[0].x,TR[0].y+2.3,TR[0].z]};
- const housingShots={};for(let i=0;i<4;i++){const p=housingPlots[i],name=['house-casa','house-officina','house-domus','house-villa'][i];detailShots[name]=[p.x+8,p.floor+3.5,p.z+5,p.x,p.floor+2.0,p.z-8];housingShots[name]={p,role:i,level:i};}
+ const housingShots={};for(let i=0;i<4;i++){const p=housingPlots[i],name=['house-casa','house-officina','house-domus','house-villa'][i];detailShots[name]=[p.x+13,p.floor+8,p.z+17,p.x,p.floor+1.6,p.z-2];housingShots[name]={p,role:i,level:i};}
  {const p=housingPlots[0];detailShots['house-interior']=[p.x+1.7,p.floor+1.8,p.z-6.7,p.x,p.floor+1.1,p.z-12];housingShots['house-interior']={p,role:0,level:3,furnished:true};detailShots['house-porch']=[p.x+2.2,p.floor+1.9,p.z-1.4,p.x+3.4,p.floor+1.5,p.z-5.35];housingShots['house-porch']={p,role:2,level:3};}
  {const p=housingPlots[0],x=p.x,z=p.z-10,y=p.floor;
  const extra={
@@ -1275,6 +1282,10 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  detailShots['masonry-port']=[dx-8,H(dx-8,dz+4)+2.3,dz+4,dx-3,H(dx-3,dz)+1.2,dz];
  detailShots['masonry-legacy-house']=[px+5,py+2.3,pz+7,px,py+1.4,pz];housingShots['masonry-legacy-house']={p:housingPlots[0],role:0,level:0,legacyHouse:true};
  {const p=housingPlots[0];detailShots['masonry-private-storage']=[p.x+14,H(p.x+14,p.z-5)+2.2,p.z-5,p.x+10,H(p.x+10,p.z-10)+1.25,p.z-10];housingShots['masonry-private-storage']={p,role:0,level:0,warehouse:true};}
+ const portraitSubjects={};
+ {const p=housingPlots[0];for(const [i,name] of ['evolution-workroom','evolution-family','evolution-villa'].entries()){const e=p.evolution[i];detailShots[name]=[e.x+.65,e.y+1.75,e.z+e.d/2+.8,e.x,e.y+1.0,e.z-.65];housingShots[name]={p,role:i,level:i+1};}}
+ for(const n of villagePeople){const name='citizen-'+n.id;detailShots[name]=[n.x+1.1,H(n.x,n.z)+1.55,n.z+3.0,n.x,H(n.x,n.z)+1,n.z];portraitSubjects[name]={g:n.g,x:n.work[0],z:n.work[1],y:H(...n.work),angle:0};}
+ for(const [kind,name] of [['chick','animal-chicken'],['goat','animal-goat'],['donkey','animal-donkey']]){const a=animals.find(a=>a.k===kind&&!a.privatePen),y=H(a.hx,a.hz),d=kind==='chick'?1.0:2.3;detailShots[name]=[a.hx+d*.8,y+(kind==='chick'?.55:1.25),a.hz+d,a.hx,y+(kind==='chick'?.25:.70),a.hz];portraitSubjects[name]={g:a.g,x:a.hx,z:a.hz,y,angle:0};}
  RCQA.visualShots=()=>Object.keys(shots);
  RCQA.detailShots=()=>Object.keys(detailShots);
  RCQA.architectureDiagnostics=()=>{
@@ -1304,7 +1315,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  test('Table supported by four legs',legs.length===4&&legs.every(b=>Math.abs(b.min.y-by-.555)<.04&&tables.some(t=>Math.abs(t.min.y-b.max.y)<.04)),legs.length);
  test('Decorative tree species grounded and batched',landscapeTreeQA.length===4&&landscapeTreeQA.every(t=>t.count===t.mesh.count&&t.base<=0&&t.base>=-.2&&t.top>2)&&['olive','pine','poplar'].every(k=>landscapeTreeQA.some(t=>t.kind===k)),landscapeTreeQA.map(t=>({kind:t.kind,count:t.count,base:t.base,top:t.top})));
  test('Resource chunk bounds contain full growth envelope',[...forestChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,true).containsPoint(new THREE.Vector3(o.x,o.y+7,o.z))))&&[...rockChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,false).containsPoint(new THREE.Vector3(o.x,o.y+.8,o.z)))),{forestChunks:forestChunks.size,rockChunks:rockChunks.size});
- test('Storage racks use supported levels',storageQA.racks.length===2&&storageQA.racks.every(r=>r.levels.every(l=>l>.15&&l<r.h-.1)),storageQA.racks.map(r=>r.name));
+ test('Storage racks use supported levels',storageQA.racks.length===2+housingPlots.length&&storageQA.racks.every(r=>r.levels.every(l=>l>.15&&l<r.h-.1)),storageQA.racks.map(r=>r.name));
  test('Pantry contains functional prop types',['crate','sack','amphora','basket'].every(t=>storageQA.props.some(p=>p.name==='Founder pantry'&&p.type===t)),storageQA.props.length);
  test('Drying rail cords descend from rail',storageQA.cords.length===5&&storageQA.cords.every(c=>Math.abs(c.top-(by+2.91))<.001&&c.base<c.top),storageQA.cords.length);
  test('Storage meshes use three merged groups',[pantry.g,herbs.g,warehouse.g].every(g=>g.children.length===1&&g.children[0].isMesh),3);
@@ -1323,22 +1334,25 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const sectors=['founder','residential','founder-storage','private-storage','legacy-house','farm','market','workshop','forum','port','livestock'];
  test('Heritage masonry across all built sectors',sectors.every(k=>masonryRegistry.some(x=>x.sector===k)),sectors.map(k=>({sector:k,surfaces:masonryRegistry.filter(x=>x.sector===k).length})));
  test('Home evolution adds distinct usable floor areas',housingPlots.every(p=>p.evolution.length===3&&p.evolution.every(e=>e.w*e.d>15&&e.cols.length>0&&e.floor.every(Number.isFinite))&&p.roleRooms.length===4),housingPlots.map(p=>p.evolution.map(e=>e.w*e.d)));
+ test('Citizen homes have passable entrances and level floors',villagePeople.every(n=>citizenClear(...n.home.entry)&&citizenClear(...n.home.rest)&&Math.abs(gY(...n.home.rest)-n.home.y)<.001),villagePeople.map(n=>n.home.entry));
  test('Citizen routines and live interaction coordinates',villagePeople.every(n=>n.home.g.parent===scene&&n.action.x===n.x&&n.action.z===n.z&&n.legs.length===2&&n.arms.length===2)&&['home','work','rest'].every(k=>Array.from({length:48},(_,i)=>citizenPhase(i*DAYLEN/48)).includes(k)),villagePeople.map(n=>n.id));
+ test('Citizen commute reaches home entrance',villagePeople.every(n=>{const route=citizenRoute(n.work,n.home.entry);const end=route[route.length-1];return end&&Math.hypot(end[0]-n.home.entry[0],end[1]-n.home.entry[1])<.21;}),villagePeople.map(n=>n.id));
  test('Animal rigs remain articulated',animals.every(a=>a.lg.length===(a.k==='chick'?2:4)&&a.hd&&a.tails.length>0),animals.length);
  test('Heritage atlases shared and bounded',Object.keys(masonryAtlases).length===3&&Object.values(masonryAtlases).every(t=>t.image.width===256&&t.image.height===256)&&masonryRegistry.every(x=>x.mesh.material.userData.heritageSurface===x.kind),masonryRegistry.length);
  return {results,failed:results.filter(r=>!r.pass).length};
  };
  RCQA.captureView=(name,night=false,fire=false)=>{
  const a=shots[name]||detailShots[name];if(!a)throw Error('Unknown shot '+name);
- const hs=housingShots[name],old=hs?JSON.stringify(legacy):null,oldP=P.clone();
+ const hs=housingShots[name],old=hs?JSON.stringify(legacy):null,oldP=P.clone(),subject=portraitSubjects[name],prior=subject?{p:subject.g.position.clone(),r:subject.g.rotation.clone(),v:subject.g.visible}:null;
  try{
  if(hs){legacy.homestead=hs.p.id;legacy.hrStage=3;legacy.homeRole=hs.role;legacy.homeLevel=hs.level;legacy.li={owned:{},placed:{},items:{},fuel:0,lamp:false};if(hs.furnished){for(const k of Object.keys(LI)){legacy.li.owned[k]=true;legacy.li.placed[k]=true;}legacy.li.lamp=night;}if(hs.pen){legacy.hl={kambing:{fed:0,tick:NOW(),stock:0}};for(const pet of animals)if(pet.privatePen?.id===hs.p.id&&pet.privatePen.k==='kambing'){pet.g.position.set(pet.x,H(pet.x,pet.z),pet.z);pet.g.visible=true;}}if(hs.fence)legacy.lf=hs.p.id;if(hs.legacyHouse)legacy.stage=4;if(hs.warehouse)legacy.hw={id:hs.p.id,items:{}};syncProperty();P.set(...a.slice(0,3));}
+ if(subject){subject.g.position.set(subject.x,subject.y,subject.z);subject.g.rotation.y=subject.angle;subject.g.visible=true;P.set(...a.slice(0,3));}
  qSel='hi';if(qCur!=='hi')applyQ('hi');T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
  cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);cullResources(cam);
  ren.shadowMap.needsUpdate=true;ren.render(scene,cam);
  const stats={name,night,fire,calls:ren.info.render.calls,triangles:ren.info.render.triangles,geometries:ren.info.memory.geometries};
  return {stats,png:ren.domElement.toDataURL('image/png')};
- }finally{if(hs){P.copy(oldP);for(const k of Object.keys(legacy))delete legacy[k];Object.assign(legacy,JSON.parse(old));syncProperty();}}
+ }finally{if(subject){subject.g.position.copy(prior.p);subject.g.rotation.copy(prior.r);subject.g.visible=prior.v;P.copy(oldP);}if(hs){P.copy(oldP);for(const k of Object.keys(legacy))delete legacy[k];Object.assign(legacy,JSON.parse(old));syncProperty();}}
 
  };
  // Only exact duplicate static meshes in the same parent are eligible.

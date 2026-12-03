@@ -63,7 +63,7 @@ const port=process.env.QA_PORT||8000;
  }catch(e){report.errors.push(String(e))}finally{
  if(page)try{await page.evaluate(()=>RCQA.restoreVisualDuplicates?.())}catch(e){report.errors.push(String(e))}
  if(browser)await browser.close();
- report.technicalPass=!(report.errors.length||report.geometry?.issues.length||report.afterGeometry?.issues.length||report.architecture?.failed||report.afterArchitecture?.failed||report.shots.length!==36||report.details.length!==54);
+ report.technicalPass=!(report.errors.length||report.geometry?.issues.length||report.afterGeometry?.issues.length||report.architecture?.failed||report.afterArchitecture?.failed||report.shots.length!==36||report.details.length!==72);
  fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2));fs.writeFileSync(path.join(bridge,'report.json'),JSON.stringify(report,null,2));
  const rows=[...report.shots,...report.details].map(s=>'<figure><img loading="lazy" src="'+s.file+'"><figcaption>'+s.file+' | '+s.calls+' DC | '+s.triangles+' triangles</figcaption></figure>').join('');
  fs.writeFileSync(path.join(dir,'index.html'),'<!doctype html><meta charset="utf-8"><title>Visual QA</title><style>body{background:#222;color:#eee;font:16px system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}figure{margin:0}img{width:100%}</style><h1>Roman Civitas Visual QA</h1><p>Technical status: '+report.technicalPass+'; aesthetic review pending.</p><main>'+rows+'</main>');

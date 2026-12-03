@@ -1146,6 +1146,15 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  'resource-tree':[TR[0].x+5,TR[0].y+2.4,TR[0].z+5,TR[0].x,TR[0].y+2.3,TR[0].z]};
  const housingShots={};for(let i=0;i<4;i++){const p=housingPlots[i],name=['house-casa','house-officina','house-domus','house-villa'][i];detailShots[name]=[p.x+8,p.floor+3.5,p.z+5,p.x,p.floor+2.0,p.z-8];housingShots[name]={p,role:i,level:i};}
  {const p=housingPlots[0];detailShots['house-interior']=[p.x+1.7,p.floor+1.8,p.z-6.7,p.x,p.floor+1.1,p.z-12];housingShots['house-interior']={p,role:0,level:3,furnished:true};detailShots['house-porch']=[p.x+2.2,p.floor+1.9,p.z-1.4,p.x+3.4,p.floor+1.5,p.z-5.35];housingShots['house-porch']={p,role:2,level:3};}
+ {const p=housingPlots[0],x=p.x,z=p.z-10,y=p.floor;
+ const extra={
+ 'house-bed-corner':{a:[x-1.8,y+1.8,z+.25,x-4.32,y+.75,z-2.83],furnished:true},
+ 'house-kitchen-corner':{a:[x+1.9,y+1.8,z+.1,x+4.32,y+.85,z-2.88],furnished:true},
+ 'house-chest-corner':{a:[x-1.7,y+1.8,z+.8,x-4.77,y+.55,z+2.93],furnished:true},
+ 'house-livestock':{a:[x+6,H(x+6,p.z+15)+2.2,p.z+15,x+10,H(x+10,p.z+11)+.9,p.z+10],pen:true},
+ 'house-fence-entry':{a:[x+2,H(x+2,p.z+21)+2,p.z+21,x,H(x,p.z+16)+.8,p.z+16],fence:true}};
+ for(const [name,o] of Object.entries(extra)){detailShots[name]=o.a;housingShots[name]={p,role:0,level:3,...o};}
+ }
  RCQA.visualShots=()=>Object.keys(shots);
  RCQA.detailShots=()=>Object.keys(detailShots);
  RCQA.architectureDiagnostics=()=>{
@@ -1197,7 +1206,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const a=shots[name]||detailShots[name];if(!a)throw Error('Unknown shot '+name);
  const hs=housingShots[name],old=hs?JSON.stringify(legacy):null,oldP=P.clone();
  try{
- if(hs){legacy.homestead=hs.p.id;legacy.hrStage=3;legacy.homeRole=hs.role;legacy.homeLevel=hs.level;legacy.li={owned:{},placed:{},items:{},fuel:0,lamp:false};if(hs.furnished){for(const k of Object.keys(LI)){legacy.li.owned[k]=true;legacy.li.placed[k]=true;}legacy.li.lamp=night;}syncHR();P.set(...a.slice(0,3));}
+ if(hs){legacy.homestead=hs.p.id;legacy.hrStage=3;legacy.homeRole=hs.role;legacy.homeLevel=hs.level;legacy.li={owned:{},placed:{},items:{},fuel:0,lamp:false};if(hs.furnished){for(const k of Object.keys(LI)){legacy.li.owned[k]=true;legacy.li.placed[k]=true;}legacy.li.lamp=night;}if(hs.pen){legacy.hl={kambing:{fed:0,tick:NOW(),stock:0}};for(const pet of animals)if(pet.privatePen?.id===hs.p.id&&pet.privatePen.k==='kambing'){pet.g.position.set(pet.x,H(pet.x,pet.z),pet.z);pet.g.visible=true;}}if(hs.fence)legacy.lf=hs.p.id;syncHR();P.set(...a.slice(0,3));}
  qSel='hi';if(qCur!=='hi')applyQ('hi');T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
  cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);cullResources(cam);
  ren.shadowMap.needsUpdate=true;ren.render(scene,cam);

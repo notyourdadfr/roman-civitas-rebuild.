@@ -1,0 +1,916 @@
+{
+  "schema": 3,
+  "commit": "18484a87c732739d3f86ae416f9bd4e568e9cc51",
+  "shots": [
+    {
+      "name": "founder-front",
+      "night": false,
+      "fire": false,
+      "calls": 464,
+      "triangles": 203139,
+      "geometries": 323,
+      "phase": "before",
+      "file": "before-founder-front-day.png",
+      "bytes": 119585,
+      "contrast": 247,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "founder-front",
+      "night": true,
+      "fire": false,
+      "calls": 464,
+      "triangles": 203139,
+      "geometries": 324,
+      "phase": "before",
+      "file": "before-founder-front-night.png",
+      "bytes": 145257,
+      "contrast": 245.33333333333334,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "founder-side",
+      "night": false,
+      "fire": false,
+      "calls": 322,
+      "triangles": 187962,
+      "geometries": 375,
+      "phase": "before",
+      "file": "before-founder-side-day.png",
+      "bytes": 84522,
+      "contrast": 233.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "founder-side",
+      "night": true,
+      "fire": false,
+      "calls": 322,
+      "triangles": 187962,
+      "geometries": 375,
+      "phase": "before",
+      "file": "before-founder-side-night.png",
+      "bytes": 69822,
+      "contrast": 233.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "door-close",
+      "night": false,
+      "fire": false,
+      "calls": 443,
+      "triangles": 205769,
+      "geometries": 400,
+      "phase": "before",
+      "file": "before-door-close-day.png",
+      "bytes": 39511,
+      "contrast": 231.33333333333331,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "door-close",
+      "night": true,
+      "fire": false,
+      "calls": 443,
+      "triangles": 205769,
+      "geometries": 400,
+      "phase": "before",
+      "file": "before-door-close-night.png",
+      "bytes": 82833,
+      "contrast": 202.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "interior-wide",
+      "night": false,
+      "fire": false,
+      "calls": 261,
+      "triangles": 184736,
+      "geometries": 424,
+      "phase": "before",
+      "file": "before-interior-wide-day.png",
+      "bytes": 67349,
+      "contrast": 232,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "interior-wide",
+      "night": true,
+      "fire": false,
+      "calls": 261,
+      "triangles": 184736,
+      "geometries": 424,
+      "phase": "before",
+      "file": "before-interior-wide-night.png",
+      "bytes": 102407,
+      "contrast": 200,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "fireplace",
+      "night": false,
+      "fire": false,
+      "calls": 193,
+      "triangles": 186546,
+      "geometries": 424,
+      "phase": "before",
+      "file": "before-fireplace-day.png",
+      "bytes": 64603,
+      "contrast": 223,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "fireplace",
+      "night": true,
+      "fire": true,
+      "calls": 198,
+      "triangles": 186636,
+      "geometries": 429,
+      "phase": "before",
+      "file": "before-fireplace-night.png",
+      "bytes": 88863,
+      "contrast": 178.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "roof-interior",
+      "night": false,
+      "fire": false,
+      "calls": 266,
+      "triangles": 184731,
+      "geometries": 440,
+      "phase": "before",
+      "file": "before-roof-interior-day.png",
+      "bytes": 65646,
+      "contrast": 232.33333333333331,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "roof-interior",
+      "night": true,
+      "fire": false,
+      "calls": 266,
+      "triangles": 184731,
+      "geometries": 440,
+      "phase": "before",
+      "file": "before-roof-interior-night.png",
+      "bytes": 93082,
+      "contrast": 200.33333333333334,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "furniture",
+      "night": false,
+      "fire": false,
+      "calls": 231,
+      "triangles": 183664,
+      "geometries": 440,
+      "phase": "before",
+      "file": "before-furniture-day.png",
+      "bytes": 74944,
+      "contrast": 231.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "furniture",
+      "night": true,
+      "fire": false,
+      "calls": 231,
+      "triangles": 183664,
+      "geometries": 440,
+      "phase": "before",
+      "file": "before-furniture-night.png",
+      "bytes": 104970,
+      "contrast": 200,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "chimney-exterior",
+      "night": false,
+      "fire": false,
+      "calls": 476,
+      "triangles": 196606,
+      "geometries": 540,
+      "phase": "before",
+      "file": "before-chimney-exterior-day.png",
+      "bytes": 136900,
+      "contrast": 222,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "chimney-exterior",
+      "night": true,
+      "fire": false,
+      "calls": 477,
+      "triangles": 196774,
+      "geometries": 541,
+      "phase": "before",
+      "file": "before-chimney-exterior-night.png",
+      "bytes": 117967,
+      "contrast": 249.33333333333334,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "rear-wall",
+      "night": false,
+      "fire": false,
+      "calls": 340,
+      "triangles": 198410,
+      "geometries": 541,
+      "phase": "before",
+      "file": "before-rear-wall-day.png",
+      "bytes": 54473,
+      "contrast": 235.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "rear-wall",
+      "night": true,
+      "fire": false,
+      "calls": 340,
+      "triangles": 198410,
+      "geometries": 541,
+      "phase": "before",
+      "file": "before-rear-wall-night.png",
+      "bytes": 81954,
+      "contrast": 199.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "founder-front",
+      "night": false,
+      "fire": false,
+      "calls": 464,
+      "triangles": 203139,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-founder-front-day.png",
+      "bytes": 119585,
+      "contrast": 247,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-front",
+      "night": true,
+      "fire": false,
+      "calls": 464,
+      "triangles": 203139,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-founder-front-night.png",
+      "bytes": 145257,
+      "contrast": 245.33333333333334,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-side",
+      "night": false,
+      "fire": false,
+      "calls": 322,
+      "triangles": 187962,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-founder-side-day.png",
+      "bytes": 84522,
+      "contrast": 233.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-side",
+      "night": true,
+      "fire": false,
+      "calls": 322,
+      "triangles": 187962,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-founder-side-night.png",
+      "bytes": 69822,
+      "contrast": 233.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "door-close",
+      "night": false,
+      "fire": false,
+      "calls": 443,
+      "triangles": 205769,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-door-close-day.png",
+      "bytes": 39511,
+      "contrast": 231.33333333333331,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "door-close",
+      "night": true,
+      "fire": false,
+      "calls": 443,
+      "triangles": 205769,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-door-close-night.png",
+      "bytes": 82833,
+      "contrast": 202.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "interior-wide",
+      "night": false,
+      "fire": false,
+      "calls": 261,
+      "triangles": 184736,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-interior-wide-day.png",
+      "bytes": 67349,
+      "contrast": 232,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "interior-wide",
+      "night": true,
+      "fire": false,
+      "calls": 261,
+      "triangles": 184736,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-interior-wide-night.png",
+      "bytes": 102407,
+      "contrast": 200,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "fireplace",
+      "night": false,
+      "fire": false,
+      "calls": 193,
+      "triangles": 186546,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-fireplace-day.png",
+      "bytes": 64603,
+      "contrast": 223,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "fireplace",
+      "night": true,
+      "fire": true,
+      "calls": 198,
+      "triangles": 186636,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-fireplace-night.png",
+      "bytes": 88863,
+      "contrast": 178.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "roof-interior",
+      "night": false,
+      "fire": false,
+      "calls": 266,
+      "triangles": 184731,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-roof-interior-day.png",
+      "bytes": 65646,
+      "contrast": 232.33333333333331,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "roof-interior",
+      "night": true,
+      "fire": false,
+      "calls": 266,
+      "triangles": 184731,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-roof-interior-night.png",
+      "bytes": 93082,
+      "contrast": 200.33333333333334,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "furniture",
+      "night": false,
+      "fire": false,
+      "calls": 231,
+      "triangles": 183664,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-furniture-day.png",
+      "bytes": 74944,
+      "contrast": 231.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "furniture",
+      "night": true,
+      "fire": false,
+      "calls": 231,
+      "triangles": 183664,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-furniture-night.png",
+      "bytes": 104970,
+      "contrast": 200,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "chimney-exterior",
+      "night": false,
+      "fire": false,
+      "calls": 476,
+      "triangles": 196606,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-chimney-exterior-day.png",
+      "bytes": 136900,
+      "contrast": 222,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "chimney-exterior",
+      "night": true,
+      "fire": false,
+      "calls": 477,
+      "triangles": 196774,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-chimney-exterior-night.png",
+      "bytes": 117967,
+      "contrast": 249.33333333333334,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "rear-wall",
+      "night": false,
+      "fire": false,
+      "calls": 340,
+      "triangles": 198410,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-rear-wall-day.png",
+      "bytes": 54473,
+      "contrast": 235.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "rear-wall",
+      "night": true,
+      "fire": false,
+      "calls": 340,
+      "triangles": 198410,
+      "geometries": 541,
+      "phase": "after",
+      "file": "after-rear-wall-night.png",
+      "bytes": 81954,
+      "contrast": 199.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    }
+  ],
+  "errors": [],
+  "visualReview": "PENDING_CHATGPT",
+  "correctionStatus": "NO_CANDIDATES",
+  "geometry": {
+    "meshes": 4505,
+    "issues": []
+  },
+  "architecture": {
+    "results": [
+      {
+        "name": "Hearth named physical parts",
+        "pass": true,
+        "details": [
+          "foundation",
+          "back",
+          "leftPier",
+          "rightPier",
+          "shaft",
+          "hearth",
+          "lintel",
+          "cap",
+          "hood"
+        ]
+      },
+      {
+        "name": "Foundation rests on finished floor",
+        "pass": true,
+        "details": -2.4139881205087477e-8
+      },
+      {
+        "name": "foundation joins hearth",
+        "pass": true,
+        "details": -3.725290298461914e-9
+      },
+      {
+        "name": "hearth joins leftPier",
+        "pass": true,
+        "details": 3.725290298461914e-9
+      },
+      {
+        "name": "hearth joins rightPier",
+        "pass": true,
+        "details": 3.725290298461914e-9
+      },
+      {
+        "name": "leftPier joins lintel",
+        "pass": true,
+        "details": -1.4901161193847656e-8
+      },
+      {
+        "name": "rightPier joins lintel",
+        "pass": true,
+        "details": -1.4901161193847656e-8
+      },
+      {
+        "name": "lintel joins hood",
+        "pass": true,
+        "details": 1.7881394143159923e-9
+      },
+      {
+        "name": "hood joins shaft",
+        "pass": true,
+        "details": -7.629394538355427e-8
+      },
+      {
+        "name": "shaft joins cap",
+        "pass": true,
+        "details": -6.705522537231445e-8
+      },
+      {
+        "name": "Usable fire opening",
+        "pass": true,
+        "details": {
+          "width": 0.9599990844726562,
+          "height": 0.8799999840557575
+        }
+      },
+      {
+        "name": "Chimney aligned with hearth",
+        "pass": true,
+        "details": [
+          -22.600000381469727,
+          3.934999942779541,
+          7.599999904632568
+        ]
+      },
+      {
+        "name": "Chimney is narrower than firebox",
+        "pass": true,
+        "details": [
+          0.5799999833106995,
+          2.6500000953674316,
+          0.47999998927116394
+        ]
+      },
+      {
+        "name": "Chimney reaches above roof",
+        "pass": true,
+        "details": {
+          "roofY": 4.268571383612496,
+          "top": 5.399999924004078
+        }
+      },
+      {
+        "name": "Chimney clear of rafter planes",
+        "pass": true,
+        "details": 0.28500038981437753
+      },
+      {
+        "name": "Tabletop height relative to player",
+        "pass": true,
+        "details": [
+          0.5950000528991223,
+          0.5950000528991223,
+          0.5950000528991223,
+          0.5950000528991223
+        ]
+      },
+      {
+        "name": "Table supported by four legs",
+        "pass": true,
+        "details": 4
+      }
+    ],
+    "failed": 0
+  },
+  "correction": {
+    "count": 0,
+    "ids": [],
+    "applied": false
+  },
+  "applied": {
+    "count": 0,
+    "ids": [],
+    "applied": true
+  },
+  "afterGeometry": {
+    "meshes": 4505,
+    "issues": []
+  },
+  "afterArchitecture": {
+    "results": [
+      {
+        "name": "Hearth named physical parts",
+        "pass": true,
+        "details": [
+          "foundation",
+          "back",
+          "leftPier",
+          "rightPier",
+          "shaft",
+          "hearth",
+          "lintel",
+          "cap",
+          "hood"
+        ]
+      },
+      {
+        "name": "Foundation rests on finished floor",
+        "pass": true,
+        "details": -2.4139881205087477e-8
+      },
+      {
+        "name": "foundation joins hearth",
+        "pass": true,
+        "details": -3.725290298461914e-9
+      },
+      {
+        "name": "hearth joins leftPier",
+        "pass": true,
+        "details": 3.725290298461914e-9
+      },
+      {
+        "name": "hearth joins rightPier",
+        "pass": true,
+        "details": 3.725290298461914e-9
+      },
+      {
+        "name": "leftPier joins lintel",
+        "pass": true,
+        "details": -1.4901161193847656e-8
+      },
+      {
+        "name": "rightPier joins lintel",
+        "pass": true,
+        "details": -1.4901161193847656e-8
+      },
+      {
+        "name": "lintel joins hood",
+        "pass": true,
+        "details": 1.7881394143159923e-9
+      },
+      {
+        "name": "hood joins shaft",
+        "pass": true,
+        "details": -7.629394538355427e-8
+      },
+      {
+        "name": "shaft joins cap",
+        "pass": true,
+        "details": -6.705522537231445e-8
+      },
+      {
+        "name": "Usable fire opening",
+        "pass": true,
+        "details": {
+          "width": 0.9599990844726562,
+          "height": 0.8799999840557575
+        }
+      },
+      {
+        "name": "Chimney aligned with hearth",
+        "pass": true,
+        "details": [
+          -22.600000381469727,
+          3.934999942779541,
+          7.599999904632568
+        ]
+      },
+      {
+        "name": "Chimney is narrower than firebox",
+        "pass": true,
+        "details": [
+          0.5799999833106995,
+          2.6500000953674316,
+          0.47999998927116394
+        ]
+      },
+      {
+        "name": "Chimney reaches above roof",
+        "pass": true,
+        "details": {
+          "roofY": 4.268571383612496,
+          "top": 5.399999924004078
+        }
+      },
+      {
+        "name": "Chimney clear of rafter planes",
+        "pass": true,
+        "details": 0.28500038981437753
+      },
+      {
+        "name": "Tabletop height relative to player",
+        "pass": true,
+        "details": [
+          0.5950000528991223,
+          0.5950000528991223,
+          0.5950000528991223,
+          0.5950000528991223
+        ]
+      },
+      {
+        "name": "Table supported by four legs",
+        "pass": true,
+        "details": 4
+      }
+    ],
+    "failed": 0
+  },
+  "comparison": [
+    {
+      "name": "founder-front",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-front",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-side",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-side",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "door-close",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "door-close",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "interior-wide",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "interior-wide",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "fireplace",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "fireplace",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "roof-interior",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "roof-interior",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "furniture",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "furniture",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "chimney-exterior",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "chimney-exterior",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "rear-wall",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "rear-wall",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    }
+  ],
+  "technicalPass": true
+}

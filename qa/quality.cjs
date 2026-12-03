@@ -5,6 +5,8 @@ const key=s=>s.name+'-'+(s.night?'night':'day');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 function evaluate(current,baseline,browser,stress,pixels){
  const errors=[],warnings=[],comparisons=[];
+ const perf=browser.performance;
+ if(perf&&(!Number.isFinite(perf.meanFrameMs)||!Number.isFinite(perf.p95FrameMs)||perf.meanFrameMs<=0||perf.p95FrameMs<=0||perf.samples<90))errors.push('Invalid software renderer timing');
  if(!current.technicalPass||current.errors?.length||current.architecture?.failed!==0||current.afterArchitecture?.failed!==0||current.shots?.length!==36)errors.push('V3 technical gate failed');
  if(current.commit!==(process.env.GITHUB_SHA||current.commit))errors.push('Stale candidate evidence');
  if(baseline.commit!==rules.baseline.sourceCommit||!baseline.technicalPass)errors.push('Invalid baseline');
@@ -38,9 +40,12 @@ async function run(){
  const ctx=await browser.newContext({viewport:{width:393,height:873},hasTouch:true}),other=await browser.newContext({viewport:{width:393,height:873},hasTouch:true});
  const p=await ctx.newPage(),q=await other.newPage(),pageErrors=[];p.on('pageerror',e=>pageErrors.push(String(e)));q.on('pageerror',e=>pageErrors.push(String(e)));
  const check=(name,pass,details)=>stress.push({name,pass:!!pass,details});
+ const patrol=[];
+ const capture=async(label)=>{await p.waitForTimeout(450);const jpg=await p.screenshot({type:'jpeg',quality:76,timeout:15000});const file='patrol-'+label+'.jpg.b64';fs.writeFileSync(path.join(dir,file),jpg.toString('base64'));fs.writeFileSync(path.join(out,'patrol-'+label+'.jpg'),jpg);patrol.push({label,file,bytes:jpg.length,hud:await p.locator('#fps').textContent()});};
  await p.goto(url);await p.waitForFunction(()=>!!window.RCQA);await p.locator('#rn').fill('QA V4 Synthetic');await p.locator('#rgo').click();await p.locator('#go').click();
  const identity=await p.evaluate(()=>localStorage.getItem('rc_qa_identity_v1'));
  check('Synthetic identity created',!!identity);
+ await capture('spawn');
  // The game legitimately initializes starter progress on first load. Verify isolation
  // with distinct synthetic markers in the real QA storage key, not absence of defaults.
  const fresh=await other.storageState();
@@ -54,11 +59,18 @@ async function run(){
  check('Separate context cannot see identity or progress',initialPass&&first==='context-A',{freshStorage:fresh.origins.length===0,secondIdentityAbsent:second.identity===null,secondDefaultProgress:!!second.progress,firstMarkerRetained:first==='context-A',secondSawFirstMarker:second.progress?.__qaIsolationProbe!==undefined});
  }finally{await p.evaluate(raw=>localStorage.setItem('rc_qa_progress_v1',raw),original)}
  for(let i=0;i<3;i++){const result=await p.evaluate(()=>[...RCQA.run(),...RCQA.navigationTest(),...RCQA.stabilityTest()]);check('Repeated isolated gameplay batch '+(i+1),result.length>0&&result.every(r=>r.pass),{total:result.length,failed:result.filter(r=>!r.pass)});}
+ // Exercise all existing plot teleports in an isolated context; these are player-perspective
+ // evidence, not controlled golden camera comparisons or built-house certification.
+ for(const id of ['HR-001','HR-002','HR-003','HR-004']){
+ const ok=await p.evaluate(id=>RCQA.go(id),id);check('Patrol reaches '+id,ok===true);if(ok)await capture(id.toLowerCase());
+ }
+ check('Patrol captures complete',patrol.length===5);
  await p.reload();await p.waitForFunction(()=>!!window.RCQA);
  check('Synthetic identity survives reload',await p.evaluate(()=>localStorage.getItem('rc_qa_identity_v1'))===identity);
  check('No page errors in stress run',pageErrors.length===0,pageErrors);
  await ctx.close();await other.close();
  report=evaluate(current,baseline,game,stress,pixels);
+ report.schema=5;report.patrol=patrol;report.performanceScope='Software Chromium timing only; Android physical NOT_RUN';
  }catch(e){report={schema:4,commit:process.env.GITHUB_SHA||'local',technicalPass:false,status:'FAIL',errors:[String(e)],stress,androidPhysical:'NOT_RUN',releaseApproved:false}}
  finally{if(browser)await browser.close();for(const d of [dir,out])fs.writeFileSync(path.join(d,'quality.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(!report.technicalPass)process.exitCode=1;}
 }

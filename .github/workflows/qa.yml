@@ -15,11 +15,13 @@ permissions:
 jobs:
   browser:
     permissions:
-      contents: write
+      contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -35,9 +37,11 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           QA_PORT=8001 node qa/visual.cjs
-      - name: V4 quality gate self-tests
+      - name: V5 quality gate self-tests
         if: always()
-        run: node qa/quality.cjs --self-test
+        run: |
+          node qa/quality.cjs --self-test
+          node qa/evidence.cjs --self-test
       - name: Compare pinned baseline and run isolated stress checks
         if: always()
         run: |
@@ -59,21 +63,46 @@ jobs:
             qa-screen.png
             qa-visual/
           retention-days: 7
-      - name: Publish synthetic screenshots for ChatGPT review
-        if: always() && github.ref == 'refs/heads/main'
+      - name: Verify tracked source and evidence integrity
+        if: always()
+        run: |
+          git diff --exit-code HEAD --
+          node qa/evidence.cjs qa-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-evidence-transfer
+          path: qa-evidence/
+          retention-days: 1
+  publish:
+    needs: browser
+    if: always() && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qa-evidence-transfer
+          path: qa-evidence
+      - name: Verify and publish synthetic evidence only
         shell: bash
         run: |
           set -euo pipefail
-          test -f qa-evidence/report.json
+          node qa/evidence.cjs qa-evidence --verify
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" || exit 0
-          # A single disposable branch contains only synthetic QA images/report, not saves or source.
+          previous="$(git ls-remote origin refs/heads/qa-visual-evidence | cut -f1)"
           export GIT_INDEX_FILE="$(mktemp)"
           rm -f "$GIT_INDEX_FILE"
           trap 'rm -f "$GIT_INDEX_FILE"' EXIT
-          git add -f qa-evidence/*.b64 qa-evidence/report.json
-          if test -f qa-evidence/quality.json; then git add -f qa-evidence/quality.json; fi
+          git add -f qa-evidence/*.b64 qa-evidence/report.json qa-evidence/quality.json qa-evidence/manifest.json
           git config user.name 'Roman Civitas QA'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           tree="$(git write-tree)"
-          commit="$(printf 'Visual evidence for %s\n' "$GITHUB_SHA" | git commit-tree "$tree")"
-          git push --force origin "$commit:refs/heads/qa-visual-evidence"
+          commit="$(printf 'Visual evidence for %s\\n' "$GITHUB_SHA" | git commit-tree "$tree")"
+          git push --force-with-lease="refs/heads/qa-visual-evidence:$previous" origin "$commit:refs/heads/qa-visual-evidence"

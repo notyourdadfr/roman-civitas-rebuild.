@@ -1,5 +1,5 @@
 {
-  "schema": 4,
+  "schema": 5,
   "baseline": {
     "branch": "qa-golden-v3",
     "evidenceCommit": "ebc453a1024c6a78c8584ef3907d1f91c6feaee8",
@@ -56,6 +56,12 @@
       "id": "RC-SAVE-001",
       "issue": "Save contamination",
       "check": "isolated ephemeral browser contexts, identity reload and source immutability",
+      "coverage": "AUTOMATED"
+    },
+    {
+      "id": "RC-QA-002",
+      "issue": "Stale or incomplete evidence and unintended QA source writes",
+      "check": "Evidence manifest, explicit file allowlist, matching source SHA, tracked-file integrity and read-only test token",
       "coverage": "AUTOMATED"
     }
   ],

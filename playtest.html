@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.40.4a QA)</title>
+<title>Roman Civitas — Day 3 (v0.40.5 QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -106,14 +106,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvw"><canvas id="pv"></canvas><button id="rnd">Acak</button></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.40.4a QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.40.5 QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.40.4a QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.40.5 QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -217,16 +217,25 @@ colBox(HX-4.5,HX+4.5,HZ-3,HZ-2.6);colBox(HX-4.5,HX-4.1,HZ-3,HZ+3);colBox(HX+4.1,
 // Interior: Main Living Area
 box(8.2,.05,5.2,0x9b8060,HX,by+.53,HZ);const interiorFinish=new THREE.Group();scene.add(interiorFinish);const finish=[];for(const k of [-1,1]){finish.push([8.1,.12,.09,0x9b9384,HX,by+.615,HZ+k*2.55]);finish.push([.09,.12,5.0,0x9b9384,HX+k*4.05,by+.615,HZ])}romanBatch(interiorFinish,finish);
 const hearthModel=new THREE.Group();scene.add(hearthModel);
-{const x=HX-2.6,y=by+.555,z=HZ-2.4,stone=0x9b9384,trim=0xc6b89f;
-const specs=[[1.7,.14,.68,stone,0,.07,0],[1.46,.12,.56,trim,0,.2,0],[1.46,.88,.13,stone,0,.7,-.25],[.25,.88,.56,stone,-.605,.7,0],[.25,.88,.56,stone,.605,.7,0],[1.46,.16,.62,trim,0,1.22,0],[.58,2.65,.48,stone,0,2.98,0],[.76,.14,.66,trim,0,4.375,0]];
+{const x=HX-2.6,y=by+.555,z=HZ-2.4,stone=0x938574,trim=0xb3a38b,soot=0x4a4038,hearthStone=0x65574b;
+// Hollow flue and open masonry crown; no solid block across the exhaust.
+const specs=[[1.7,.14,.68,stone,0,.07,0],[1.46,.12,.56,hearthStone,0,.2,0],[1.46,.88,.13,soot,0,.7,-.25],[.25,.88,.56,stone,-.605,.7,0],[.25,.88,.56,stone,.605,.7,0],[1.46,.16,.62,trim,0,1.22,0],
+[.58,2.65,.10,stone,0,2.98,-.19],[.58,2.65,.10,stone,0,2.98,.19],[.10,2.65,.28,stone,-.24,2.98,0],[.10,2.65,.28,stone,.24,2.98,0],
+[.76,.14,.19,trim,0,4.375,-.235],[.76,.14,.19,trim,0,4.375,.235],[.19,.14,.28,trim,-.285,4.375,0],[.19,.14,.28,trim,.285,4.375,0],
+[.025,.82,.43,soot,-.467,.70,-.04],[.025,.82,.43,soot,.467,.70,-.04]];
 romanBatch(hearthModel,specs.map(([w,h,d,c,a,b,k])=>[w,h,d,c,x+a,y+b,z+k]));
 // Retain part identities for geometry inspection, including instanced boxes.
-{const ids=['foundation','hearth','back','leftPier','rightPier','lintel','shaft','cap'];for(const m of hearthModel.children){if(!m.isInstancedMesh)continue;const c=m.material.color.getHex();m.userData.qaParts=specs.map((v,i)=>({v,i})).filter(o=>o.v[3]===c).map(o=>ids[o.i]);}}
+{const ids=['foundation','hearth','back','leftPier','rightPier','lintel','shaft','shaft','shaft','shaft','cap','cap','cap','cap','sootLeft','sootRight'];for(const m of hearthModel.children){if(!m.isInstancedMesh)continue;const c=m.material.color.getHex();m.userData.qaParts=specs.map((v,i)=>({v,i})).filter(o=>o.v[3]===c).map(o=>ids[o.i]);}}
 const hood=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,4),mat(stone));hood.geometry.dispose();const v=[];const low=[[-.73,-.31],[.73,-.31],[.73,.31],[-.73,.31]],high=[[-.29,-.24],[.29,-.24],[.29,.24],[-.29,.24]];for(let i=0;i<4;i++){const j=(i+1)%4;const A=[...low[i]],B=[...low[j]],C=[...high[j]],D=[...high[i]];for(const [p,h] of [[A,1.30],[D,1.655],[B,1.30],[B,1.30],[D,1.655],[C,1.655]])v.push(p[0],h,p[1])}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geo.computeVertexNormals();hood.geometry=geo;hood.name='QA-Hearth-Hood';hood.position.set(x,y,z);hood.castShadow=hood.receiveShadow=true;hearthModel.add(hood);
 for(const a of [-.21,.21]){const log=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.38,7),mat(0x614936));log.rotation.x=Math.PI/2;log.position.set(x+a,y+.31,z);hearthModel.add(log)}
 }
 colBox(HX-3.45,HX-1.75,HZ-2.7,HZ-2.1);
-const glow=new THREE.Group();glow.position.set(HX-2.6,by+.91,HZ-2.35);for(let i=0;i<5;i++){const f=new THREE.Mesh(new THREE.ConeGeometry(.09,.24+(i%3)*.07,6),new THREE.MeshBasicMaterial({color:i%2?0xffc060:0xff8a30}));f.position.set((i-2)*.15,.10,0);glow.add(f)}glow.visible=false;scene.add(glow);
+const glow=new THREE.Group();glow.position.set(HX-2.6,by+.82,HZ-2.35);
+// Shared six-sided flame profile, curved tip rather than rigid cones.
+const flameGeo=new THREE.LatheGeometry([new THREE.Vector2(0,0),new THREE.Vector2(.085,.035),new THREE.Vector2(.09,.10),new THREE.Vector2(.055,.21),new THREE.Vector2(.025,.30),new THREE.Vector2(0,.39)],6);
+const fp=flameGeo.attributes.position;for(let i=0;i<fp.count;i++){const h=fp.getY(i);fp.setX(i,fp.getX(i)+.055*(h/.39)**2)}fp.needsUpdate=true;flameGeo.computeVertexNormals();
+const flameMats=[new THREE.MeshBasicMaterial({color:0xeb692c}),new THREE.MeshBasicMaterial({color:0xffb74f}),new THREE.MeshBasicMaterial({color:0xffdf87})];
+for(let i=0;i<5;i++){const f=new THREE.Mesh(flameGeo,flameMats[i%3]);f.position.set((i-2)*.125,0,(i%2)*.065-.03);f.scale.set(.9,.68+(i%3)*.25,.8);f.rotation.y=i*1.7;f.userData.baseY=f.scale.y;glow.add(f)}glow.visible=false;scene.add(glow);
 const inl=new THREE.PointLight(0xffb060,0,10);inl.position.set(HX-2,by+1.6,HZ-1);scene.add(inl);let hearthT=0;
 box(1.1,.35,2.1,0x6b4f33,HX-3.4,by+.72,HZ+.8);box(1,.18,2,0xd8c9a8,HX-3.4,by+.98,HZ+.8);box(.9,.12,.4,0xe8e0d0,HX-3.4,by+1.12,HZ+1.6);colBox(HX-4,HX-2.8,HZ-.3,HZ+1.9);
 const furniture=new THREE.Group();scene.add(furniture);const tableParts=[];for(let i=0;i<4;i++)tableParts.push([1.7,.085,.218,0x6b4f33,HX-.6,by+1.1075,HZ-1.2375+i*.225]);for(const a of [-.7,.7])for(const b of [-.35,.35])tableParts.push([.13,.53,.13,0x4e3a25,HX-.6+a,by+.815,HZ-.9+b]);for(const b of [-.35,.35])tableParts.push([1.4,.14,.09,0x614936,HX-.6,by+.99,HZ-.9+b]);for(const a of [-.7,.7])tableParts.push([.09,.14,.7,0x614936,HX-.6+a,by+.99,HZ-.9]);romanBatch(furniture,tableParts);colBox(HX-1.5,HX+.3,HZ-1.4,HZ-.4);
@@ -240,7 +249,7 @@ romanBatch(furniture,[[1.1,.12,.9,0x9b9384,HX+3.5,by+1.29,HZ+.3],[.16,.68,.82,0x
 box(.4,.08,1.6,0x6b4f33,HX+3.9,by+1.7,HZ+.5);cyl(.15,.25,0xc27a4e,HX+3.9,by+1.9,HZ+.1);cyl(.15,.25,0xc27a4e,HX+3.9,by+1.9,HZ+.9);
 // Detail interior
 const sph=(r,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,6,5),mat(c));m.position.set(x,y,z);m.castShadow=true;scene.add(m)};
-box(2.6,.02,1.7,0x9b4a3a,HX-.6,by+.56,HZ-.5);box(2.6,.025,.18,0xe0c070,HX-.6,by+.565,HZ-1.1);box(2.6,.025,.18,0xe0c070,HX-.6,by+.565,HZ+.1);
+romanBatch(furniture,[[2.6,.02,1.7,0x85483e,HX-.6,by+.56,HZ-.5],[2.48,.025,.08,0xb99b65,HX-.6,by+.565,HZ-1.24],[2.48,.025,.08,0xb99b65,HX-.6,by+.565,HZ+.24]]);
 box(1.1,.5,.1,0x6b4f33,HX-3.4,by+1.1,HZ-.35);box(1.15,.06,1.4,0x3e6f8f,HX-3.4,by+1.09,HZ+1.15);
 [[-.5,-1],[.5,-1],[-.5,1],[.5,1]].forEach(([a,b])=>box(.1,.3,.1,0x4e3a25,HX-3.4+a,by+.65,HZ+.8+b));
 box(.3,.1,.18,0xc9904a,HX-.3,by+1.2,HZ-.8);cyl(.06,.1,0xc27a4e,HX-.1,by+1.2,HZ-1);cyl(.05,.07,0xd8b04a,HX-.6,by+1.18,HZ-1);sph(.035,0xffe080,HX-.6,by+1.26,HZ-1);
@@ -249,7 +258,7 @@ const scr=cyl(.04,.3,0xe8dcc0,HX+.1,by+2.1,HZ-2.55);scr.rotation.z=Math.PI/2;
 // Former hearth shelf, hood and slab removed.
 for(let i=0;i<4;i++){const m=cyl(.11,.8,0x6e4a2c,HX-1.35,by+.65+(i>1?.22:0),HZ-2.3+(i%2)*.24);m.rotation.z=Math.PI/2}
 box(1,.5,.6,0x6b4f33,HX+.4,by+.8,HZ-2.3);box(1,.12,.64,0x4e3a25,HX+.4,by+1.1,HZ-2.3);box(.08,.52,.64,0x3a3a3a,HX+.1,by+.8,HZ-2.3);box(.08,.52,.64,0x3a3a3a,HX+.7,by+.8,HZ-2.3);colBox(HX-.1,HX+.9,HZ-2.6,HZ-2);
-box(3.15,.10,.12,0x614936,HX+2.2,by+3.12,HZ-1.35);for(const a of [.8,3.6])box(.08,.18,.08,0x614936,HX+a,by+3.25,HZ-1.35);for(let i=0;i<6;i++){const x=HX+1+i*.48;cyl(.018,.12,0x9b7b4e,x,by+3.02,HZ-1.35);const m=cyl(.045,.34,0x6b8f3a,x,by+2.8,HZ-1.35);m.rotation.z=(i%2?1:-1)*.12;cyl(.045,.14,0xc23a2a,x+.08,by+2.85,HZ-1.35)}
+romanBatch(interiorFinish,[[3.2,.10,.12,0x614936,HX+2.5,by+2.96,HZ-1.35],[.08,.10,.08,0x614936,HX+1.95,by+3.05,HZ-1.35],[.08,.10,.08,0x614936,HX+3.9,by+3.05,HZ-1.35]]);for(let i=0;i<6;i++){const x=HX+1.1+i*.48;cyl(.018,.12,0x9b7b4e,x,by+2.85,HZ-1.35);const m=cyl(.045,.30,0x6b8f3a,x,by+2.65,HZ-1.35);m.rotation.z=(i%2?1:-1)*.12;cyl(.045,.14,0x9c4936,x+.08,by+2.7,HZ-1.35)}
 cyl(.3,.25,0x9b7b4e,HX+1.8,by+.7,HZ-2);[0xc23a2a,0x6aa84a,0xd98a2a,0xc23a2a,0x6aa84a].forEach((c,i)=>sph(.1,c,HX+1.7+(i%3)*.1,by+.88+(i>2?.1:0),HZ-2.05+(i%2)*.1));
 cyl(.12,.05,0xc27a4e,HX+3.1,by+1.4,HZ+.5);cyl(.11,.05,0xc27a4e,HX+3.1,by+1.45,HZ+.5);box(.4,.04,.3,0x8a6a42,HX+3.7,by+1.38,HZ+.6);cyl(.02,.5,0x6b4f33,HX+3.95,by+1.4,HZ-.2);
 for(let i=0;i<14;i++){R();R();R()} // Preserve seeded world generation; remove scattered floor sticks.
@@ -563,7 +572,7 @@ function mealOptions(callback){for(const [k,label,ready] of [['fish','Sup ikan �
 function campMenu(){modal('Api unggun','<p>'+(campT>0?'Api menyala · '+Math.ceil(campT)+' detik':'Api padam · membutuhkan 1 kayu')+'</p>');btn('fuel',campT>0?'Tambah 1 kayu · 180 detik':'Nyalakan api · 1 kayu',()=>{if(inv.kayu<1)return;inv.kayu--;campT+=180;commit();campMenu()},inv.kayu<1);if(campT>0){btn('cook','Masak sup · 1 sayur + 1 air',()=>{closeLegacy();begin(campCook)},inv.sayur<1||inv.air<1||room('sup')<1);mealOptions(k=>{closeLegacy();begin({x:fx,z:fz,r:3.4,t:'Memasak makanan',ms:6500,ing:'Memasak makanan',f:()=>campT<=0?'Butuh api unggun menyala':cookMeal(k)?'Makanan matang':'Butuh bahan atau ruang tas'})});btn('off','Padamkan api',()=>{campT=0;campMenu()})}}
 const campAction={x:fx,z:fz,r:3.4,t:()=>campT>0?'Api unggun · Masak / tambah kayu':'Nyalakan api unggun',f:()=>{campMenu();return ''}};for(let i=acts.length-1;i>=0;i--){if(acts[i].x===fx&&acts[i].z===fz)acts.splice(i,1)}acts.push(campAction);
 acts.push({ins:1,x:HX-2.6,z:HZ-2.4,r:2.6,t:'Nyalakan perapian',f:()=>hearthT>0?'Perapian sudah menyala':(need('kayu','kayu')||(hearthT=90,'Perapian dinyalakan'))});
-function hearth(dt){campT=Math.max(0,campT-dt);eggT=Math.max(0,eggT-dt);hearthT=Math.max(0,hearthT-dt);const on=hearthT>0;glow.visible=on;inl.intensity=on?.9+.25*Math.sin(T*13)*Math.sin(T*5):0}
+function hearth(dt){campT=Math.max(0,campT-dt);eggT=Math.max(0,eggT-dt);hearthT=Math.max(0,hearthT-dt);const on=hearthT>0;glow.visible=on;if(on)glow.children.forEach((f,i)=>{f.scale.y=f.userData.baseY*(1+.16*Math.sin(T*11+i*2.2));f.rotation.z=.09*Math.sin(T*7+i)});inl.intensity=on?.9+.25*Math.sin(T*13)*Math.sin(T*5):0}
 const invEl=document.getElementById('inv'),prEl=document.getElementById('prompt'),acBtn=document.getElementById('act');
 let near=null,msg='',msgT=0;
 let bagOpen=false;
@@ -966,7 +975,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const results=[],parts={};const test=(name,pass,details)=>results.push({name,pass:!!pass,details});
  scene.updateMatrixWorld(true);
  const local=new THREE.Matrix4(),world=new THREE.Matrix4();
- for(const m of hearthModel.children){if(m.isInstancedMesh){m.geometry.computeBoundingBox();for(let i=0;i<m.count;i++){m.getMatrixAt(i,local);world.multiplyMatrices(m.matrixWorld,local);const id=m.userData.qaParts?.[i];if(id)parts[id]=m.geometry.boundingBox.clone().applyMatrix4(world)}}else if(m.name==='QA-Hearth-Hood')parts.hood=new THREE.Box3().setFromObject(m)}
+ for(const m of hearthModel.children){if(m.isInstancedMesh){m.geometry.computeBoundingBox();for(let i=0;i<m.count;i++){m.getMatrixAt(i,local);world.multiplyMatrices(m.matrixWorld,local);const id=m.userData.qaParts?.[i];if(id){const bounds=m.geometry.boundingBox.clone().applyMatrix4(world);if(parts[id])parts[id].union(bounds);else parts[id]=bounds}}}else if(m.name==='QA-Hearth-Hood')parts.hood=new THREE.Box3().setFromObject(m)}
  const required=['foundation','hearth','back','leftPier','rightPier','lintel','hood','shaft','cap'];test('Hearth named physical parts',required.every(k=>parts[k]),Object.keys(parts));
  if(required.every(k=>parts[k])){
  const p=parts,eps=.035,center=b=>b.getCenter(new THREE.Vector3()),size=b=>b.getSize(new THREE.Vector3());

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.40.5 QA)</title>
+<title>Roman Civitas — Day 3 (v0.40.6 QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -106,14 +106,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvw"><canvas id="pv"></canvas><button id="rnd">Acak</button></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.40.5 QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.40.6 QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.40.5 QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.40.6 QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -240,10 +240,28 @@ const inl=new THREE.PointLight(0xffb060,0,10);inl.position.set(HX-2,by+1.6,HZ-1)
 box(1.1,.35,2.1,0x6b4f33,HX-3.4,by+.72,HZ+.8);box(1,.18,2,0xd8c9a8,HX-3.4,by+.98,HZ+.8);box(.9,.12,.4,0xe8e0d0,HX-3.4,by+1.12,HZ+1.6);colBox(HX-4,HX-2.8,HZ-.3,HZ+1.9);
 const furniture=new THREE.Group();scene.add(furniture);const tableParts=[];for(let i=0;i<4;i++)tableParts.push([1.7,.085,.218,0x6b4f33,HX-.6,by+1.1075,HZ-1.2375+i*.225]);for(const a of [-.7,.7])for(const b of [-.35,.35])tableParts.push([.13,.53,.13,0x4e3a25,HX-.6+a,by+.815,HZ-.9+b]);for(const b of [-.35,.35])tableParts.push([1.4,.14,.09,0x614936,HX-.6,by+.99,HZ-.9+b]);for(const a of [-.7,.7])tableParts.push([.09,.14,.7,0x614936,HX-.6+a,by+.99,HZ-.9]);romanBatch(furniture,tableParts);colBox(HX-1.5,HX+.3,HZ-1.4,HZ-.4);
 const stoolParts=[];for(const [a,b] of [[-.6,.1],[-1.6,-.1]]){const seat=new THREE.Mesh(new THREE.CylinderGeometry(.27,.25,.09,10),mat(0x6b4f33));seat.position.set(HX+a,by+.91,HZ+b);furniture.add(seat);for(let i=0;i<3;i++){const t=i*Math.PI*2/3;stoolParts.push([.09,.33,.09,0x614936,HX+a+.16*Math.cos(t),by+.705,HZ+b+.16*Math.sin(t)])}}romanBatch(furniture,stoolParts);box(.5,.05,.3,0xd9c9a0,HX-.4,by+1.18,HZ-.9);cyl(.12,.15,0xb4673e,HX-.9,by+1.2,HZ-.8);
-// Interior: Storage Corner
-box(.7,.5,.5,0xd8c48e,HX+3.5,by+.8,HZ-2.3);box(.7,.5,.5,0xcdb87e,HX+2.7,by+.8,HZ-2.3);box(.6,.45,.5,0xd8c48e,HX+3.1,by+1.25,HZ-2.3);
-cyl(.35,.5,0x9b7b4e,HX+3.4,by+.8,HZ-1.4);cyl(.3,.45,0x9b7b4e,HX+2.8,by+.78,HZ-1.3);cyl(.28,.8,0xb4673e,HX+2,by+.95,HZ-2.3);
-box(.08,1.5,.08,0x6b4f33,HX+1.3,by+1.3,HZ-2.5);box(.5,.08,.05,0x8a8a8a,HX+1.3,by+2,HZ-2.5);colBox(HX+2.3,HX+3.9,HZ-2.6,HZ-1.1);
+// Functional storage kit. Static vertex-colour batches, no extra lights or textures.
+const propGeo={cube:new THREE.BoxGeometry(1,1,1),round:new THREE.SphereGeometry(1,8,5),tube:new THREE.CylinderGeometry(1,1,1,8),ring:new THREE.TorusGeometry(1,.18,5,10)};
+const profile=points=>new THREE.LatheGeometry(points.map(p=>new THREE.Vector2(...p)),10);
+propGeo.jar=profile([[0,0],[.13,0],[.22,.12],[.30,.36],[.28,.52],[.17,.66],[.12,.78],[.15,.80],[.15,.86],[.10,.86],[.10,.75],[.08,.60],[0,.56]]);
+propGeo.sack=profile([[0,0],[.22,0],[.30,.11],[.31,.32],[.25,.49],[.12,.57],[.095,.65],[.15,.69],[0,.71]]);
+propGeo.basket=profile([[0,0],[.24,0],[.30,.07],[.37,.29],[.38,.34],[.33,.34],[.32,.29],[.25,.06],[0,.06]]);
+propGeo.leaf=profile([[0,0],[.045,.045],[.07,.13],[.035,.22],[0,.28]]);
+const storageQA={racks:[],props:[],cords:[]};
+function storageKit(name,parent){const g=new THREE.Group();g.name=name;parent.add(g);const pieces=[];const tmp=new THREE.Object3D();
+function mesh(geo,c,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0){tmp.position.set(x,y,z);tmp.scale.set(sx,sy,sz);tmp.rotation.set(rx,ry,rz);tmp.updateMatrix();const m=tmp.matrix.clone();pieces.push([geo.clone(),c,geo=>geo.applyMatrix4(m)]);}
+const b=(w,h,d,c,x,y,z)=>mesh(propGeo.cube,c,x,y,z,w,h,d);
+function rod(a,b,c,r){const v=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));tmp.position.set(...a).addScaledVector(v,.5);tmp.scale.set(r,v.length(),r);tmp.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());tmp.updateMatrix();const m=tmp.matrix.clone();pieces.push([propGeo.tube.clone(),c,geo=>geo.applyMatrix4(m)]);}
+function rack(x,y,z,w,d,h,levels){const wood=0x654831,plank=0x896343;for(const a of [-1,1])for(const k of [-1,1])b(.10,h,.10,wood,x+a*(w/2-.05),y+h/2,z+k*(d/2-.05));for(const l of levels){b(w,.09,d,plank,x,y+l-.045,z);for(const k of [-1,1])b(w,.10,.09,wood,x,y+l-.14,z+k*(d/2-.05));}b(w,.09,.09,wood,x,y+h-.045,z-d/2+.05);storageQA.racks.push({name,x,y,z,w,d,h,levels});}
+function crate(x,y,z,w,h,d){const wood=0x916744,edge=0x64482f; b(w-.055,h-.075,d-.055,wood,x,y+h/2,z);b(w,.065,d,edge,x,y+.0325,z);b(w,.065,d,0xa27b50,x,y+h-.0325,z);for(const a of [-1,1])for(const k of [-1,1])b(.055,h-.09,.055,edge,x+a*(w/2-.028),y+h/2,z+k*(d/2-.028));b(.16,.045,.03,0x403226,x,y+h*.72,z+d/2+.008);storageQA.props.push({name,type:'crate',x,y,z,h});}
+function jar(x,y,z,k,c){mesh(propGeo.jar,c,x,y,z,k,k,k);for(const a of [-1,1])mesh(propGeo.ring,c,x+a*.205*k,y+.61*k,z,.105*k,.17*k,.085*k);storageQA.props.push({name,type:'amphora',x,y,z,h:.86*k});}
+function sack(x,y,z,k,c){mesh(propGeo.sack,c,x,y,z,k,k,k,0,.4,0);mesh(propGeo.ring,0x776143,x,y+.64*k,z,.105*k,.035*k,.105*k,Math.PI/2);storageQA.props.push({name,type:'sack',x,y,z,h:.71*k});}
+function basket(x,y,z,k){mesh(propGeo.basket,0x9e7948,x,y,z,k,k,k);mesh(propGeo.ring,0xb2915b,x,y+.32*k,z,.32*k,.32*k,.085*k,Math.PI/2);for(let i=0;i<7;i++){const a=i*2.399,r=i? .19*k:0;mesh(propGeo.round,[0xa74c36,0x718149,0xd6a054][i%3],x+Math.cos(a)*r,y+.27*k+(i===0?.08*k:0),z+Math.sin(a)*r,.105*k,.12*k,.105*k);}storageQA.props.push({name,type:'basket',x,y,z,h:.47*k});}
+function finish(){const geo=mergeGeo(pieces);const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}));m.name=name+'-merged';m.castShadow=m.receiveShadow=true;g.add(m);for(const [p] of pieces)p.dispose();return g;}
+return {g,b,mesh,rod,rack,crate,jar,sack,basket,finish};}
+const pantry=storageKit('Founder pantry',scene);
+{const x=HX+3.1,y=by+.555,z=HZ-2.18;pantry.rack(x,y,z,1.65,.66,2.06,[.18,.82,1.47]);pantry.crate(x-.43,y+.18,z,.65,.43,.51);pantry.sack(x+.43,y+.18,z,.70,0xb9a17c);pantry.jar(x-.46,y+.82,z,.67,0xb56d45);pantry.jar(x+.10,y+.82,z,.60,0x92543d);pantry.jar(x+.52,y+.82,z,.48,0xc28b5c);pantry.basket(x-.42,y+1.47,z,.65);pantry.sack(x+.35,y+1.47,z,.54,0xc6ad83);pantry.jar(HX+3.56,y,HZ-1.34,.68,0xab6848);pantry.basket(HX+2.64,y,HZ-1.38,.74);pantry.finish();}
+colBox(HX+2.3,HX+3.9,HZ-2.6,HZ-1.1);
 // Interior: Cooking Area
 romanBatch(furniture,[[1.1,.12,.9,0x9b9384,HX+3.5,by+1.29,HZ+.3],[.16,.68,.82,0x9b9384,HX+3.04,by+.89,HZ+.3],[.16,.68,.82,0x9b9384,HX+3.96,by+.89,HZ+.3],[.78,.10,.75,0x614936,HX+3.5,by+.76,HZ+.3]]);cyl(.3,.25,0x2b2420,HX+3.5,by+1.5,HZ+.3);colBox(HX+2.9,HX+4.1,HZ-.2,HZ+.8);
 box(.4,.08,1.6,0x6b4f33,HX+3.9,by+1.7,HZ+.5);cyl(.15,.25,0xc27a4e,HX+3.9,by+1.9,HZ+.1);cyl(.15,.25,0xc27a4e,HX+3.9,by+1.9,HZ+.9);
@@ -258,8 +276,11 @@ const scr=cyl(.04,.3,0xe8dcc0,HX+.1,by+2.1,HZ-2.55);scr.rotation.z=Math.PI/2;
 // Former hearth shelf, hood and slab removed.
 for(let i=0;i<4;i++){const m=cyl(.11,.8,0x6e4a2c,HX-1.35,by+.65+(i>1?.22:0),HZ-2.3+(i%2)*.24);m.rotation.z=Math.PI/2}
 box(1,.5,.6,0x6b4f33,HX+.4,by+.8,HZ-2.3);box(1,.12,.64,0x4e3a25,HX+.4,by+1.1,HZ-2.3);box(.08,.52,.64,0x3a3a3a,HX+.1,by+.8,HZ-2.3);box(.08,.52,.64,0x3a3a3a,HX+.7,by+.8,HZ-2.3);colBox(HX-.1,HX+.9,HZ-2.6,HZ-2);
-romanBatch(interiorFinish,[[3.2,.10,.12,0x614936,HX+2.5,by+2.96,HZ-1.35],[.08,.10,.08,0x614936,HX+1.95,by+3.05,HZ-1.35],[.08,.10,.08,0x614936,HX+3.9,by+3.05,HZ-1.35]]);for(let i=0;i<6;i++){const x=HX+1.1+i*.48;cyl(.018,.12,0x9b7b4e,x,by+2.85,HZ-1.35);const m=cyl(.045,.30,0x6b8f3a,x,by+2.65,HZ-1.35);m.rotation.z=(i%2?1:-1)*.12;cyl(.045,.14,0x9c4936,x+.08,by+2.7,HZ-1.35)}
-cyl(.3,.25,0x9b7b4e,HX+1.8,by+.7,HZ-2);[0xc23a2a,0x6aa84a,0xd98a2a,0xc23a2a,0x6aa84a].forEach((c,i)=>sph(.1,c,HX+1.7+(i%3)*.1,by+.88+(i>2?.1:0),HZ-2.05+(i%2)*.1));
+// Drying rail hung directly beneath two cross beams, with tied produce.
+const herbs=storageKit('Drying herbs',scene);
+{const z=HZ-1.35,y=by+2.96;herbs.b(2.55,.10,.11,0x654831,HX+2.5,y,z);for(const a of [1.95,3.9])herbs.b(.075,.10,.075,0x654831,HX+a,by+3.06,z);
+for(let i=0;i<5;i++){const x=HX+1.42+i*.51,top=y-.05,drop=.12+(i%3)*.035,base=top-drop;herbs.rod([x,top,z],[x,base,z],0x9a805c,.012);storageQA.cords.push({x,z,top,base});if(i===1||i===4){for(let j=0;j<4;j++){const a=j*2.399;herbs.mesh(propGeo.round,0xd9c8a3,x+Math.cos(a)*.045,base-.045-j*.036,z+Math.sin(a)*.035,.055,.068,.05);}}else if(i===2){for(let j=0;j<5;j++){const a=j*2.399;herbs.mesh(propGeo.leaf,0xa44e37,x+Math.cos(a)*.05,base-.12-j*.025,z+Math.sin(a)*.045,.60,.55,.55,Math.PI,0,.28*Math.sin(a));}}else{for(let j=0;j<5;j++){const a=j*2.399;herbs.mesh(propGeo.leaf,[0x667344,0x778355,0x89905d][j%3],x+Math.cos(a)*.05,base,z+Math.sin(a)*.05,.7,.85,.55,Math.PI,.7*j,.3*Math.sin(a));}}}herbs.finish();}
+// Old solid produce cylinder removed; pantry owns food containers.
 cyl(.12,.05,0xc27a4e,HX+3.1,by+1.4,HZ+.5);cyl(.11,.05,0xc27a4e,HX+3.1,by+1.45,HZ+.5);box(.4,.04,.3,0x8a6a42,HX+3.7,by+1.38,HZ+.6);cyl(.02,.5,0x6b4f33,HX+3.95,by+1.4,HZ-.2);
 for(let i=0;i<14;i++){R();R();R()} // Preserve seeded world generation; remove scattered floor sticks.
 // v0.8: detail rumah, halaman, dan pertanian
@@ -299,7 +320,21 @@ let LL=null;
   const lg=new THREE.Mesh(new THREE.SphereGeometry(.025,5,4),new THREE.MeshBasicMaterial({color:0xff9a2e}));lg.position.set(HX+3.86,I+1.66,HZ-1.05);scene.add(lg);
   box(.9,.02,.6,0x6f8f5a,HX,I+.56,HZ+1.7);box(.9,.025,.1,0xd8c9a8,HX,I+.565,HZ+1.7)}
 // Gudang kecil
-const sy=H(HX+14,HZ+2);box(3.8,.14,3.8,0x9b8060,HX+14,sy+.07,HZ+2);for(let i=0;i<3;i++){box(1.05,.65,.85,0x795333,HX+12.8+i*1.15,sy+.47,HZ+.7);box(1.1,.1,.9,0xa17b4b,HX+12.8+i*1.15,sy+.85,HZ+.7)}for(let i=0;i<3;i++)box(.85,.12,2.4,0x775334,HX+15.35,sy+.45+i*.75,HZ+2);box(4,3,.2,0x9c7a50,HX+14,sy+1.5,HZ);for(const x of [HX+12,HX+16])box(.2,3,4,0x9c7a50,x,sy+1.5,HZ+2);box(4.6,.3,4.6,0x4a3a28,HX+14,sy+3.1,HZ+2);colBox(HX+12,HX+16,HZ,HZ+.2);colBox(HX+12,HX+12.2,HZ,HZ+4);colBox(HX+15.8,HX+16,HZ,HZ+4);
+const sy=H(HX+14,HZ+2),warehouse=storageKit('Material warehouse',scene);
+{const x=HX+14,z=HZ+2,y=sy+.14;
+warehouse.b(4,.20,4,0x968775,x,sy+.04,z);warehouse.b(3.8,.08,3.8,0xa48a68,x,sy+.10,z);
+warehouse.b(4,2.86,.2,0xb5a386,x,y+1.43,z-2);for(const a of [-2,2])warehouse.b(.2,2.86,4,0xb5a386,x+a,y+1.43,z);
+for(const a of [-1.86,1.86]){warehouse.b(.19,2.78,.22,0x654831,x+a,y+1.39,z+1.87);warehouse.b(.32,.20,.32,0x968775,x+a,y+.1,z+1.87);}
+warehouse.b(4.15,.20,.22,0x654831,x,y+2.82,z+1.87);
+warehouse.b(4.6,.24,4.6,0x81543e,x,y+2.98,z);
+warehouse.b(4.55,.11,.16,0x5f4030,x,y+2.85,z+2.25);
+warehouse.rack(x+1.30,y,z-.35,.80,2.65,2.20,[.22,1.0,1.73]);
+warehouse.crate(x-1.08,y,z-1.20,.87,.65,.76);warehouse.crate(x-.12,y,z-1.20,.84,.57,.76);
+warehouse.crate(x+1.30,y+.22,z-.94,.62,.51,.72);warehouse.sack(x+1.30,y+.22,z+.33,.72,0xb8a07a);
+warehouse.jar(x+1.30,y+1,z-.92,.78,0xab6848);warehouse.jar(x+1.30,y+1,z-.04,.62,0xc08656);warehouse.crate(x+1.30,y+1.73,z-.45,.60,.35,.72);
+for(let i=0;i<5;i++){const a=i%3,k=Math.floor(i/3);warehouse.mesh(propGeo.tube,0x815b3b,x-.95+a*.22,y+.12+k*.18,z+.3,.11,.82,.11,Math.PI/2);}
+warehouse.finish();}
+colBox(HX+12,HX+16,HZ,HZ+.2);colBox(HX+12,HX+12.2,HZ,HZ+4);colBox(HX+15.8,HX+16,HZ,HZ+4);
 // Pagar
 function fence(cx,cz,w,d){NS=true;const y=H(cx,cz);
   [[0,-d/2,w,.12],[0,d/2,w,.12],[-w/2,0,.12,d],[w/2,0,.12,d]].forEach(([x,z,ww,dd])=>{box(ww,.12,dd,0x6b4f33,cx+x,y+.9,cz+z);box(ww,.12,dd,0x6b4f33,cx+x,y+.5,cz+z);colBox(cx+x-ww/2-.1,cx+x+ww/2+.1,cz+z-dd/2-.1,cz+z+dd/2+.1)});
@@ -976,7 +1011,15 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  };
  shots['chimney-exterior']=[HX-7,by+6.7,HZ-8,HX-2.6,by+4,HZ-2.4];
  shots['rear-wall']=[HX+1,by+2.1,HZ+1,HX,by+1.8,HZ-2.5];
+ const detailShots={
+ 'pantry':[HX+1.0,by+2.05,HZ+.35,HX+3.1,by+1.55,HZ-2.18],
+ 'amphora':[HX+2.0,by+1.75,HZ-.65,HX+3.02,by+1.55,HZ-2.18],
+ 'crates-sacks':[HX+1.5,by+1.45,HZ-.62,HX+3.1,by+1.02,HZ-2.18],
+ 'hanging-herbs':[HX+.55,by+2.18,HZ+.30,HX+2.5,by+2.66,HZ-1.35],
+ 'service-alcove':[HX+14,sy+2.0,HZ+6.8,HX+14,sy+1.4,HZ+1.4],
+ 'rack-joints':[HX+13.4,sy+1.75,HZ+3.6,HX+15.30,sy+1.25,HZ+1.45]};
  RCQA.visualShots=()=>Object.keys(shots);
+ RCQA.detailShots=()=>Object.keys(detailShots);
  RCQA.architectureDiagnostics=()=>{
  const results=[],parts={};const test=(name,pass,details)=>results.push({name,pass:!!pass,details});
  scene.updateMatrixWorld(true);
@@ -1003,10 +1046,14 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const legs=boxes.filter(b=>{const c=b.getCenter(new THREE.Vector3()),d=b.getSize(new THREE.Vector3());return Math.abs(Math.abs(c.x-(HX-.6))-.7)<.03&&Math.abs(Math.abs(c.z-(HZ-.9))-.35)<.03&&d.y>.5&&d.y<.6});
  test('Table supported by four legs',legs.length===4&&legs.every(b=>Math.abs(b.min.y-by-.555)<.04&&tables.some(t=>Math.abs(t.min.y-b.max.y)<.04)),legs.length);
  test('Resource chunk bounds contain full growth envelope',[...forestChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,true).containsPoint(new THREE.Vector3(o.x,o.y+7,o.z))))&&[...rockChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,false).containsPoint(new THREE.Vector3(o.x,o.y+.8,o.z)))),{forestChunks:forestChunks.size,rockChunks:rockChunks.size});
+ test('Storage racks use supported levels',storageQA.racks.length===2&&storageQA.racks.every(r=>r.levels.every(l=>l>.15&&l<r.h-.1)),storageQA.racks.map(r=>r.name));
+ test('Pantry contains functional prop types',['crate','sack','amphora','basket'].every(t=>storageQA.props.some(p=>p.name==='Founder pantry'&&p.type===t)),storageQA.props.length);
+ test('Drying rail cords descend from rail',storageQA.cords.length===5&&storageQA.cords.every(c=>Math.abs(c.top-(by+2.91))<.001&&c.base<c.top),storageQA.cords.length);
+ test('Storage meshes use three merged groups',[pantry.g,herbs.g,warehouse.g].every(g=>g.children.length===1&&g.children[0].isMesh),3);
  return {results,failed:results.filter(r=>!r.pass).length};
  };
  RCQA.captureView=(name,night=false,fire=false)=>{
- const a=shots[name];if(!a)throw Error('Unknown shot '+name);
+ const a=shots[name]||detailShots[name];if(!a)throw Error('Unknown shot '+name);
  qSel='hi';if(qCur!=='hi')applyQ('hi');T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
  cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);cullResources(cam);
  ren.shadowMap.needsUpdate=true;ren.render(scene,cam);

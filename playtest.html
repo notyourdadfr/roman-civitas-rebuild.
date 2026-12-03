@@ -966,6 +966,19 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const stats={name,night,fire,calls:ren.info.render.calls,triangles:ren.info.render.triangles,geometries:ren.info.memory.geometries};
  return {stats,png:ren.domElement.toDataURL('image/png')};
  };
+ // Only exact duplicate static meshes in the same parent are eligible.
+ RCQA.correctVisualDuplicates=(apply=false)=>{
+ const candidates=[],seen=new Map();scene.updateMatrixWorld(true);
+ scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!o.visible||o.children.length||!o.parent||Array.isArray(o.material)||o.material.transparent)return;
+ if(!['BoxGeometry','BoxBufferGeometry'].includes(o.geometry.type))return;
+ const p=o.geometry.parameters;if(!p)return;
+ const key=JSON.stringify([o.parent.uuid,o.material.uuid,p,o.matrixWorld.elements,o.castShadow,o.receiveShadow]);
+ if(seen.has(key))candidates.push(o);else seen.set(key,o);
+ });
+ // QA-only preview: never remove source objects or persist save changes.
+ if(apply)for(const o of candidates)o.visible=false;
+ return {count:candidates.length,ids:candidates.map(o=>o.id),applied:apply};
+ };
  RCQA.inspectGeometry=()=>{const issues=[];let meshes=0;scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh)return;meshes++;const a=o.geometry?.attributes?.position?.array;if(!a||!a.every(Number.isFinite))issues.push({type:'invalid-vertices',id:o.id});if(!o.matrixWorld.elements.every(Number.isFinite))issues.push({type:'invalid-transform',id:o.id});if(o.isInstancedMesh&&!o.instanceMatrix.array.every(Number.isFinite))issues.push({type:'invalid-instance',id:o.id})});return {meshes,issues}};
 }
 const qaButton=document.createElement('button');qaButton.textContent='QA';qaButton.style.cssText='position:fixed;left:12px;bottom:110px;z-index:90;padding:10px;background:#243447;color:white;border:1px solid #b99b64;border-radius:8px';document.body.appendChild(qaButton);qaButton.onclick=()=>{const results=[...RCQA.run(),...RCQA.walkTest(),...RCQA.activityTest(),...RCQA.navigationTest(),...RCQA.resourceTest(),...RCQA.homesteadTest(),...RCQA.livestockTest(),...RCQA.warehouseTest(),...RCQA.landscapeTest(),...RCQA.interiorTest(),...RCQA.economyTest(),...RCQA.survivalTest(),...RCQA.foodTest(),...RCQA.comfortTest(),...RCQA.stabilityTest(),...RCQA.woodTest(),...RCQA.stoneTest(),...RCQA.workshopTest(),...RCQA.productionTest(),...RCQA.industryTest(),...RCQA.industryStabilityTest(),...RCQA.visualTest(),...RCQA.environmentTest(),...RCQA.rebuildTest(),...RCQA.villageTest(),...RCQA.citizenTest(),...RCQA.heritageTest(),...RCQA.cleanTerrainTest(),...RCQA.lightRemasterTest(),...RCQA.architectureTest()];modal('Automated QA',results.map(r=>'<p>'+ (r.pass?'PASS':'FAIL')+' · '+r.name+'</p>').join(''));for(const p of housingPlots)btn('go'+p.id,'Teleport '+p.id,()=>{RCQA.go(p.id);closeLegacy()})};requestAnimationFrame(loop);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.43.4-titus QA)</title>
+<title>Roman Civitas — Day 3 (v0.43.5-titus QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -106,14 +106,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvw"><canvas id="pv"></canvas><button id="rnd">Acak</button></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.43.4-titus QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.43.5-titus QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.43.4-titus QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.43.5-titus QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -1204,7 +1204,7 @@ function buildTitus(){
  box(body,.075,.048,.026,0xb18a4e,.025,.105,.169);box(body,.047,.026,.029,C.belt,.025,.105,.175);
  // A single continuous scalp/face surface. Hair is the upper region of the same
  // topology, not a second shell. Beard boundary is an actual edge loop.
- const hs=32,rows=16,sv=[],tris=[],regions=[];
+ const hs=32,rows=20,sv=[],tris=[],regions=[],hairVolumes=[];
  const skull=[[-.018,.077,.071,-.010],[.014,.115,.095,.002],[.042,.137,.111,.004],[.075,.145,.122,.001],[.11,.151,.125,0],[.15,.150,.123,-.003],[.19,.145,.121,-.006],[.225,.137,.112,-.011],[.257,.110,.094,-.016],[.281,.076,.068,-.019],[.302,.030,.030,-.020],[.314,.004,.004,-.019]];
  function section(y){let j=0;while(j<skull.length-2&&y>skull[j+1][0])j++;const a=skull[j],b=skull[j+1],t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0])));return [a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t];}
  function skullPoint(y,a,hair=0){const [rx,rz,cz]=section(y),cs=Math.cos(a),sn=Math.sin(a);let x=(rx+hair)*sn,z=cz+(rz+hair)*cs;
@@ -1214,13 +1214,18 @@ function buildTitus(){
    const lip=.003*Math.exp(-Math.pow(x/.062,2)-Math.pow((y-.070)/.019,2));
    z+=f*(nose-eye+lip);
   }return [x,y,z];}
- const hairEdge=a=>{const c=Math.cos(a);return c>=0?.139+.073*Math.pow(c,.7)+.005*Math.sin(a*5):.139-.071*Math.pow(-c,.7);};
+ // Short swept waves, uneven temple recession, tapered nape; no flat cap silhouette.
+ const hairEdge=a=>{const c=Math.cos(a),s=Math.sin(a);return c>=0?.143+.069*Math.pow(c,.65)+.010*Math.sin(a*3+.4)*c+.006*Math.sin(a*7)*c+.005*s:.143-.074*Math.pow(-c,.7)+.004*Math.cos(a*4);};
+ function sweptHair(t,a){const front=Math.max(0,Math.cos(a)),wave=.5+.5*Math.cos(5*a+3.2*t+.35*Math.sin(2*a)),secondary=.5+.5*Math.cos(9*a+1.8*t);
+  const envelope=Math.sin(Math.PI*t);const ridge=Math.pow(wave,1.6);
+  return {radial:envelope*(.009+.022*ridge+.006*secondary)*(.55+.45*front),rise:envelope*(.014+.019*ridge)*(.65+.35*front)+.019*t,shift:.012*Math.sin(Math.PI*t)*(.4+.6*front),ridge};
+ }
  const beardEdge=a=>.044+.069*Math.pow(Math.abs(Math.sin(a)),1.6)*Math.max(0,Math.min(1,(Math.cos(a)+.35)/.35));
- // Lower face 3 rows, mid-face 9 rows, crown 4 rows. Shared border vertices.
+ // Lower face 3 rows, mid-face 9 rows, crown 8 rows. Shared border vertices.
  for(let j=0;j<rows;j++)for(let i=0;i<hs;i++){const ang=i*2*Math.PI/hs,be=beardEdge(ang),he=hairEdge(ang);let y,h=0;
   if(j<=2)y=-.018+(be+.018)*j/2;
   else if(j<=11)y=be+(he-be)*(j-2)/9;
-  else{const t=(j-11)/4;y=he+(.314-he)*t;h=.014*Math.sin(Math.PI*t)*(.88+.12*Math.cos(ang*6+j));}
+  else{const t=(j-11)/(rows-12),style=sweptHair(t,ang);y=he+(.314-he)*t;h=style.radial;const p=skullPoint(y,ang,h);p[1]+=style.rise;p[0]+=style.shift;sv.push(p);hairVolumes.push({ring:j,angle:ang,radial:h,rise:style.rise});continue;}
   sv.push(skullPoint(y,ang,h));
  }
  function tri(a,b,c,reg){tris.push([a,b,c]);regions.push(reg);}
@@ -1236,7 +1241,9 @@ function buildTitus(){
   for(let i=0;i<pos.count;i++){const k=key(i);if(!map.has(k))map.set(k,new THREE.Vector3());map.get(k).add(new THREE.Vector3(n.getX(i),n.getY(i),n.getZ(i)));}
   for(let i=0;i<pos.count;i++){const v=new THREE.Vector3(n.getX(i),n.getY(i),n.getZ(i)).lerp(map.get(key(i)).clone().normalize(),factor).normalize();n.setXYZ(i,v.x,v.y,v.z);}n.needsUpdate=true;
  }
- soften(face,.68);
+ const hardNormals=face.attributes.normal.array.slice();soften(face,.68);
+ // Hair keeps sculpted wave facets, while the face retains softened lighting.
+ {const n=face.attributes.normal,v=new THREE.Vector3(),w=new THREE.Vector3();for(let f=0;f<regions.length;f++)if(regions[f]==='hair')for(let k=0;k<3;k++){const i=f*3+k;v.fromBufferAttribute(n,i);w.fromArray(hardNormals,i*3);v.lerp(w,.58).normalize();n.setXYZ(i,v.x,v.y,v.z);}n.needsUpdate=true;}
  const sample=new THREE.Mesh(face,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));sample.updateMatrixWorld(true);const ray=new THREE.Raycaster();
  let faceMisses=0;function surface(x,y,lift){ray.set(new THREE.Vector3(x,y,1),new THREE.Vector3(0,0,-1));const hit=ray.intersectObject(sample,false)[0];if(!hit)faceMisses++;return [x,y,(hit?hit.point.z:.10)+lift];}
  // Subdivide facial details before projection so they follow the surface instead of cutting through it.
@@ -1255,11 +1262,11 @@ function buildTitus(){
  mark([[-.045,.073],[-.022,.069],[.022,.069],[.045,.073],[.022,.065],[-.022,.065]],[[0,5,1],[1,5,4],[1,4,2],[2,4,3]],0x825239,.003);
  // Add the head once, then colour exact topology regions (not centroid guesses).
  const firstColor=COL.length;add(face,head,C.skin);
- for(let j=0;j<regions.length;j++){color.set(regions[j]==='hair'?C.hair:regions[j]==='beard'?C.beard:C.skin);for(let k=0;k<3;k++){const i=firstColor+j*9+k*3;COL[i]=color.r;COL[i+1]=color.g;COL[i+2]=color.b;}}
+ for(let j=0;j<regions.length;j++){const reg=regions[j];let shade=C.hair;if(reg==='hair'){const p=tris[j].map(i=>sv[i]),yy=(p[0][1]+p[1][1]+p[2][1])/3,xx=(p[0][0]+p[1][0]+p[2][0])/3,zz=(p[0][2]+p[1][2]+p[2][2])/3;const angle=Math.atan2(xx,zz+.018),t=Math.max(0,Math.min(1,(yy-hairEdge(angle))/.18)),ridge=sweptHair(t,angle).ridge;shade=ridge>.72?0x52392b:ridge<.14?0x3d2b21:0x473125;}color.set(reg==='hair'?shade:reg==='beard'?C.beard:C.skin);for(let k=0;k<3;k++){const i=firstColor+j*9+k*3;COL[i]=color.r;COL[i+1]=color.g;COL[i+2]=color.b;}}
  for(const [geo,c] of accents)add(geo,head,c);sample.material.dispose();
  for(const k of [-1,1]){const ear=new THREE.IcosahedronGeometry(1,0);ear.scale(.022,.039,.021);ear.translate(k*.148,.115,-.012);add(ear,head,C.skin);}
  // Record topological seam evidence for automated QA. No separate hair cap exists.
- const headQA={rows,segments:hs,faces:tris.length,hairFaces:regions.filter(r=>r==='hair').length,faceMisses,sharedHairBoundary:hs,headMeshes:1};
+ const headQA={rows,segments:hs,faces:tris.length,hairFaces:regions.filter(r=>r==='hair').length,faceMisses,sharedHairBoundary:hs,headMeshes:1,maxHairVolume:Math.max(...hairVolumes.map(v=>v.radial)),minRowGap:Math.min(...Array.from({length:rows-1},(_,j)=>Array.from({length:hs},(_,i)=>sv[(j+1)*hs+i][1]-sv[j*hs+i][1])).flat())};
  // Continuous skin across elbow and knee joints via two-bone weights.
  for(let i=0;i<2;i++){const k=i?1:-1,a=arms[i],e=elbows[i],l=legs[i],n=knees[i],blend=(joint,y0,span)=>y=>[joint,Math.max(0,Math.min(1,(y0-y)/span+.5))];
   shape(a,[[-.19,.081,.080,0,k*.026],[-.125,.100,.092,0,k*.017],[-.052,.107,.099,0,k*.002],[.015,.088,.085,0,-k*.018]],C.cloth,12);
@@ -1420,7 +1427,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const portraitSubjects={};
  {const p=housingPlots[0];for(const [i,name] of ['evolution-workroom','evolution-family','evolution-villa'].entries()){const e=p.evolution[i];detailShots[name]=[e.x+.65,e.y+1.75,e.z+e.d/2+.8,e.x,e.y+1.0,e.z-.65];housingShots[name]={p,role:i,level:i+1};}}
  for(const n of villagePeople){const name='citizen-'+n.id;detailShots[name]=[n.x+1.1,H(n.x,n.z)+1.55,n.z+3.0,n.x,H(n.x,n.z)+1,n.z];portraitSubjects[name]={g:n.g,x:n.work[0],z:n.work[1],y:H(...n.work),angle:0};}
- {const n=villagePeople.find(n=>n.id==='titus'),[x,z]=n.work,y=H(x,z);for(const [name,a,angle] of [['titus-face',[x+.36,y+1.79,z+1.05,x,y+1.73,z],0],['titus-profile',[x+2.8,y+1.15,z+.1,x,y+1,z],0],['titus-rear',[x+.5,y+1.4,z-3,x,y+1,z],0]]){detailShots[name]=a;portraitSubjects[name]={g:n.g,x,z,y,angle};}}
+ {const n=villagePeople.find(n=>n.id==='titus'),[x,z]=n.work,y=H(x,z);for(const [name,a,angle] of [['titus-face',[x+.36,y+1.79,z+1.05,x,y+1.73,z],0],['titus-profile',[x+.95,y+1.83,z+.07,x,y+1.73,z],0],['titus-rear',[x+.25,y+1.84,z-.95,x,y+1.73,z],0]]){detailShots[name]=a;portraitSubjects[name]={g:n.g,x,z,y,angle};}}
  for(const [kind,name] of [['chick','animal-chicken'],['goat','animal-goat'],['donkey','animal-donkey']]){const a=animals.find(a=>a.k===kind&&!a.privatePen),y=H(a.hx,a.hz),d=kind==='chick'?1.0:2.3;detailShots[name]=[a.hx+d*.8,y+(kind==='chick'?.55:1.25),a.hz+d,a.hx,y+(kind==='chick'?.25:.70),a.hz];portraitSubjects[name]={g:a.g,x:a.hx,z:a.hz,y,angle:0};}
  RCQA.visualShots=()=>Object.keys(shots);
  RCQA.detailShots=()=>Object.keys(detailShots);
@@ -1478,7 +1485,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  test('Titus gait actually flexes knees and lifts swing foot',maxKnee>1.0&&maxLift>.13&&rig.ankles.length===2,{maxKneeDegrees:maxKnee*180/Math.PI,maxLift});
  const gaitOld={y:rig.root.position.y,angles:[...rig.legs,...rig.knees,...rig.ankles].map(b=>b.rotation.x)};let gaitError=0;try{for(const p of gaitSamples){applyTitusGait(rig,p);titus.g.updateMatrixWorld(true);for(let i=0;i<2;i++){const sole=rig.ankles[i].localToWorld(new THREE.Vector3(0,-.062,0));titus.g.worldToLocal(sole);gaitError=Math.max(gaitError,Math.abs(sole.y-p.legs[i].lift));}}}finally{rig.root.position.y=gaitOld.y;[...rig.legs,...rig.knees,...rig.ankles].forEach((b,i)=>b.rotation.x=gaitOld.angles[i]);titus.g.updateMatrixWorld(true);}
  test('Titus stance sole height and swing clearance',gaitError<.003,{maxError:gaitError});
- test('Titus unified face and scalp topology',rig.headQA.headMeshes===1&&rig.headQA.sharedHairBoundary===32&&rig.headQA.hairFaces>0&&rig.headQA.faceMisses===0,rig.headQA);
+ test('Titus unified face and scalp topology',rig.headQA.headMeshes===1&&rig.headQA.sharedHairBoundary===32&&rig.headQA.hairFaces>0&&rig.headQA.faceMisses===0,rig.headQA);test('Titus swept hair has actual relief and ordered rings',rig.headQA.maxHairVolume>.027&&rig.headQA.minRowGap>0,rig.headQA);
  test('Animal rigs remain articulated',animals.every(a=>a.lg.length===(a.k==='chick'?2:4)&&a.hd&&a.tails.length>0),animals.length);
  test('Heritage atlases shared and bounded',Object.keys(masonryAtlases).length===3&&Object.values(masonryAtlases).every(t=>t.image.width===256&&t.image.height===256)&&masonryRegistry.every(x=>x.mesh.material.userData.heritageSurface===x.kind),masonryRegistry.length);
  return {results,failed:results.filter(r=>!r.pass).length};

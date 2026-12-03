@@ -35,6 +35,21 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
           QA_PORT=8001 node qa/visual.cjs
+      - name: V4 quality gate self-tests
+        if: always()
+        run: node qa/quality.cjs --self-test
+      - name: Compare pinned baseline and run isolated stress checks
+        if: always()
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin refs/heads/qa-golden-v3
+          test "$(git rev-parse FETCH_HEAD)" = "ebc453a1024c6a78c8584ef3907d1f91c6feaee8"
+          mkdir -p qa-baseline
+          git archive FETCH_HEAD qa-evidence | tar -x -C qa-baseline
+          python3 -m http.server 8002 >/tmp/quality-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          QA_PORT=8002 node qa/quality.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -56,6 +71,7 @@ jobs:
           rm -f "$GIT_INDEX_FILE"
           trap 'rm -f "$GIT_INDEX_FILE"' EXIT
           git add -f qa-evidence/*.b64 qa-evidence/report.json
+          if test -f qa-evidence/quality.json; then git add -f qa-evidence/quality.json; fi
           git config user.name 'Roman Civitas QA'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           tree="$(git write-tree)"

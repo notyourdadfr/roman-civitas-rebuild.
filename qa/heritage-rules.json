@@ -1,0 +1,74 @@
+{
+  "schema": 4,
+  "baseline": {
+    "branch": "qa-golden-v3",
+    "evidenceCommit": "ebc453a1024c6a78c8584ef3907d1f91c6feaee8",
+    "sourceCommit": "18484a87c732739d3f86ae416f9bd4e568e9cc51",
+    "status": "PROVISIONAL_TECHNICAL_REFERENCE_NOT_ART_APPROVED"
+  },
+  "thresholds": {
+    "pixelDelta": 18,
+    "changedRatioReview": 0.06,
+    "meanDeltaReview": 5,
+    "drawCallsGrowth": 0.15,
+    "drawCallsAllowance": 20,
+    "triangleGrowth": 0.15,
+    "triangleAllowance": 10000
+  },
+  "bugs": [
+    {
+      "id": "RC-VIS-001",
+      "issue": "Disconnected or oversized fireplace chimney",
+      "check": "architectureDiagnostics: named parts, joins, opening, roof and rafter clearance",
+      "coverage": "AUTOMATED"
+    },
+    {
+      "id": "RC-VIS-002",
+      "issue": "Floating furniture and poor scale",
+      "check": "architectureDiagnostics: tabletop height and leg support",
+      "coverage": "PARTIAL"
+    },
+    {
+      "id": "RC-VIS-003",
+      "issue": "Floating vegetation/rocks",
+      "check": "browser landscape/environment/terrain tests; visually inspect any new scene",
+      "coverage": "PARTIAL"
+    },
+    {
+      "id": "RC-VIS-004",
+      "issue": "Clipping, z-fighting, duplicate trim",
+      "check": "exact duplicate preview + visual comparison; no general intersection guarantee",
+      "coverage": "PARTIAL"
+    },
+    {
+      "id": "RC-VIS-005",
+      "issue": "Dark night interior, excessive patterns",
+      "check": "day/night screenshots and ChatGPT review; no automatic aesthetic approval",
+      "coverage": "VISION_REVIEW"
+    },
+    {
+      "id": "RC-PERF-001",
+      "issue": "Android lag",
+      "check": "per-shot draw calls and triangles vs baseline, browser frame timing; physical Android separate",
+      "coverage": "PARTIAL"
+    },
+    {
+      "id": "RC-SAVE-001",
+      "issue": "Save contamination",
+      "check": "isolated ephemeral browser contexts, identity reload and source immutability",
+      "coverage": "AUTOMATED"
+    }
+  ],
+  "review": {
+    "dimensions": [
+      "architecture",
+      "proportion",
+      "material",
+      "lighting",
+      "detail",
+      "style"
+    ],
+    "style": "Detailed Low-Poly Heritage; detail through material, light and shape; avoid repetitive decorative patterns",
+    "policy": "READ_ONLY; report fix or rebuild recommendation; no automatic source edits or production promotion"
+  }
+}

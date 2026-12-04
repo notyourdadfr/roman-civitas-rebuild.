@@ -503,10 +503,10 @@ const zW=new THREE.Group();scene.add(zW);trees(wood,{th:3,tr:.35,tc:0x4e3a25,kin
 
 // Hewan
 const animals=[];
-function batchAnimalSegments(g){const groups=[];g.traverse(o=>{if(o.isGroup)groups.push(o);});for(const p of groups){const meshes=p.children.filter(m=>m.isMesh&&!m.isSkinnedMesh);if(meshes.length<2)continue;const parts=meshes.map(m=>{m.updateMatrix();const matrix=m.matrix.clone();return [m.geometry,m.material.color.getHex(),q=>q.applyMatrix4(matrix)];});const geo=mergeGeo(parts),m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}));m.castShadow=meshes.some(x=>x.castShadow);m.receiveShadow=true;for(const x of meshes)p.remove(x);p.add(m);}}
+function batchAnimalSegments(g){const groups=[];g.traverse(o=>{if(o.isGroup)groups.push(o);});for(const p of groups){const meshes=p.children.filter(m=>m.isMesh&&!m.isSkinnedMesh);if(meshes.length<2)continue;const parts=meshes.map(m=>{m.updateMatrix();const matrix=m.matrix.clone();const local=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();return [local,m.material.color.getHex(),q=>q.applyMatrix4(matrix)];});const geo=mergeGeo(parts);for(const [q] of parts)q.dispose();const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}));m.castShadow=meshes.some(x=>x.castShadow);m.receiveShadow=true;for(const x of meshes)p.remove(x);p.add(m);}}
 function animal(L,Hh,c,hx,hz,r,sp,kind){
- const g=new THREE.Group(),hd=new THREE.Group(),lg=[],tails=[],wings=[],ears=[],E=new THREE.IcosahedronGeometry(1,1);
- const ell=(col,x,y,z,rx,ry,rz,p=g)=>{const m=new THREE.Mesh(E,mat(col));m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.castShadow=kind!=='chick';p.add(m);return m};
+ const g=new THREE.Group(),hd=new THREE.Group(),lg=[],tails=[],wings=[],ears=[],E=new THREE.IcosahedronGeometry(1,0);
+ const EH=new THREE.IcosahedronGeometry(1,1);const ell=(col,x,y,z,rx,ry,rz,p=g)=>{const m=new THREE.Mesh(Math.max(rx,ry,rz)>L*.12?EH:E,mat(col));m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.castShadow=kind!=='chick';p.add(m);return m};
  const limb=(p,col,A,B,r1,r2)=>{const v=new THREE.Vector3(...A),w=new THREE.Vector3(...B),d=w.clone().sub(v);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),7),mat(col));m.position.copy(v.add(w).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=kind!=='chick';p.add(m);return m};
  const dark=new THREE.Color(c).multiplyScalar(.65).getHex(),light=new THREE.Color(c).lerp(new THREE.Color(0xffffff),.35).getHex();
  const leg=(x,z,len,w,bird=false)=>{const p=new THREE.Group();p.position.set(x,len,z);g.add(p);lg.push(p);limb(p,bird?0xd49a43:c,[0,0,0],[-len*.09,-len*.48,0],w,w*.75);limb(p,bird?0xd49a43:dark,[-len*.09,-len*.48,0],[0,-len+w*.5,0],w*.65,w*.55);if(bird){for(const s of [-1,0,1])limb(p,0xd49a43,[0,-len+w*.5,0],[w*3,-len+w*.5,s*w*1.5],w*.35,w*.2)}else ell(0x38312a,w*.35,-len+w*.65,0,w*1.2,w*.65,w,p)};
@@ -1216,7 +1216,7 @@ function buildTitus(role='titus'){
  if(female)shape(body,[[-.40,.389,.238],[-.373,.386,.236]],C.hem,16);
  }
  shape(body,[[.075,.248,.166],[.132,.245,.164]],C.belt,16);
- box(body,.075,.048,.026,0xb18a4e,.025,.105,.169);box(body,.047,.026,.029,C.belt,.025,.105,.175);
+ box(body,.075,.048,.026,0xb18a4e,.025,.105,.169*profile.depth);box(body,.047,.026,.029,C.belt,.025,.105,.175*profile.depth);
  // A single continuous scalp/face surface. Hair is the upper region of the same
  // topology, not a second shell. Beard boundary is an actual edge loop.
  const hs=32,rows=16,sv=[],tris=[],regions=[],hairVolumes=[];
@@ -1321,8 +1321,8 @@ function buildTitus(role='titus'){
   shape(a,[[-.548,.041,.040,.037,k*.047],[-.49,.048,.047,.030,k*.047],[-.415,.068,.063,.025,k*.048],[-.352,.072,.065,.019,k*.047],[-.285,.066,.063,.015,k*.047],[-.218,.081,.075,.004,k*.033],[-.165,.083,.078,0,k*.027]],C.skin,12,null,blend(e,-.285,.105));
   // Compact relaxed palms with unified fingers, rather than long spikes.
   shape(e,[[-.365,.041,.025,.055],[-.337,.052,.032,.048],[-.295,.053,.033,.029],[-.254,.041,.038,.020]],C.skin,10);
-  for(let j=0;j<4;j++){const q=rings([[-.388+(j===0||j===3?.008:0),.010,.012,.064],[-.365,.012,.014,.055],[-.344,.013,.014,.047]],6);q.translate((j-1.5)*.023,0,0);add(q,e,C.skin);}
-  const thumb=rings([[-.352,.010,.013,.055],[-.326,.017,.018,.043],[-.292,.018,.018,.026]],8);thumb.translate(-k*.045,0,0);add(thumb,e,C.skin);
+  for(let j=0;j<4;j++){const q=rings([[-.388+(j===0||j===3?.008:0),.010,.012,.064],[-.365,.012,.014,.055],[-.344,.013,.014,.047]],6);q.translate((j-1.5)*.023,0,0);q.scale(profile.limb,1,profile.limb);add(q,e,C.skin);}
+  const thumb=rings([[-.352,.010,.013,.055],[-.326,.017,.018,.043],[-.292,.018,.018,.026]],8);thumb.translate(-k*.045,0,0);thumb.scale(profile.limb,1,profile.limb);add(thumb,e,C.skin);
   shape(l,[[-.744,.046,.046,.004,k*.012],[-.688,.053,.052,-.004,k*.012],[-.61,.071,.068,-.015,k*.012],[-.52,.077,.075,-.014,k*.012],[-.42,.068,.069,.006,k*.012],[-.34,.08,.078,.004,k*.006],[-.22,.101,.092,0,0],[-.08,.116,.103,0,0],[.015,.121,.106,0,0]],C.skin,12,null,blend(n,-.414,.13));
   const foot=ankles[i],footShape=(rows,c)=>shape(foot,rows.map(row=>[row[0]+.344,...row.slice(1)]),c,12);
   footShape([[-.406,.078,.13,.047],[-.375,.080,.132,.046]],C.sole);
@@ -1477,6 +1477,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  {const p=housingPlots[0];for(const [i,name] of ['evolution-workroom','evolution-family','evolution-villa'].entries()){const e=p.evolution[i];detailShots[name]=[e.x+.65,e.y+1.75,e.z+e.d/2+.8,e.x,e.y+1.0,e.z-.65];housingShots[name]={p,role:i,level:i+1};}}
  for(const n of villagePeople){const name='citizen-'+n.id;detailShots[name]=[n.x+1.1,H(n.x,n.z)+1.55,n.z+3.0,n.x,H(n.x,n.z)+1,n.z];portraitSubjects[name]={g:n.g,x:n.work[0],z:n.work[1],y:H(...n.work),angle:0};}
  {const n=villagePeople.find(n=>n.id==='titus'),[x,z]=n.work,y=H(x,z);for(const [name,a,angle] of [['titus-face',[x+.36,y+1.79,z+1.05,x,y+1.73,z],0],['titus-profile',[x+.95,y+1.83,z+.07,x,y+1.73,z],0],['titus-rear',[x+.25,y+1.84,z-.95,x,y+1.73,z],0]]){detailShots[name]=a;portraitSubjects[name]={g:n.g,x,z,y,angle};}}
+ for(const role of ['lucius','marcus','dock']){const g=buildTitus.registry.find(g=>g.userData.artisan.role===role),p=g.getWorldPosition(new THREE.Vector3()),name='citizen-'+role;detailShots[name]=[p.x+.6,p.y+1.35,p.z+2.5,p.x,p.y+.95,p.z];portraitSubjects[name]={g,x:p.x,z:p.z,y:p.y,angle:0,world:true};}
  for(const [kind,name] of [['chick','animal-chicken'],['goat','animal-goat'],['donkey','animal-donkey']]){const a=animals.find(a=>a.k===kind&&!a.privatePen),y=H(a.hx,a.hz),d=kind==='chick'?1.0:2.3;detailShots[name]=[a.hx+d*.8,y+(kind==='chick'?.55:1.25),a.hz+d,a.hx,y+(kind==='chick'?.25:.70),a.hz];portraitSubjects[name]={g:a.g,x:a.hx,z:a.hz,y,angle:0};}
  RCQA.visualShots=()=>Object.keys(shots);
  RCQA.detailShots=()=>Object.keys(detailShots);
@@ -1535,7 +1536,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const gaitOld={y:rig.root.position.y,angles:[...rig.legs,...rig.knees,...rig.ankles].map(b=>b.rotation.x)};let gaitError=0;try{for(const p of gaitSamples){applyTitusGait(rig,p);titus.g.updateMatrixWorld(true);for(let i=0;i<2;i++){const sole=rig.ankles[i].localToWorld(new THREE.Vector3(0,-.062,0));titus.g.worldToLocal(sole);gaitError=Math.max(gaitError,Math.abs(sole.y-p.legs[i].lift));}}}finally{rig.root.position.y=gaitOld.y;[...rig.legs,...rig.knees,...rig.ankles].forEach((b,i)=>b.rotation.x=gaitOld.angles[i]);titus.g.updateMatrixWorld(true);}
  test('Titus stance sole height and swing clearance',gaitError<.003,{maxError:gaitError});
  test('Titus unified face and scalp topology',rig.headQA.headMeshes===1&&rig.headQA.sharedHairBoundary===32&&rig.headQA.hairFaces>0&&rig.headQA.faceMisses===0,rig.headQA);test('Titus sculpted curls have rooted locks and actual relief',rig.headQA.curlCount===18&&rig.headQA.rootedCurls===18&&rig.headQA.maxHairVolume>.035&&rig.headQA.minRowGap>0,rig.headQA);
- const allHeritage=buildTitus.registry;test('Six unique heritage NPC profiles',allHeritage.length===6&&new Set(allHeritage.map(g=>g.userData.artisan.role)).size===6&&allHeritage.every(g=>g.userData.artisan.mesh.isSkinnedMesh&&g.userData.artisan.mesh.skeleton.bones.length===13),allHeritage.map(g=>({role:g.userData.artisan.role,height:g.scale.y,triangles:g.userData.artisan.mesh.geometry.attributes.position.count/3})));test('All heritage NPCs within mobile budget',allHeritage.every(g=>g.userData.artisan.mesh.geometry.attributes.position.count/3<=5000),allHeritage.length);
+ const allHeritage=buildTitus.registry;test('Six unique heritage NPC profiles',allHeritage.length===6&&new Set(allHeritage.map(g=>g.userData.artisan.role)).size===6&&allHeritage.every(g=>g.userData.artisan.mesh.isSkinnedMesh&&g.userData.artisan.mesh.skeleton.bones.length===13),allHeritage.map(g=>({role:g.userData.artisan.role,height:g.scale.y,triangles:g.userData.artisan.mesh.geometry.attributes.position.count/3})));test('All heritage NPCs within mobile budget',allHeritage.every(g=>g.userData.artisan.mesh.geometry.attributes.position.count/3<=5000),allHeritage.length);test('Heritage physical profiles differ and weights valid',new Set(allHeritage.map(g=>{const r=g.userData.artisan;return [r.profile.width,r.profile.depth,r.profile.height,r.profile.jaw,r.profile.hair].join(':')})).size===6&&allHeritage.every(g=>{const r=g.userData.artisan,a=r.mesh.geometry.attributes.skinWeight;return r.headQA.faceMisses===0&&Array.from({length:a.count},(_,i)=>Math.abs(a.getX(i)+a.getY(i)+a.getZ(i)+a.getW(i)-1)<.0001).every(Boolean)}),allHeritage.map(g=>g.userData.artisan.role));
  test('Animal rigs remain articulated',animals.every(a=>a.lg.length===(a.k==='chick'?2:4)&&a.hd&&a.tails.length>0),animals.length);
  test('Heritage atlases shared and bounded',Object.keys(masonryAtlases).length===3&&Object.values(masonryAtlases).every(t=>t.image.width===256&&t.image.height===256)&&masonryRegistry.every(x=>x.mesh.material.userData.heritageSurface===x.kind),masonryRegistry.length);
  return {results,failed:results.filter(r=>!r.pass).length};
@@ -1545,7 +1546,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const hs=housingShots[name],old=hs?JSON.stringify(legacy):null,oldP=P.clone(),subject=portraitSubjects[name],prior=subject?{p:subject.g.position.clone(),r:subject.g.rotation.clone(),v:subject.g.visible}:null;
  try{
  if(hs){legacy.homestead=hs.p.id;legacy.hrStage=3;legacy.homeRole=hs.role;legacy.homeLevel=hs.level;legacy.li={owned:{},placed:{},items:{},fuel:0,lamp:false};if(hs.furnished){for(const k of Object.keys(LI)){legacy.li.owned[k]=true;legacy.li.placed[k]=true;}legacy.li.lamp=night;}if(hs.pen){legacy.hl={kambing:{fed:0,tick:NOW(),stock:0}};for(const pet of animals)if(pet.privatePen?.id===hs.p.id&&pet.privatePen.k==='kambing'){pet.g.position.set(pet.x,H(pet.x,pet.z),pet.z);pet.g.visible=true;}}if(hs.fence)legacy.lf=hs.p.id;if(hs.legacyHouse)legacy.stage=4;if(hs.warehouse)legacy.hw={id:hs.p.id,items:{}};syncProperty();P.set(...a.slice(0,3));}
- if(subject){subject.g.position.set(subject.x,subject.y,subject.z);subject.g.rotation.y=subject.angle;subject.g.visible=true;P.set(...a.slice(0,3));}
+ if(subject){const q=new THREE.Vector3(subject.x,subject.y,subject.z);if(subject.world&&subject.g.parent)subject.g.parent.worldToLocal(q);subject.g.position.copy(q);subject.g.rotation.y=subject.angle;subject.g.visible=true;P.set(...a.slice(0,3));}
  qSel='hi';if(qCur!=='hi')applyQ('hi');T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
  cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);cullResources(cam);
  ren.shadowMap.needsUpdate=true;ren.render(scene,cam);

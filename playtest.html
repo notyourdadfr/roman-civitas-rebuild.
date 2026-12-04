@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.46.1a-homestead QA)</title>
+<title>Roman Civitas — Day 3 (v0.46.1-homestead QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -133,14 +133,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvcontrols" aria-label="Kamera karakter"><div class="pvgroup"><button type="button" data-view="body" class="on">Badan</button><button type="button" data-view="face">Wajah</button><button type="button" data-view="outfit">Pakaian</button></div><div class="pvgroup"><button type="button" data-angle="0" class="on">Depan</button><button type="button" data-angle="90">Samping</button><button type="button" data-angle="180">Belakang</button><button id="pvspin" type="button" aria-pressed="false">Putar</button><button id="pvwalk" type="button" aria-pressed="false">Jalan</button></div><label class="pvzoom">Zoom <input id="pvzoom" type="range" min="0.85" max="1.55" step="0.05" value="1"></label></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.46.1a-homestead QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.46.1-homestead QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.46.1a-homestead QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.46.1-homestead QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -188,16 +188,17 @@ const boxes=[],circles=[],citizenHomeFloors=[];
 const colBox=(x0,x1,z0,z1)=>boxes.push([x0,x1,z0,z1]);
 
 // Terrain: chunk 80x80 + LOD (dekat detail, jauh kasar) + skirt anti-retak
-const tcc=new THREE.Color();
+const tcc=new THREE.Color(),founderPathColor=new THREE.Color(0xa18d6a),founderCourtColor=new THREE.Color(0x938162);
 const heritage={grass:new THREE.Color(0x596d42),variation:new THREE.Color(0x87945e),dirt:new THREE.Color(0x80634a),stone:new THREE.Color(0xc6b89f),wood:new THREE.Color(0x614936),roof:new THREE.Color(0xa65b43)};
 function heritageTexture(seed){const cv=document.createElement('canvas');cv.width=cv.height=512;const ctx=cv.getContext('2d'),im=ctx.createImageData(512,512);let s=seed;for(let i=0;i<512*512;i++){s=(Math.imul(s,1664525)+1013904223)>>>0;const v=248+Math.floor(8*(s/4294967296));im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}ctx.putImageData(im,0,0);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=2;return t}
 const heritageMap=heritageTexture(401);
 function terrainSmooth(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 function terrainNoise(x,z){const a=Math.floor(x),b=Math.floor(z),u=terrainSmooth(x-a),v=terrainSmooth(z-b);const hash=(i,j)=>{let k=Math.imul(i,374761393)+Math.imul(j,668265263)|0;k=Math.imul(k^(k>>>13),1274126177);return ((k^(k>>>16))>>>0)/4294967295};return (hash(a,b)*(1-u)+hash(a+1,b)*u)*(1-v)+(hash(a,b+1)*(1-u)+hash(a+1,b+1)*u)*v}
+function founderPathDistance(x,z){const lines=[[0,4.4,0,15],[0,7,7,7],[0,11,-9,11],[0,14,-6,17],[0,14,8,17],[7,7,13,4]];let best=Infinity;for(const [a,b,c,d] of lines){const A=HX+a,B=HZ+b,dx=c-a,dz=d-b,t=Math.max(0,Math.min(1,((x-A)*dx+(z-B)*dz)/(dx*dx+dz*dz)));best=Math.min(best,Math.hypot(x-A-t*dx,z-B-t*dz));}return best;}
 function tcol(x,z,h){const n=terrainNoise(x/13,z/13);
   if(h<-.6)tcc.set(0xc8b684);else if(h>7)tcc.set(0x8a8578);else tcc.copy(heritage.grass).lerp(heritage.variation,.18+.24*n);
   const tx=HX+4*Math.sin(z*.12);if(z>HZ+6&&z<150)tcc.lerp(heritage.dirt,terrainSmooth((3.8-Math.abs(x-tx))/2.8)*terrainSmooth((z-HZ-6)/4)*terrainSmooth((150-z)/5));
-  tcc.lerp(heritage.dirt,terrainSmooth((10-Math.hypot(x-HX,z-(HZ+7)))/4));if((x>HX+3&&x<HX+19&&z>HZ+16&&z<HZ+30)||(x>HX-19.5&&x<HX-7&&z>HZ+16&&z<HZ+28.5))tcc.set(0x604832);if(h>-.4&&roadDistance(x,z)<3.4){const d=roadDistance(x,z);tcc.lerp(heritage.dirt,terrainSmooth((3.4-d)/2.4))}return tcc}
+  tcc.lerp(founderPathColor,terrainSmooth((2.15-founderPathDistance(x,z))/1.4));tcc.lerp(founderCourtColor,.68*terrainSmooth((5.8-Math.hypot(x-HX,z-(HZ+9)))/2.6));if((x>HX+3&&x<HX+19&&z>HZ+16&&z<HZ+30)||(x>HX-19.5&&x<HX-7&&z>HZ+16&&z<HZ+28.5))tcc.set(0x604832);if(h>-.4&&roadDistance(x,z)<3.4){const d=roadDistance(x,z);tcc.lerp(heritage.dirt,terrainSmooth((3.4-d)/2.4))}return tcc}
 const tmat=new THREE.MeshLambertMaterial({vertexColors:true,map:heritageMap,side:THREE.DoubleSide});
 function tchunk(cx,cz,S,n){const m=n+1,PO=[],CO=[],NO=[],UV=[],ID=[],e=.5;
   const V=(x,z,dy)=>{const h=H(x,z),c=tcol(x,z,h);PO.push(x-cx,h+(dy||0),z-cz);CO.push(c.r,c.g,c.b);UV.push(x/5,z/5);
@@ -932,14 +933,14 @@ function hrModel(p){
  const y=p.floor=hi+.12,groups=[new THREE.Group(),new THREE.Group(),new THREE.Group()];for(const g of groups)scene.add(g);
  const B=(i,w,h,d,col,a,v,k)=>{const m=box(w,h,d,col,x+a,y+v,z+k,groups[i]);m.receiveShadow=true;return m;};
  const stone=0x9b9384,wood=0x614936,dep=y-lo+.15;
- skinHeritage(B(0,12,dep,10,stone,0,-dep/2,1),'plinth',0xa99c88,'residential');p.steps=[];
- for(let i=0;i<3;i++){const near=6+i*.45,far=near+.45,top=y-(i+1)*Math.max(.045,(y-H(x,z+7.35))/4),bottom=Math.min(lo,H(x,z+(near+far)/2),top-.1)-.1;B(0,3,top-bottom,.45,stone,0,(top+bottom)/2-y,(near+far)/2);p.steps.push({near,far,top});}
- p.arch=romanShell(x,y,z,12,8,3.3,2,groups[1]);romanRoof(x,y+3.3,z,12.9,8.9,1.8,groups[2]);
+ skinHeritage(B(0,12,dep,10,stone,0,-dep/2,1),'plinth',0xa99c88,'residential');p.steps=[];p.stepMeshes=[];
+ for(let i=0;i<3;i++){const near=6+i*.45,far=near+.45,top=y-(i+1)*Math.max(.045,(y-H(x,z+7.35))/4),bottom=Math.min(lo,H(x,z+(near+far)/2),top-.1)-.1;p.stepMeshes.push(B(0,3,top-bottom,.45,stone,0,(top+bottom)/2-y,(near+far)/2));p.steps.push({near,far,top});}
+ p.arch=romanShell(x,y,z,12,8,3.3,2,groups[1]);const roofStart=groups[2].children.length;romanRoof(x,y+3.3,z,12.9,8.9,1.8,groups[2]);p.baseRoof=groups[2].children.slice(roofStart);
  const lining=storageKit('Residential finish '+p.id,groups[2]);lining.b(11.14,.025,7.14,0xb6a388,x,y+.0125,z);
  for(const a of [-4.8,-2.4,0,2.4,4.8]){lining.b(.15,.18,7.18,0x73573c,x+a,y+3.21,z);for(const k of [-1,1])lining.rod([x+a,y+3.28,z+k*3.8],[x+a,y+4.91,z],0x73573c,.075);}lining.finish();
  const porchBack=3.85,porchFront=6.15,postZ=5.65,backY=3.32,frontY=2.82,slope=(backY-frontY)/(porchFront-porchBack),angle=Math.atan(slope),roofAtPost=backY-slope*(postZ-porchBack),beamTop=roofAtPost-.09*Math.cos(angle),beamH=.22,postTop=beamTop-beamH;
  const porch=B(2,12.6,.18,Math.hypot(porchFront-porchBack,backY-frontY),0xa65b43,0,(backY+frontY)/2,(porchBack+porchFront)/2);porch.rotation.x=angle;
- const beam=B(2,11.04,beamH,.24,wood,0,beamTop-beamH/2,postZ);p.porchCols=[];p.porchSupports=[];
+ p.porchRoof=porch;const beam=B(2,11.04,beamH,.24,wood,0,beamTop-beamH/2,postZ);p.porchCols=[];p.porchSupports=[];
  for(const a of [-5.4,5.4]){
   B(2,.30,.18,.30,stone,a,.09,postZ);
   const post=B(2,.24,postTop-.18,.24,wood,a,(postTop+.18)/2,postZ);
@@ -1006,7 +1007,7 @@ function collide(){const r=.3;
     const l=P.x-(a-r),rt=(b+r)-P.x,u=P.z-(c-r),dn=(d+r)-P.z,m=Math.min(l,rt,u,dn);
     if(m===l)P.x=a-r;else if(m===rt)P.x=b+r;else if(m===u)P.z=c-r;else P.z=d+r}}
   for(const [x,z,rad] of circles){const dx=P.x-x,dz=P.z-z,d=Math.hypot(dx,dz),m=rad+r;if(d<m&&d>0){P.x=x+dx/d*m;P.z=z+dz/d*m}}}
-function gY(x,z){for(const h of citizenHomeFloors)if(Math.abs(x-h.x)<1.8&&Math.abs(z-h.z)<1.5)return h.y;for(const p of housingPlots)if(p.evolution&&hrOwned(p.id)&&hrStage()===3)for(const e of p.evolution)if(e.g.visible&&x>=e.floor[0]&&x<=e.floor[1]&&z>=e.floor[2]&&z<=e.floor[3])return e.y;for(const p of housingPlots)if(hrOwned(p.id)&&hrStage()>=1){const dz=z-(p.z-10),dx=Math.abs(x-p.x);if(dx<6&&dz>=-4&&dz<6)return p.floor;if(dx<1.5)for(const s of p.steps||[])if(dz>=s.near&&dz<s.far)return s.top;}const port=portSurface(x,z);if(port!==null)return port;const dx=Math.abs(x-HX),dz=z-HZ;
+function gY(x,z){for(const h of citizenHomeFloors)if(Math.abs(x-h.x)<1.8&&Math.abs(z-h.z)<1.5)return h.y;for(const p of housingPlots)if(p.evolution&&hrOwned(p.id)&&hrStage()===3)for(const e of p.evolution)if(e.g.visible&&x>=e.floor[0]&&x<=e.floor[1]&&z>=e.floor[2]&&z<=e.floor[3])return e.y;for(const p of housingPlots)if(hrOwned(p.id)&&hrStage()>=1){const dz=z-(p.z-10),dx=Math.abs(x-p.x);if(dx<6&&dz>=-4&&dz<6)return p.floor;if(dx<1.5&&homeLevel()===0)for(const s of p.steps||[])if(dz>=s.near&&dz<s.far)return s.top;}const port=portSurface(x,z);if(port!==null)return port;const dx=Math.abs(x-HX),dz=z-HZ;
   if(dx<4.3&&Math.abs(dz)<3)return by+.555;
   if(dx<4.3&&dz>=3&&dz<3.3)return by+.5;
   if(dx<1.2){if(dz>=3.3&&dz<3.9)return by+.33;if(dz>=3.9&&dz<4.5)return by+.17}
@@ -1035,7 +1036,7 @@ function cullResources(camera){camera.updateMatrixWorld(true);resourceVP.multipl
 for(const ch of forestChunks.values())ch.g.visible=Math.hypot(pos.x-ch.x,pos.z-ch.z)<range+17&&resourceFrustum.intersectsBox(resourceBounds(ch,true));
 for(const ch of rockChunks.values())ch.mesh.visible=Math.hypot(pos.x-ch.x,pos.z-ch.z)<range+23&&resourceFrustum.intersectsBox(resourceBounds(ch,false));}
 function loop(t){requestAnimationFrame(loop);if(window.RCQA?.visualPaused)return;if(regE.style.display==='flex'){last=t;return;}const realDt=Math.max(0,(t-last)/1000),dt=Math.min(.05,realDt);last=t;
-  const px=P.x,pz=P.z;step(dt);survivalTick(dt,Math.hypot(P.x-px,P.z-pz));wander(dt);anim(dt);legacyTick(dt);villagePeopleTick(dt);merchantHeritageTick(dt);worldTick(dt);cullResources(cam);ren.shadowMap.autoUpdate=false;if((fn++%(qCur==='hi'?2:4))===0&&sun.castShadow)ren.shadowMap.needsUpdate=true;ren.render(scene,cam);fc++;ft+=realDt;if(ft>.6){const f=fc/ft;fe.textContent=Math.round(f)+' fps · '+clockLbl+' · '+qCur+' · '+ren.info.render.calls+' DC';document.getElementById('daystatus').textContent=clockLbl;qAuto(f);fc=0;ft=0}}
+  const px=P.x,pz=P.z;step(dt);survivalTick(dt,Math.hypot(P.x-px,P.z-pz));wander(dt);anim(dt);legacyTick(dt);villagePeopleTick(dt);merchantHeritageTick(dt);worldTick(dt);founderEstateTick(dt);cullResources(cam);ren.shadowMap.autoUpdate=false;if((fn++%(qCur==='hi'?2:4))===0&&sun.castShadow)ren.shadowMap.needsUpdate=true;ren.render(scene,cam);fc++;ft+=realDt;if(ft>.6){const f=fc/ft;fe.textContent=Math.round(f)+' fps · '+clockLbl+' · '+qCur+' · '+ren.info.render.calls+' DC';document.getElementById('daystatus').textContent=clockLbl;qAuto(f);fc=0;ft=0}}
 // Day 3 systems: single local authority; no network or real money.
 let legacyOpen=false, fishing=null;
 const panel=document.createElement('div');panel.id='legacyPanel';panel.style.cssText='position:fixed;inset:0;z-index:59;background:rgba(15,13,9,.88);display:none;align-items:center;justify-content:center;padding:14px;touch-action:pan-y';panel.innerHTML='<div class="sbox" id="legacyBody"></div>';document.body.appendChild(panel);
@@ -1592,7 +1593,7 @@ RCQA.livingTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,pass:!!f()}
 RCQA.citizenTest=()=>{const old={...inv},d=wal.d,prev=legacy.citizenQuests,out=[];const test=(name,f)=>{try{out.push({name,pass:!!f()})}catch(e){out.push({name,pass:false,error:String(e)})}};try{legacy.citizenQuests={};test('Three grounded interactive citizens',()=>villagePeople.length===3&&villagePeople.every(n=>acts.includes(n.action)&&n.g.parent===scene&&Math.abs(n.g.position.y-(n.activity==='sleep'&&n.g.visible?n.home.y+.62:gY(n.x,n.z)))<.001));inv.gandum=5;test('Citizen delivery reward',()=>citizenDeliver('gaius')&&inv.gandum===0&&wal.d===d+22);test('Citizen reward cannot duplicate',()=>!citizenDeliver('gaius')&&wal.d===d+22);inv.papan=0;test('Citizen rejects insufficient items',()=>!citizenDeliver('titus'));test('Citizen rejects unknown identity',()=>!citizenDeliver('toString'));test('Citizen quest persists in JSON',()=>JSON.parse(JSON.stringify(legacy.citizenQuests)).gaius===true)}finally{Object.assign(inv,old);wal.d=d;if(prev===undefined)delete legacy.citizenQuests;else legacy.citizenQuests=prev;showInv()}return out};RCQA.heritageTest=()=>[{name:'Heritage palette exact',pass:heritage.grass.getHex()===0x596d42&&heritage.variation.getHex()===0x87945e&&heritage.dirt.getHex()===0x80634a&&heritage.stone.getHex()===0xc6b89f&&heritage.wood.getHex()===0x614936&&heritage.roof.getHex()===0xa65b43},{name:'Shared terrain texture',pass:tmat.map===heritageMap&&heritageMap.image.width===512},{name:'Terrain UV valid',pass:scene.children.filter(o=>o.isLOD).every(o=>o.levels.every(l=>{const g=l.object.geometry;return !g||g.attributes.uv&&g.attributes.uv.count===g.attributes.position.count}))},{name:'Terrain colors finite',pass:[[-20,17],[0,0],[-44,80],[90,30]].every(([x,z])=>{const c=tcol(x,z,H(x,z));return [c.r,c.g,c.b].every(v=>Number.isFinite(v)&&v>=0&&v<=1)})}];RCQA.cleanTerrainTest=()=>{const pixels=heritageMap.image.getContext('2d').getImageData(0,0,512,512).data;let clean=true;for(let i=0;i<pixels.length;i+=4)if(pixels[i]<248||pixels[i]>255){clean=false;break}return [{name:'Terrain texture subtle nonperiodic grain',pass:clean},{name:'No opaque road overlay',pass:rebuildRoads.every(m=>!m.visible)},{name:'Smooth terrain blend',pass:terrainSmooth(-1)===0&&terrainSmooth(.5)===.5&&terrainSmooth(2)===1},{name:'Terrain noise deterministic bounded',pass:terrainNoise(-2.3,4.1)===terrainNoise(-2.3,4.1)&&terrainNoise(-2.3,4.1)>=0&&terrainNoise(-2.3,4.1)<=1}]};RCQA.lightRemasterTest=()=>{const old=T;try{sky(DAYLEN*.2);const day=sun.intensity;sky(DAYLEN*.75);return [{name:'Soft shadow filter',pass:ren.shadowMap.type===THREE.PCFSoftShadowMap},{name:'Focused shadow camera',pass:shc.left===-24&&shc.right===24},{name:'Calibrated daylight',pass:day>0&&day<=.72},{name:'Night lighting bounded',pass:sun.intensity<.1&&moonLight.intensity>0&&hemi.intensity>=.34}]}finally{sky(old)}};const HOME_ROLES=['Petani','Pengrajin','Pedagang','Nelayan'],HOME_LEVELS=['Casa','Officina','Domus','Villa Romana'],HOME_COST=[[90,6,4],[180,12,8],[360,20,16]];
 function homeLevel(){return Math.max(0,Math.min(3,legacy.homeLevel|0))}
 function homeUpgrade(id){if(!hrOwned(id)||hrStage()!==3||homeLevel()>=3)return false;const e=housingPlots.find(p=>p.id===id)?.evolution?.[homeLevel()];if(e&&P.x>e.floor[0]-.4&&P.x<e.floor[1]+.4&&P.z>e.floor[2]-.4&&P.z<e.floor[3]+.4)return false;const [d,p,b]=HOME_COST[homeLevel()];if(wal.d<d||inv.papan<p||inv.balok<b)return false;wal.d-=d;inv.papan-=p;inv.balok-=b;legacy.homeLevel=homeLevel()+1;return true}
-function homeStyleMenu(id){if(!hrOwned(id)||hrStage()!==3)return;modal('Identitas hunian','<p>'+HOME_LEVELS[homeLevel()]+' · '+(HOME_ROLES[legacy.homeRole]||'Perintis')+'</p><p>'+['Hunian utama','+ Ruang profesi 21,8 unit²','+ Ruang keluarga 21,8 unit²','+ Teras penerimaan 46 unit²'][homeLevel()]+'</p><p>Kosongkan area perluasan sebelum membangun.</p>');HOME_ROLES.forEach((n,i)=>btn('role'+i,n,()=>{legacy.homeRole=i;commit();homeStyleMenu(id)}));if(homeLevel()<3){const [d,p,b]=HOME_COST[homeLevel()];btn('upgrade','Upgrade '+HOME_LEVELS[homeLevel()+1]+' · '+d+' D / '+p+' papan / '+b+' balok',()=>{if(homeUpgrade(id)){commit();homeStyleMenu(id)}},wal.d<d||inv.papan<p||inv.balok<b)}btn('back','Kembali',()=>hrMenu(id))}
+function homeStyleMenu(id){if(!hrOwned(id)||hrStage()!==3)return;modal('Identitas hunian','<p>'+HOME_LEVELS[homeLevel()]+' · '+(HOME_ROLES[legacy.homeRole]||'Perintis')+'</p><p>'+['Casa · hunian dasar dan serambi','Officina · bengkel terhubung dengan galeri masuk','Domus · sayap keluarga dan ruang kerja mengapit lorong','Villa · peristyle terbuka, dua sayap dan serambi penerimaan'][homeLevel()]+'</p><p>Kosongkan area perluasan sebelum membangun.</p>');HOME_ROLES.forEach((n,i)=>btn('role'+i,n,()=>{legacy.homeRole=i;commit();homeStyleMenu(id)}));if(homeLevel()<3){const [d,p,b]=HOME_COST[homeLevel()];btn('upgrade','Upgrade '+HOME_LEVELS[homeLevel()+1]+' · '+d+' D / '+p+' papan / '+b+' balok',()=>{if(homeUpgrade(id)){commit();homeStyleMenu(id)}},wal.d<d||inv.papan<p||inv.balok<b)}btn('back','Kembali',()=>hrMenu(id))}
 const founderFacade=founderShell;
 // Role indices and level costs are intentionally unchanged for existing saves.
 // Each profession gets a recognizable workstation on the existing right porch bench.
@@ -1606,45 +1607,115 @@ for(const p of housingPlots){
   if(role===3){kit.basket(x-.32,y,z,.64);kit.rod([x+.06,y+.035,z+.17],[x+.59,y+.035,z-.17],0x654831,.021);for(let i=0;i<3;i++)kit.mesh(propGeo.round,0x829b9c,x-.32+(i-1)*.095,y+.23,z,.047,.055,.14,0,i*.55,0);}
   kit.finish();kit.g.visible=false;p.homeDecor.push(kit.g);
  }
- // Cumulative buildings occupy only the free central/front strip, leaving facilities intact.
+ // Exclusive architectural stages. Original foundation, room and purchased furnishings remain usable.
  p.homeTrim=[];p.evolution=[];p.roleRooms=[];
  for(let i=0;i<3;i++){
-  const g=new THREE.Group();p.parts[2].add(g);g.visible=false;p.homeTrim.push(g);
-  const x=p.x+(i===0?-3.9:i===1?3.9:0),z=p.z+(i===2?9:1),w=i===2?10:4.2,d=i===2?4.6:5.2,h=i===2?2.65:2.6;
-  let low=Infinity,high=-Infinity;for(let a=-w/2;a<=w/2+.001;a+=.35)for(let b=-d/2;b<=d/2+.001;b+=.35){const q=H(x+a,z+b);low=Math.min(low,q);high=Math.max(high,q);}
-  // Floor remains level, foundation extends under ground.
-  const y=high+.10,base=y-low+.12,cols=[],floor=[x-w/2,x+w/2,z-d/2,z+d/2];
-  masonryBox(w,base,d,'plinth',0xb2a391,x,y-base/2,z,g,'residential');
-  const kit=storageKit('Evolution '+p.id+' '+i,g),wood=0x654831;
-  if(i<2){
-   masonryBox(w,h,.26,'stone',0xe1d3b9,x,y+h/2,z-d/2+.13,g,'residential');
-   for(const k of [-1,1]){masonryBox(.26,h,d-.26,'stone',0xe1d3b9,x+k*(w/2-.13),y+h/2,z+.13,g,'residential');masonryBox(.30,h,.30,'brick',0xa45138,x+k*(w/2-.15),y+h/2,z-d/2+.15,g,'residential');masonryBox(.32,h,.32,'brick',0xa45138,x+k*(w/2-.16),y+h/2,z+d/2-.16,g,'residential');cols.push([x+k*(w/2-.13)-.13,x+k*(w/2-.13)+.13,z-d/2,z+d/2]);}
-   cols.push([x-w/2,x+w/2,z-d/2,z-d/2+.26]);romanRoof(x,y+h,z,w+.55,d+.50,1.05,g);
-   kit.b(w,.18,.22,wood,x,y+h-.09,z+d/2-.11);
-   if(i===0){p.roleRooms=[];for(let role=0;role<4;role++){
-    const k=storageKit('Room '+HOME_ROLES[role]+' '+p.id,g),zz=z-d/2+.70;
-    k.b(2.6,.13,.70,0x936744,x,y+.82,zz);for(const a of [-1.05,1.05])k.b(.15,.75,.55,wood,x+a,y+.375,zz);
-    if(role===0){k.basket(x-.70,y+.885,zz,.75);k.sack(x+.55,y+.885,zz,.62,0xc6ad83);k.crate(x-1.15,y,z+.45,.70,.52,.55);}
-    if(role===1){k.b(.60,.12,.37,0x858176,x-.55,y+.945,zz);k.rod([x+.25,y+.93,zz],[x+.78,y+.93,zz],wood,.035);k.b(.18,.18,.20,0x575750,x+.75,y+1.02,zz);k.crate(x-1.15,y,z+.45,.70,.52,.55);}
-    if(role===2){k.jar(x-.65,y+.885,zz,.65,0xb56d45);k.crate(x+.55,y+.885,zz,.65,.40,.55);k.crate(x-1.15,y,z+.45,.70,.52,.55);}
-    if(role===3){k.basket(x-.55,y+.885,zz,.70);k.rod([x+.05,y+.93,zz],[x+.95,y+.93,zz],wood,.022);k.jar(x-1.15,y,z+.45,.66,0xab6848);}
-    k.finish();k.g.visible=false;p.roleRooms.push(k.g);
-   }cols.push([x-1.3,x+1.3,z-d/2+.35,z-d/2+1.05],[x-1.5,x-.8,z+.10,z+.8]);}
-   else{kit.b(2.4,.12,.75,0x936744,x,y+.79,z-1.7);for(const a of [-.95,.95])kit.b(.14,.73,.55,wood,x+a,y+.365,z-1.7);kit.basket(x-.45,y+.85,z-1.7,.6);kit.jar(x+.52,y+.85,z-1.7,.55,0xb56d45);kit.rack(x-1.45,y,z+.2,.65,1.5,1.65,[.2,.78,1.35]);kit.crate(x-1.45,y+.2,z+.2,.48,.42,.55);cols.push([x-1.2,x+1.2,z-2.075,z-1.325],[x-1.775,x-1.125,z-.55,z+.95]);}
-  }else{
-   // Villa: open colonnaded reception terrace, center aisle remains walkable.
-   for(const a of [-4.7,4.7])for(const b of [-1.95,1.95]){masonryBox(.48,.24,.48,'plinth',0xb2a391,x+a,y+.12,z+b,g,'residential');masonryBox(.32,h-.46,.32,'stone',0xe1d3b9,x+a,y+h/2,z+b,g,'residential');kit.b(.52,.22,.52,0xc6b89f,x+a,y+h-.11,z+b);cols.push([x+a-.26,x+a+.26,z+b-.26,z+b+.26]);}
-   for(const b of [-1.95,1.95])kit.b(10,.24,.29,wood,x,y+h+.12,z+b);romanRoof(x,y+h+.24,z,10.4,4.9,.92,g);
-   for(const a of [-3.4,3.4]){kit.b(1.8,.12,.65,wood,x+a,y+.52,z);for(const k of [-.65,.65])kit.b(.17,.46,.48,wood,x+a+k,y+.23,z);cols.push([x+a-.9,x+a+.9,z-.325,z+.325]);}
-   kit.jar(x-4.05,y,z+1.1,.72,0xb56d45);kit.jar(x+4.05,y,z+1.1,.72,0xa66546);
+  const level=i+1,x=p.x,back=p.z-4.05,front=p.z+[2.8,6.1,11.0][i],w=[10.0,10.8,10.8][i],d=front-back,z=(back+front)/2;
+  const y=p.floor,cols=[],floor=[x-w/2,x+w/2,back,front],g=new THREE.Group();g.name='Domus stage '+level+' '+p.id;p.parts[2].add(g);g.visible=false;p.homeTrim.push(g);
+  const kit=storageKit('Integrated domus '+p.id+' '+level,g),wood=0x654831,plaster=0xd2c1a3,stone=0xb4a58e,roof=0xa65b43;
+  const add=(a,b,c,col,X,Y,Z)=>kit.b(a,b,c,col,x+X,y+Y,Z);
+  const solid=(X,Z,a,b)=>cols.push([x+X-a/2,x+X+a/2,Z-b/2,Z+b/2]);
+  const wall=(X,Z,a,b,h=2.75)=>{add(a,h,b,plaster,X,h/2,Z);add(a,.28,b+.015,stone,X,.14,Z);solid(X,Z,a,b);};
+  const post=(X,Z,h=2.65,classic=false)=>{add(.46,.20,.46,stone,X,.10,Z);add(classic?.31:.23,h-.38,classic?.31:.23,classic?plaster:wood,X,h/2,Z);add(.46,.18,.46,stone,X,h-.09,Z);solid(X,Z,.46,.46);};
+  let low=y;for(let X=-w/2;X<=w/2+.01;X+=.5)for(let Z=back;Z<=front+.01;Z+=.5)low=Math.min(low,H(x+X,Z));
+  add(w,y-low+.18,d,stone,0,-(y-low+.18)/2,z);
+  add(w-.05,.045,d-.05,0xb9a98d,0,.0225,z);
+  // Lower original roof is replaced by a stage-specific main roof on the same walls.
+  romanRoof(x,y+3.3,p.z-10,12.9,8.9,[1.48,2.12,2.55][i],g);
+  // The two roofed wings share a front gallery and the existing porch, rather than disconnected huts.
+  const half=w/2,inner=level===1?1.65:1.85,wing=half-inner,sideZ=level===3?front-2.5:front-.4,len=sideZ-back;
+  const pitch=(X,W,A,B,h,rise)=>{const mid=(A+B)/2,dep=B-A;const ang=Math.atan2(rise,W/2),slant=Math.hypot(W/2,rise);for(const k of [-1,1]){const m=box(slant,.16,dep+.28,roof,x+X+k*W/4,y+h+rise/2,mid,g);m.rotation.z=-k*ang;}add(.24,.18,dep+.36,0x884733,X,h+rise,mid);for(const Z of [A,B]){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([x+X-W/2,y+h,Z,x+X+W/2,y+h,Z,x+X,y+h+rise,Z],3));geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:plaster,side:THREE.DoubleSide}));g.add(m);}};
+  const wingRoof=(side)=>{const X=side*(inner+wing/2);pitch(X,wing+.35,back-.25,sideZ+.18,2.83,level===1?.72:.95);};
+  const workX=-(inner+wing/2),familyX=inner+wing/2,workZ=back+1.20;
+  wall(-half+.13,(back+sideZ)/2,.26,len);wall(workX,sideZ-.13,wing,.26);wingRoof(-1);
+  // The work bay opens onto the central aisle, with profession-specific props and usable counter.
+  add(wing-.55,.13,.67,0x946a45,workX,.82,workZ);for(const a of [-1,1])add(.15,.75,.54,wood,workX+a*(wing-.85)/2,.375,workZ);
+  solid(workX,workZ,wing-.55,.67);
+  const roles=[];
+  for(let role=0;role<4;role++){const k=storageKit('Domus profession '+p.id+' '+level+' '+role,g);const X=x+workX,Y=y+.885;
+   if(role===0){k.basket(X-.40,Y,workZ,.70);k.sack(X+.43,Y,workZ,.58,0xc6ad83);}
+   if(role===1){k.b(.50,.12,.33,0x8b857b,X-.38,Y+.06,workZ);k.rod([X+.1,Y+.03,workZ],[X+.58,Y+.03,workZ],wood,.035);k.b(.16,.18,.17,0x585750,X+.55,Y+.09,workZ);}
+   if(role===2){k.jar(X-.42,Y,workZ,.59,0xb56d45);k.crate(X+.40,Y,workZ,.55,.32,.50);}
+   if(role===3){k.basket(X-.38,Y,workZ,.57);k.rod([X+.08,Y+.03,workZ],[X+.60,Y+.03,workZ],wood,.025);k.jar(X+.44,Y,workZ,.48,0xab6848);}
+   k.finish();k.g.visible=false;roles.push(k.g);
   }
-  kit.finish();p.evolution.push({g,floor,y,cols,x,z,w,d});
-  acts.push({x,z:z+d/2-.65,r:1.8,enabled:()=>hrOwned(p.id)&&hrStage()===3&&homeLevel()>i,t:()=>i===0?'Ruang profesi · '+(HOME_ROLES[legacy.homeRole]||'Petani'):i===1?'Ruang keluarga':'Teras penerimaan villa',f:()=>{if(i===0){const role=legacy.homeRole|0;modal('Ruang profesi · '+HOME_ROLES[role],'<p>Ruang kerja pribadi.</p>');if(role===0&&hfAllowed(p.id,'garden'))btn('garden','Kelola kebun',()=>hfGardenMenu(p.id));if(role===1){btn('wood','Olah kayu',woodMenu);btn('stone','Pahat batu',stoneMenu);}if(role===2&&hwOwned(p.id))btn('store','Buka gudang',()=>hwMenu(p.id));if(role===3)btn('fish','Catatan memancing',()=>modal('Nelayan','<p>Bawa joran dan umpan ke Portus Fertilis.</p>'));}else if(i===1){modal('Ruang keluarga','<p>Tempat menyimpan kebutuhan dan makan bersama.</p>');if(liHas(p.id,'table'))btn('meal','Makan / minum',()=>liUse(p.id,'table'));if(liHas(p.id,'chest'))btn('store','Peti barang',()=>liUse(p.id,'chest'));}else{modal('Teras Villa Romana','<p>Tempat menerima tamu dan beristirahat.</p>');if(liHas(p.id,'chair'))btn('rest','Istirahat',()=>liUse(p.id,'chair'));}return ''}});
+  kit.crate(x+workX,y,sideZ-.6,.62,.48,.58);solid(workX,sideZ-.6,.62,.58);
+  if(level===1){
+   // Officina: asymmetric open shaded service terrace opposite the enclosed workshop.
+   for(const Z of [back+.45,sideZ-.25])post(half-.34,Z,2.62);
+   add(wing+.25,.17,len,wood,familyX,2.68,(back+sideZ)/2);pitch(familyX,wing+.35,back-.20,sideZ,2.77,.52);
+   add(wing-.65,.12,.55,wood,familyX,.48,sideZ-.70);for(const k of [-1,1])add(.15,.42,.42,wood,familyX+k*.70,.21,sideZ-.70);solid(familyX,sideZ-.70,wing-.65,.55);
+  }else{
+   // Domus and Villa: family wing has a genuine room divider, two clear doorways and furnished zones.
+   wall(half-.13,(back+sideZ)/2,.26,len);wall(familyX,sideZ-.13,wing,.26);wingRoof(1);
+   const split=back+len*.53;wall(familyX+.45,split,wing-.9,.20,2.55); // opening at aisle side
+   const innerWall=inner+.13;for(const [A,B] of [[back,back+.75],[split-.35,split+.38],[sideZ-.74,sideZ]])if(B>A)wall(innerWall,(A+B)/2,.26,B-A,2.55);
+   const tz=back+1.65;
+   add(1.30,.12,.86,0x926b48,familyX,.76,tz);for(const a of [-1,1])for(const b of [-1,1])add(.12,.70,.12,wood,familyX+a*.49,.35,tz+b*.28);solid(familyX,tz,1.30,.86);
+   kit.basket(x+familyX,y+.83,tz,.52);
+   const bz=sideZ-1.38;add(1.00,.36,1.95,wood,familyX,.18,bz);add(.95,.13,1.90,0xc9b693,familyX,.425,bz);add(.85,.08,.40,0xd9cfb1,familyX,.53,bz-.64);solid(familyX,bz,1,1.95);
+   if(level===2){kit.rack(x+workX-.65,y,back+len*.53,.58,.55,1.60,[.25,.85,1.40]);solid(workX-.65,back+len*.53,.58,.55);}
+   else{kit.jar(x+workX-.65,y,back+len*.53,.72,0xb56d45);solid(workX-.65,back+len*.53,.50,.50);}
+  }
+  // A single axis connects both wings to the original house. Villa has an open central atrium.
+  if(level===3){
+   const courtMid=back+len*.54;add(2.45,.035,Math.max(2,len*.52),0x929673,0,.049,courtMid);
+   for(const X of [-inner+.18,inner-.18])for(const Z of [back+.45,back+len*.45,sideZ-.32])post(X,Z,2.70,true);
+   for(const X of [-inner+.18,inner-.18])add(.25,.24,len,wood,X,2.77,(back+sideZ)/2);
+   const fz=front-1.2;for(const X of [-half+.42,-2.0,2.0,half-.42])post(X,fz,2.78,true);
+   add(w,.22,.35,wood,0,2.90,fz);const reception=box(w+.3,.16,2.8,roof,x,y+3.11,fz,g);reception.rotation.x=.07;
+   for(const X of [-3.75,3.75]){add(1.50,.12,.50,wood,X,.50,fz+.55);for(const k of [-1,1])add(.14,.45,.38,wood,X+k*.56,.225,fz+.55);solid(X,fz+.55,1.5,.50);}
+   for(const X of [-half+.60,half-.60]){kit.jar(x+X,y,front-.55,.67,0xa96b48);solid(X,front-.55,.42,.42);}
+  }else{
+   for(const X of [-inner+.10,inner-.10])post(X,back+.35,2.63,level===2);
+   add(2*inner+.3,.20,.30,wood,0,2.70,back+.35);
+  }
+  kit.finish();
+  p.roleRooms.push(roles);p.evolution.push({g,floor,y,cols,x,z,w,d,level});
  }
-
+ // Persistent interaction points are in the corridor, not inside furniture.
+ for(let i=0;i<3;i++){const X=p.x+(i===0?-1.15:i===1?1.15:0),Z=p.z+(i===2?8.2:-1.7);
+  acts.push({x:X,z:Z,r:1.35,enabled:()=>hrOwned(p.id)&&hrStage()===3&&homeLevel()>i,t:()=>i===0?'Ruang profesi · '+(HOME_ROLES[legacy.homeRole]||'Petani'):i===1?'Ruang keluarga':'Teras penerimaan villa',f:()=>{if(i===0){const role=legacy.homeRole|0;modal('Ruang profesi · '+HOME_ROLES[role],'<p>Ruang kerja pribadi.</p>');if(role===0&&hfAllowed(p.id,'garden'))btn('garden','Kelola kebun',()=>hfGardenMenu(p.id));if(role===1){btn('wood','Olah kayu',woodMenu);btn('stone','Pahat batu',stoneMenu);}if(role===2&&hwOwned(p.id))btn('store','Buka gudang',()=>hwMenu(p.id));if(role===3)btn('fish','Catatan memancing',()=>modal('Nelayan','<p>Bawa joran dan umpan ke Portus Fertilis.</p>'));}else if(i===1){modal('Ruang keluarga','<p>Makan, minum dan menyimpan kebutuhan.</p>');if(liHas(p.id,'table'))btn('meal','Makan / minum',()=>liUse(p.id,'table'));if(liHas(p.id,'chest'))btn('store','Peti barang',()=>liUse(p.id,'chest'));}else{modal('Teras Villa Romana','<p>Tempat menerima tamu dan beristirahat.</p>');if(liHas(p.id,'chair'))btn('rest','Istirahat',()=>liUse(p.id,'chair'));}return ''}});
+ }
 }
-const oldSyncHR=syncHR;syncHR=function(){oldSyncHR();for(const p of housingPlots){const active=hrOwned(p.id)&&hrStage()===3;p.homeDecor.forEach((g,i)=>g.visible=active&&legacy.homeRole===i);p.homeTrim.forEach((g,i)=>{g.visible=active&&homeLevel()>i;if(g.visible)for(const b of p.evolution[i].cols){hrCols.push(b);boxes.push(b)}});p.roleRooms.forEach((g,i)=>g.visible=active&&homeLevel()>0&&(legacy.homeRole|0)===i)}};
-RCQA.architectureTest=()=>{const old={h:legacy.homestead,s:legacy.hrStage,l:legacy.homeLevel,d:wal.d,p:inv.papan,b:inv.balok};try{legacy.homestead='HR-001';legacy.hrStage=3;legacy.homeLevel=0;wal.d=90;inv.papan=6;inv.balok=4;const ok=homeUpgrade('HR-001');return [{name:'Modular facades',pass:!!founderFacade&&housingPlots.every(p=>p.arch.children.length===3&&p.arch.children.every(m=>m.isInstancedMesh))},{name:'Housing upgrade atomic',pass:ok&&homeLevel()===1&&wal.d===0&&inv.papan===0&&inv.balok===0},{name:'Housing upgrade rejects insufficient',pass:!homeUpgrade('HR-001')},{name:'Profession variants',pass:housingPlots.every(p=>p.homeDecor.length===4)}]}finally{legacy.homestead=old.h;legacy.hrStage=old.s;legacy.homeLevel=old.l;wal.d=old.d;inv.papan=old.p;inv.balok=old.b;syncHR()}};
+const oldSyncHR=syncHR;syncHR=function(){oldSyncHR();for(const p of housingPlots){const active=hrOwned(p.id)&&hrStage()===3,level=active?homeLevel():0,role=Math.max(0,Math.min(3,legacy.homeRole|0));p.baseRoof.forEach(m=>m.visible=level===0);p.stepMeshes.forEach(m=>m.visible=level===0);p.homeDecor.forEach((g,i)=>g.visible=active&&i===role);p.homeTrim.forEach((g,i)=>{g.visible=active&&level===i+1;if(g.visible)for(const b of p.evolution[i].cols){hrCols.push(b);boxes.push(b)}});p.roleRooms.forEach((roles,i)=>roles.forEach((g,j)=>g.visible=active&&level===i+1&&j===role));}};
+syncHR();
+RCQA.architectureTest=()=>{const old={h:legacy.homestead,s:legacy.hrStage,l:legacy.homeLevel,d:wal.d,p:inv.papan,b:inv.balok};try{legacy.homestead='HR-001';legacy.hrStage=3;legacy.homeLevel=0;wal.d=90;inv.papan=6;inv.balok=4;const ok=homeUpgrade('HR-001');return [{name:'Modular facades',pass:!!founderFacade&&housingPlots.every(p=>p.arch.children.length===3&&p.arch.children.every(m=>m.isInstancedMesh))},{name:'Housing upgrade atomic',pass:ok&&homeLevel()===1&&wal.d===0&&inv.papan===0&&inv.balok===0},{name:'Housing upgrade rejects insufficient',pass:!homeUpgrade('HR-001')},{name:'Profession variants',pass:housingPlots.every(p=>p.homeDecor.length===4&&p.roleRooms.every(a=>a.length===4))},{name:'Architecture has three exclusive integrated stages',pass:housingPlots.every(p=>p.evolution.length===3&&new Set(p.evolution.map(e=>e.d)).size===3&&p.evolution.every(e=>e.floor[2]<=p.z-4&&e.floor[3]>p.z&&e.cols.every(b=>b.every(Number.isFinite))))},{name:'Architecture central aisle remains clear across stages',pass:housingPlots.every(p=>p.evolution.every(e=>e.cols.every(b=>p.x<=b[0]-.3||p.x>=b[1]+.3)))},{name:'Founder estate sites and path geometry valid',pass:founderEstateSites.some(o=>o.name==='pergola')&&founderEstateSites.some(o=>o.name==='outdoor kitchen prep')&&founderEstateSites.some(o=>o.name==='tool shed')&&founderBeds.length===3&&founderEstateSites.every(o=>[o.x,o.z,o.y].every(Number.isFinite))&&founderPathDistance(HX,HZ+8)<.01},{name:'Founder garden validates seeds and harvest timing',pass:founderGardenTest()}]}finally{legacy.homestead=old.h;legacy.hrStage=old.s;legacy.homeLevel=old.l;wal.d=old.d;inv.papan=old.p;inv.balok=old.b;syncHR()}};
+
+// Founder homestead: real collision footprints, shared batched props and three plantable beds.
+const founderEstate=new THREE.Group();founderEstate.name='Founder homestead landscape';scene.add(founderEstate);
+const founderEstateSites=[],founderBeds=[];
+function estateSite(name,candidates,w,d){for(const [a,b] of candidates){const x=HX+a,z=HZ+b;if(Math.abs(x-HX)<2.4||founderEstateSites.some(o=>Math.abs(x-o.x)<(w+o.w)/2+.8&&Math.abs(z-o.z)<(d+o.d)/2+.8))continue;let clear=true,lo=Infinity,hi=-Infinity;for(let X=-w/2-.4;X<=w/2+.41;X+=.4)for(let Z=-d/2-.4;Z<=d/2+.41;Z+=.4){const xx=x+X,zz=z+Z,h=H(xx,zz);lo=Math.min(lo,h);hi=Math.max(hi,h);if(!citizenClear(xx,zz)||acts.some(a=>!a.plotArea&&Math.hypot(xx-a.x,zz-a.z)<.65))clear=false;}if(clear&&hi-lo<.40){const site={name,x,z,w,d,y:hi+.025};founderEstateSites.push(site);return site;}}return null;}
+function estateSolid(x,z,w,d){const b=[x-w/2,x+w/2,z-d/2,z+d/2];boxes.push(b);return b;}
+const estateKit=storageKit('Founder estate fittings',founderEstate),estateWood=0x684b34,estateStone=0xb2a18b;
+const perg=estateSite('pergola',[[-6,8],[-6,10],[-9,9],[-7,13],[5,12],[-10,12]],3.5,3.4);
+if(perg){const {x,z,y}=perg;for(const a of [-1.48,1.48])for(const b of [-1.40,1.40]){const gy=H(x+a,z+b);estateKit.b(.38,.16,.38,estateStone,x+a,gy+.08,z+b);estateKit.b(.19,y+2.48-gy-.16,.19,estateWood,x+a,(gy+.16+y+2.48)/2,z+b);estateSolid(x+a,z+b,.38,.38);}
+ for(const a of [-1.48,1.48])estateKit.b(.22,.22,3.32,estateWood,x+a,y+2.58,z);for(let i=0;i<7;i++)estateKit.b(3.42,.14,.13,0x896746,x,y+2.75,z-1.52+i*.51);
+ estateKit.b(1.7,.12,.55,estateWood,x,y+.50,z-1.05);for(const a of [-.66,.66])estateKit.b(.15,.44,.43,estateWood,x+a,y+.22,z-1.05);estateSolid(x,z-1.05,1.7,.55);estateKit.jar(x-1.03,y,z-.89,.63,0xb2724b);estateSolid(x-1.03,z-.89,.42,.42);
+}
+const prep=estateSite('outdoor kitchen prep',[[10.8,8.6],[11.2,6.8],[7.3,11.5],[10.5,11.2],[11.7,10]],2.2,1.25);
+if(prep){const {x,z,y}=prep;estateKit.b(2.15,.14,.78,0x99714b,x,y+.86,z);for(const a of [-.83,.83])estateKit.b(.15,.79,.65,estateWood,x+a,y+.395,z);estateKit.b(1.95,.085,.62,estateWood,x,y+.32,z);estateKit.jar(x-.62,y+.93,z,.58,0xb46f48);estateKit.basket(x+.4,y+.93,z,.68);estateKit.crate(x+.45,y+.36,z,.63,.38,.51);estateSolid(x,z,2.15,.78);acts.push({x,z:z+.78,r:1.6,t:'Dapur halaman · masak',f:()=>{if(Math.hypot(P.x-x,P.z-z)>2.4)return '';campMenu();return ''}});}
+const shed=estateSite('tool shed',[[9,-2.6],[10,-3.8],[8,-4.4],[-8,-4.5],[-10,1],[-9,-2]],2.8,2.0);
+if(shed){const {x,z,y}=shed;estateKit.b(2.8,.20,2,estateStone,x,y-.08,z);estateKit.b(2.8,1.88,.16,0xb9a98b,x,y+.94,z-.91);estateSolid(x,z-.91,2.8,.16);for(const a of [-1.25,1.25]){estateKit.b(.17,1.88,.17,estateWood,x+a,y+.94,z+.83);estateSolid(x+a,z+.83,.20,.20);estateKit.b(.15,1.88,1.9,0xa38b6b,x+a,y+.94,z);estateSolid(x+a,z,.15,1.9);}
+ const m=box(3.16,.15,2.30,0xa65b43,x,y+2.04,z,founderEstate);m.rotation.x=.14;
+ estateKit.crate(x-.61,y,z-.35,.69,.47,.59);estateSolid(x-.61,z-.35,.69,.59);estateKit.b(.74,.10,.52,estateWood,x+.55,y+.82,z-.38);estateKit.b(.12,.76,.12,estateWood,x+.82,y+.38,z-.38);estateSolid(x+.55,z-.38,.74,.52);for(let j=0;j<3;j++)estateKit.rod([x+.37+j*.18,y+.22,z-.7],[x+.43+j*.18,y+1.40,z-.74],estateWood,.035);
+}
+const gardenCandidates=[[-5.2,12.5],[-8.2,13.4],[-10.8,13.8],[-6,15],[-10.5,10.5],[5,14],[8,14],[11,14],[-4.3,15.5],[-12.5,11.5],[-5.4,5.5],[5.5,5.4],[-7,-1.5],[7,-.8]];
+for(let i=0;i<3;i++){const site=estateSite('garden '+i,gardenCandidates,1.7,2.1);if(!site)break;const {x,z,y}=site;estateKit.b(1.66,.18,2.06,0x624b35,x,y+.07,z);for(const a of [-.83,.83])estateKit.b(.10,.27,2.18,0x886447,x+a,y+.135,z);for(const b of [-1.04,1.04])estateKit.b(1.76,.27,.10,0x886447,x,y+.135,z+b);estateSolid(x,z,1.76,2.18);
+ const plants=new THREE.Group();plants.position.set(x,y+.18,z);founderEstate.add(plants);for(const a of [-.47,0,.47])for(const b of [-.60,0,.60]){const m=box(.20,.36,.20,0x78964f,a,.18,b,plants);m.rotation.z=(a+b)*.22;}
+ const index=founderBeds.length;founderBeds.push({site,plants});acts.push({x,z:z+1.23,r:1.65,t:()=>{const c=founderCrops()[index];return c?'Kebun pendiri · '+EC.crop[c.t].nm:'Kebun pendiri · tanam';},f:()=>{founderGardenMenu(index);return '';}});}
+function founderCrops(){const raw=legacy.founderCrops;return Array.from({length:3},(_,i)=>{const c=Array.isArray(raw)?raw[i]:null;return c&&['S','G'].includes(c.t)&&Number.isFinite(c.at)&&c.at>=0?c:null;});}
+function founderCrop(i,t){if(!Number.isInteger(i)||i<0||i>=founderBeds.length)return false;const crops=founderCrops(),c=crops[i];if(c){const k=EC.crop[c.t];if(NOW()-c.at<k.ms||room(k.nm)<k.y)return false;give(k.nm,k.y);crops[i]=null;}else{if(!['S','G'].includes(t))return false;const k=EC.crop[t];if(inv[k.seed]<1||inv.air<1)return false;inv[k.seed]--;inv.air--;crops[i]={t,at:NOW()};}legacy.founderCrops=crops;return true;}
+function founderGardenTest(){const prev=legacy.founderCrops,old={...inv};try{if(founderBeds.length!==3)return false;legacy.founderCrops=[];inv.benihS=1;inv.air=1;inv.sayur=0;if(founderCrop(-1,'S')||founderCrop(0,'invalid')||!founderCrop(0,'S')||inv.air!==0||inv.benihS!==0||founderCrop(0))return false;legacy.founderCrops[0].at=Math.max(0,NOW()-EC.crop.S.ms-1000);return founderCrop(0)&&inv.sayur===EC.crop.S.y&&!founderCrops()[0];}finally{Object.assign(inv,old);if(prev===undefined)delete legacy.founderCrops;else legacy.founderCrops=prev;}}
+function founderGardenMenu(i){const b=founderBeds[i];if(!b||Math.hypot(P.x-b.site.x,P.z-b.site.z)>3)return;const c=founderCrops()[i];modal('Kebun rumah pendiri · petak '+(i+1),'<p>Gunakan benih dan air dari tas. Hasil tersimpan di inventory.</p>');if(c){const k=EC.crop[c.t],ready=NOW()-c.at>=k.ms;btn('harvest',ready?'Panen '+k.nm:'Tumbuh · '+fmt(k.ms-(NOW()-c.at)),()=>{if(founderCrop(i)){commit();founderGardenMenu(i)}},!ready||room(k.nm)<k.y);}else for(const t of ['S','G']){const k=EC.crop[t];btn('plant','Tanam '+k.nm,()=>{if(founderCrop(i,t)){commit();founderGardenMenu(i)}},inv[k.seed]<1||inv.air<1);}}
+const oliveCandidates=[[-10,7],[-8,4],[6,-1],[12,11],[-11,15],[8,15],[-12,9],[6,3]];
+for(let i=0;i<3;i++){const o=estateSite('olive '+i,oliveCandidates,1.1,1.1);if(!o)break;const {x,z}=o,y=H(x,z);estateKit.rod([x,y,z],[x+.12,y+1.75,z],0x776048,.16);for(let j=0;j<3;j++){const a=j*2.399+i;const X=x+Math.cos(a)*.70,Z=z+Math.sin(a)*.55;estateKit.rod([x+.05,y+1.1,z],[X,y+2.05,Z],0x776048,.085);estateKit.mesh(new THREE.DodecahedronGeometry(1,0),[0x72845a,0x87936a,0x637950][j],X,y+2.23,Z,.91,.72,.80,0,a,0);}circles.push([x,z,.31]);}
+ // Low stone edges frame the courtyard but keep the central walk and existing actions clear.
+for(const [A,B] of [[-5.4,-2.7],[2.7,5.4]])for(let X=A;X+.64<=B+.01;X+=.67){const x=HX+X,z=HZ+12.1;if(!citizenClear(x,z)||founderEstateSites.some(o=>Math.abs(x-o.x)<o.w/2+.55&&Math.abs(z-o.z)<o.d/2+.55))continue;const y=H(x,z);estateKit.b(.63,.25,.43,estateStone,x,y+.10,z);estateSolid(x,z,.63,.43);}
+estateKit.finish();
+let estateTick=0;function founderEstateTick(dt){estateTick+=dt;if(estateTick<.6)return;estateTick=0;const crops=founderCrops();for(let i=0;i<founderBeds.length;i++){const p=founderBeds[i].plants,c=crops[i];p.visible=!!c;if(c)p.scale.y=Math.max(.18,Math.min(1,(NOW()-c.at)/EC.crop[c.t].ms));}}
+founderEstateTick(1);
+
 // Visual QA: enabled only by explicit query parameter in the sandbox.
 if(new URLSearchParams(location.search).get('visualQA')==='1'){
  const shots={
@@ -1687,7 +1758,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  detailShots['masonry-legacy-house']=[px+5,py+2.3,pz+7,px,py+1.4,pz];housingShots['masonry-legacy-house']={p:housingPlots[0],role:0,level:0,legacyHouse:true};
  {const p=housingPlots[0];detailShots['masonry-private-storage']=[p.x+14,H(p.x+14,p.z-5)+2.2,p.z-5,p.x+10,H(p.x+10,p.z-10)+1.25,p.z-10];housingShots['masonry-private-storage']={p,role:0,level:0,warehouse:true};}
  const portraitSubjects={};
- {const p=housingPlots[0];for(const [i,name] of ['evolution-workroom','evolution-family','evolution-villa'].entries()){const e=p.evolution[i];detailShots[name]=[e.x+.65,e.y+1.75,e.z+e.d/2+.8,e.x,e.y+1.0,e.z-.65];housingShots[name]={p,role:i,level:i+1};}}
+ {const p=housingPlots[0];for(const [i,name] of ['evolution-workroom','evolution-family','evolution-villa'].entries()){const e=p.evolution[i];detailShots[name]=[e.x+7.8,e.y+5.7,e.z+e.d/2+5.0,e.x,e.y+1.5,e.z-1.2];housingShots[name]={p,role:i,level:i+1};}}
  for(const n of villagePeople){const name='citizen-'+n.id;detailShots[name]=[n.x+1.1,H(n.x,n.z)+1.55,n.z+3.0,n.x,H(n.x,n.z)+1,n.z];portraitSubjects[name]={g:n.g,x:n.work[0],z:n.work[1],y:H(...n.work),angle:0};}
  {const n=villagePeople.find(n=>n.id==='titus'),[x,z]=n.work,y=H(x,z);for(const [name,a,angle] of [['titus-face',[x+.36,y+1.79,z+1.05,x,y+1.73,z],0],['titus-profile',[x+.95,y+1.83,z+.07,x,y+1.73,z],0],['titus-rear',[x+.25,y+1.84,z-.95,x,y+1.73,z],0]]){detailShots[name]=a;portraitSubjects[name]={g:n.g,x,z,y,angle};}}
  for(const role of ['lucius','marcus','dock']){const g=buildTitus.registry.find(g=>g.userData.artisan.role===role),p=g.getWorldPosition(new THREE.Vector3()),name='citizen-'+role;detailShots[name]=[p.x+.6,p.y+1.35,p.z+2.5,p.x,p.y+.95,p.z];portraitSubjects[name]={g,x:p.x,z:p.z,y:p.y,angle:0,world:true};}
@@ -1728,8 +1799,8 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  test('All residential porch columns meet beam',housingPlots.every(p=>p.porchSupports.length===2&&p.porchSupports.every(({post,beam})=>Math.abs(post.position.y+post.geometry.parameters.height/2-(beam.position.y-beam.geometry.parameters.height/2))<.002)),housingPlots.length);
  test('All six furnished modules preserve footprints',housingPlots.every(p=>Object.keys(LI).every(k=>p.liGroups[k]&&p.liCols[k]&&p.liGroups[k].children.some(g=>g.isGroup&&g.children.length===1&&g.children[0].isMesh))),housingPlots.length);
  const savedLegacy=JSON.stringify(legacy);let stageOK=true,rolesOK=true,levelsOK=true;
- try{for(const p of housingPlots){legacy.homestead=p.id;for(let stage=0;stage<=3;stage++){legacy.hrStage=stage;syncHR();stageOK=stageOK&&p.parts.every((g,i)=>g.visible===(stage>i));}for(let i=0;i<4;i++){legacy.homeRole=i;legacy.homeLevel=i;syncHR();rolesOK=rolesOK&&p.homeDecor.every((g,j)=>g.visible===(j===i));levelsOK=levelsOK&&p.homeTrim.every((g,j)=>g.visible===(i>j));}}}finally{for(const k of Object.keys(legacy))delete legacy[k];Object.assign(legacy,JSON.parse(savedLegacy));syncHR();}
- test('Residential construction stage isolation',stageOK,4);test('Profession visibility all four roles',rolesOK,4);test('Cumulative architectural level visibility',levelsOK,4);
+ try{for(const p of housingPlots){legacy.homestead=p.id;for(let stage=0;stage<=3;stage++){legacy.hrStage=stage;syncHR();stageOK=stageOK&&p.parts.every((g,i)=>g.visible===(stage>i));}for(let i=0;i<4;i++){legacy.homeRole=i;legacy.homeLevel=i;syncHR();rolesOK=rolesOK&&p.homeDecor.every((g,j)=>g.visible===(j===i));levelsOK=levelsOK&&p.homeTrim.every((g,j)=>g.visible===(i===j+1));}}}finally{for(const k of Object.keys(legacy))delete legacy[k];Object.assign(legacy,JSON.parse(savedLegacy));syncHR();}
+ test('Residential construction stage isolation',stageOK,4);test('Profession visibility all four roles',rolesOK,4);test('Exclusive architectural level visibility',levelsOK,4);
  const layout=Object.entries(LI).map(([k,[,,x,z,w,d]])=>({k,l:x-w/2,r:x+w/2,b:z-d/2,t:z+d/2}));
  test('Furniture wall clearance and no overlap',layout.every(a=>a.l>=-5.6&&a.r<=5.6&&a.b>=-3.6&&a.t<=3.6&&layout.every(b=>a===b||a.r<=b.l||a.l>=b.r||a.t<=b.b||a.b>=b.t)),layout);
  test('Central aisle clear',layout.every(a=>a.r<=-1||a.l>=1||a.t<=-1.5||a.b>=3.6),layout);

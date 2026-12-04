@@ -1225,7 +1225,8 @@ function citizenTalk(n){modal(n.name+' · '+n.role,'<p>Salve, warga! '+n.tip+'</
 // Living citizens: role-specific homes and a game-clock schedule. No quest or economy state mutations.
 
 /* Residential District V6: replace independent residence placement with a connected cadastral grid. */
-const residenceBlocks=[],districtRoads=[[[ -44,91],[-44,159]],...([110.5,126.5,142.5,158.5].map(z=>[[-72,z],[-16,z]]))];
+const residenceBlocks=[],districtRoads=[ [[-44,91],[-44,103],[-43,113],[-45,122],[-44,134],[-43,145],[-44,159]], [[-70,111],[-60,111],[-53,110.5],[-44,111],[-34,111.5],[-23,111],[-17,111]], [[-70,127],[-61,126.5],[-53,127],[-44,127],[-34,126.5],[-24,127],[-17,127]], [[-70,143],[-61,143],[-53,142.5],[-44,143],[-34,143.5],[-24,143],[-17,143]], [[-70,159],[-56,158.5],[-44,159],[-30,158.5],[-17,159]] ];
+function districtDistance(x,z){let d=Infinity;for(const pts of districtRoads)for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i],X=c-a,Z=e-b,t=Math.max(0,Math.min(1,((x-a)*X+(z-b)*Z)/(X*X+Z*Z)));d=Math.min(d,Math.hypot(x-a-X*t,z-b-Z*t));}return d;}
 const districtLots=[
  {id:'gaius',name:'Gaius',role:'Petani',slot:0,w:5.7,d:4.6,h:2.35,rise:.58,side:-1,style:'rustic-farm-v6'},
  {id:'titus',name:'Titus',role:'Pengrajin',slot:1,w:4.5,d:5.6,h:3.05,rise:.96,side:1,style:'timber-officina-v6'},
@@ -1237,14 +1238,14 @@ const districtLots=[
  {id:'cook',name:'Kavling juru masak',role:'Juru masak',slot:7,w:5.1,d:4.8,h:2.65,rise:.78,side:1,style:'culina-domus-v6',future:true}
 ];
 function residenceTerrain(x,z,w,d){let hi=-Infinity,lo=Infinity;for(let a=-w/2;a<=w/2+.001;a+=w/Math.ceil(w/.45))for(let b=-d/2;b<=d/2+.001;b+=d/Math.ceil(d/.45)){const y=H(x+a,z+b);hi=Math.max(hi,y);lo=Math.min(lo,y);}return {hi,lo};}
-function districtLotBounds(p){const row=Math.floor(p.slot/2),z=96+row*16;return p.slot%2?[ -41,-17,z,z+13]:[-71,-47,z,z+13];}
+function districtLotBounds(p){const row=Math.floor(p.slot/2),z=96+row*16,offset=[0,.7,-.7,.3,.6,-.5,-.5,.8][p.slot],shift=[.5,-.5,0,.5,-.5,0,.5,-.5][p.slot];return p.slot%2?[-40+shift,-17+shift,z+offset,z+12.7+offset]:[-71+shift,-48+shift,z+offset,z+12.7+offset];}
 function residenceFence(kit,boxList,x1,z1,x2,z2,stone=false){const len=Math.hypot(x2-x1,z2-z1),n=Math.ceil(len/2.35),wood=0x614936;if(n<1)return;for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n,z=z1+(z2-z1)*i/n,y=H(x,z);kit.b(.17,.85,.17,stone?0xb4a48c:wood,x,y+.425,z);if(i===n)continue;const X=x1+(x2-x1)*(i+1)/n,Z=z1+(z2-z1)*(i+1)/n,Y=H(X,Z);for(const h of stone?[.20,.52]:[.28,.64])kit.rod([x,y+h,z],[X,Y+h,Z],stone?0xc6b89f:0x896648,stone?.24:.105,true);boxList.push([Math.min(x,X)-.11,Math.max(x,X)+.11,Math.min(z,Z)-.11,Math.max(z,Z)+.11]);}}
 function districtSurface(kit,x,z,w,d,col=0xc6b89f,y=H(x,z)+.035){kit.b(w,.075,d,col,x,y-.0375,z);return y;}
 function districtSign(parent,x,z,label){const cv=document.createElement('canvas');cv.width=256;cv.height=64;const c=cv.getContext('2d');c.fillStyle='#614936';c.fillRect(0,0,256,64);c.fillStyle='#e4d5b3';c.font='bold 22px Georgia';c.textAlign='center';c.fillText(label,128,40);const m=new THREE.Mesh(new THREE.PlaneGeometry(2.65,.62),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.position.set(x,H(x,z)+1.26,z);parent.add(m);}
 function districtRoof(kit,x,y,z,w,d,rise,axis='x'){if(axis==='x')rebuildRoof(kit,x,y,z,w,d,rise,0xa65b43);else{const half=w/2,ang=Math.atan2(rise,half),len=Math.hypot(half,rise);for(const k of [-1,1]){kit.mesh(propGeo.cube,0xa65b43,x+k*half/2,y+rise/2,z,len,.14,d,0,0,-k*ang);kit.b(.12,.16,d,0x614936,x+k*half,y-.02,z);}kit.b(.20,.13,d,0x864e38,x,y+rise,z);}}
 function districtGables(g,x,y,z,w,d,rise,axis,wall){if(axis==='x'){rebuildGable(g,x,y,z,w,d,rise,wall);return;}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute([-w/2,0,0,w/2,0,0,0,rise,0],3));q.computeVertexNormals();for(const k of [-1,1]){const m=new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:wall,side:THREE.DoubleSide}));m.position.set(x,y,z+k*d/2);g.add(m);}}
 function citizenHome(n,i){
- const p=districtLots[i],bounds=districtLotBounds(p),[a,c,e,f]=bounds,x=(a+c)/2+p.side*5.7,z=e+p.d/2+1.15,g=new THREE.Group();g.name='District · '+p.name;scene.add(g);
+ const p=districtLots[i],bounds=districtLotBounds(p),[a,c,e,f]=bounds,x=(a+c)/2+p.side*(5.7+[.6,-.5,-.6,.25,.5,-.3,.1,-.55][i]),z=e+p.d/2+1.15+[.35,.1,.55,.45,.15,.75,.25,.6][i],g=new THREE.Group(),boxStart=boxes.length,floorStart=citizenHomeFloors.length;g.name='District · '+p.name;scene.add(g);
  const W=p.w,D=p.d,B=z-D/2,F=z+D/2,L=x-W/2,R=x+W/2,h=p.h,y=H(x,z)+.12,doorZ=F-.12,wall=p.id==='marcus'?0xc6b89f:p.id==='livia'||p.id==='lucius'?0xe1d1b2:0xd2bd94,wood=0x614936;
  const shell=storageKit('Residence structure '+p.id,g),b=shell.b;const axis=['titus','dock','cook'].includes(p.id)?'z':'x';
  b(W,.17,D,0xb4a48b,x,y-.085,z);b(W,h,.24,wall,x,y+h/2,B+.12);
@@ -1263,11 +1264,10 @@ function citizenHome(n,i){
  const interior=storageKit('Citizen home '+p.id,g);interior.b(.62,.12,1.35,wood,L+.52,y+.74,z-.50);for(const k of [-.48,.48])interior.b(.12,.68,.14,wood,L+.52,y+.34,z-.50+k);interior.jar(L+.52,y+.80,z-.65,.42,0xa65b43);interior.finish();
  boxes.push([L+.21,L+.83,z-1.17,z+.17]);const walls=[[L,L+.24,B,F],[R-.24,R,B,F],[L,R,B,B+.24],[L,x-.75,F-.24,F],[x+.75,R,F-.24,F]];boxes.push(...walls);
  citizenHomeFloors.push({x,z,y,l:L,r:R,b:B,f:F});const fence=[],k=storageKit('District boundaries '+p.id,g);
- residenceFence(k,fence,a,e,c,e,p.id==='livia'||p.id==='marcus');residenceFence(k,fence,a,e,a,f);residenceFence(k,fence,c,e,c,f);residenceFence(k,fence,a,f,x-1.6,f);residenceFence(k,fence,x+1.6,f,c,f);
- for(const q of [-1,1])k.b(.34,1.28,.34,0xc6b89f,x+q*1.60,H(x,f)+.64,f);
+ // Open property: no perimeter mesh, posts or invisible boundary collision.
  districtSurface(k,x,(F+f)/2,1.6,f-F,0xb9a78d);districtSurface(k,x,F+porch/2,W-.08,porch,0xc6b89f,y-.035);citizenHomeFloors.push({x,z,y:y-.035,l:L+.04,r:R-.04,b:F,f:F+porch});
  const signX=x+p.side*2.25;k.b(.13,1.6,.13,wood,signX,H(signX,f)+.8,f-.28);k.finish();districtSign(g,signX,f-.24,'A0'+(p.slot+1)+' · '+p.name);boxes.push(...fence);
- const X=(a+c)/2-p.side*5.45,Z=e+5.9,zone={x:X,z:Z,w:8.4,d:9.2};const lot={id:p.id,bounds,g,fences:fence,zone,gate:[x,f],plan:p,porchEnd:F+porch};residenceBlocks.push(lot);
+ const X=(a+c)/2-p.side*5.45,Z=e+5.9,zone={x:X,z:Z,w:8.4,d:9.2};const lot={id:p.id,bounds,g,fences:fence,zone,gate:[x,f],plan:p,porchEnd:F+porch,front:1,homeBoxes:boxes.slice(boxStart),homeFloors:citizenHomeFloors.slice(floorStart)};residenceBlocks.push(lot);
  const entry=[x,F+.82],rest=[x+.46,F-.74],threshold=[x,F-.73];return {g,x,z,y,entry,rest,threshold,walls,style:p.style,interior:interior.g,lot,L,R,B,F};
 }
 
@@ -1617,7 +1617,7 @@ for(const [i,n] of villagePeople.entries()){
 }
 // Protect full road width, Forum customer lane and all citizen home entrances.
 function protectedWalkway(x,z,margin=0){
- if(roadDistance(x,z)<3.25+margin||founderPathDistance(x,z)<1.15+margin||districtRoads.some(pts=>{const [a,b]=pts[0],[c,d]=pts[1],X=c-a,Z=d-b,t=Math.max(0,Math.min(1,((x-a)*X+(z-b)*Z)/(X*X+Z*Z)));return Math.hypot(x-a-X*t,z-b-Z*t)<1.45+margin;}))return true;
+ if(roadDistance(x,z)<3.25+margin||founderPathDistance(x,z)<1.15+margin||districtDistance(x,z)<1.45+margin)return true;
  if(z>=63-margin&&z<=67+margin&&x>=-54-margin&&x<=-34+margin)return true;
  if(Math.abs(x-forumLayout.loading.x)<1.5+margin&&Math.abs(z-forumLayout.loading.z)<1.3+margin)return true;
  if(villagePeople.some(n=>n.home&&Math.abs(x-n.home.x)<.95+margin&&z>=n.home.F-.35-margin&&z<=(n.home.lot?.gate[1]??n.home.z+4)+.7+margin))return true;
@@ -1687,7 +1687,7 @@ function buildResidenceYard(n){
  const slab=(X,Z,W,D,c=stone)=>districtSurface(kit,X,Z,W,D,c,y+.055);
  const table=(X,Z,W,D,Y=y)=>{b(W,.11,D,0x95724b,X,Y+.77,Z);for(const a of [-1,1])for(const k of [-1,1])b(.13,.72,.13,wood,X+a*(W/2-.16),Y+.36,Z+k*(D/2-.12));solid(X,Z,W,D);};
  const shelter=(X,Z,W,D,H=2.3)=>{slab(X,Z,W,D);for(const a of [-1,1])for(const k of [-1,1]){const xx=X+a*(W/2-.16),zz=Z+k*(D/2-.16),hh=H-k*.24;b(.20,hh,.20,wood,xx,y+.055+hh/2,zz);solid(xx,zz,.2,.2);}b(W,H+.20,.18,0xd2bd94,X,y+(H+.20)/2,Z-D/2+.09);solid(X,Z-D/2+.09,W,.18);kit.mesh(propGeo.cube,0xa65b43,X,y+H+.08,Z,W+.30,.14,D+.25,.14);};
- const fence=(A,B,C,D)=>{const cols=[];residenceFence(kit,cols,A,B,C,D);boxes.push(...cols);};
+ // Open work yards; animal shelter remains a visual facility, not a fenced plot.
  if(p.id==='gaius'){
   for(const a of [-2.35,0,2.35]){const X=x+a,Z=z+1.25;b(1.85,.10,4.1,soil,X,y+.025,Z);solid(X,Z,1.85,4.1);for(let j=0;j<7;j++)for(const k of [-.48,.48]){const XX=X+k,ZZ=Z-1.65+j*.55;if(a===-2.35){for(let q=0;q<3;q++)kit.mesh(propGeo.round,[0x596d42,0x87945e,0x708650][q],XX+Math.cos(q*2.1)*.075,y+.16,ZZ+Math.sin(q*2.1)*.075,.15,.075,.15,0,q,.32);}else{kit.mesh(propGeo.tube,0xa69b55,XX,y+.29,ZZ,.018,.54,.018);kit.mesh(propGeo.round,0xd0ae60,XX,y+.55,ZZ,.05,.14,.05);}}}
   shelter(x,z-3.1,5.5,1.8,1.95);for(const a of [-1.6,0,1.6])kit.sack(x+a,y+.06,z-3.15,.62,0xbca77e);for(const a of [-1,1])kit.rod([x+a*2.1,y+.12,z-1.5],[x+a*2.1,y+1.65,z-1.5],wood,.11,true);b(4.35,.10,.10,wood,x,y+1.63,z-1.5);for(let i=0;i<6;i++)kit.mesh(propGeo.tube,0xc6a15a,x-1.7+i*.68,y+1.33,z-1.5,.12,.45,.12,0,0,.10);
@@ -1708,7 +1708,7 @@ function buildResidenceYard(n){
   for(let j=0;j<10;j++){const X=x-2.25+j*.5;kit.rod([X,y+1.97,z-1.15],[X+.20,y+.72,z-.85],0xcbb68e,.025);}for(let j=0;j<4;j++)b(5.0,.025,.025,0xcbb68e,x,y+.85+j*.31,z-1.02);
   table(x,z+1.85,3.3,1.0);for(let j=0;j<5;j++)kit.mesh(propGeo.round,0x829b9c,x-1.20+j*.60,y+.86,z+1.85,.13,.065,.27,0,.3,0);for(const a of [-2.9,2.9]){kit.basket(x+a,y,z+3.5,.75);solid(x+a,z+3.5,.6,.6);}
  }else if(p.id==='herder'){
-  shelter(x,z-2.7,6.6,2.8,2.15);fence(x-3.45,z-.9,x-3.45,z+3.8);fence(x+3.45,z-.9,x+3.45,z+3.8);fence(x-3.45,z+3.8,x-1.1,z+3.8);fence(x+1.1,z+3.8,x+3.45,z+3.8);b(2.6,.33,.65,0x896648,x,y+.17,z-2.2);solid(x,z-2.2,2.6,.65);for(let j=0;j<3;j++)b(1.05,.37,.7,0xc1a15d,x-2+j*1.05,y+.19,z-3.4);table(x,z+1.1,1.5,.65);
+  shelter(x,z-2.7,6.6,2.8,2.15);b(2.6,.33,.65,0x896648,x,y+.17,z-2.2);solid(x,z-2.2,2.6,.65);for(let j=0;j<3;j++)b(1.05,.37,.7,0xc1a15d,x-2+j*1.05,y+.19,z-3.4);table(x,z+1.1,1.5,.65);
  }else{
   shelter(x,z-2.65,7.1,3.1,2.55);b(1.45,.82,1.35,0xb4a48b,x+2.2,y+.41,z-2.75);kit.mesh(new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),0xc6b89f,x+2.2,y+.82,z-2.75,.73,.64,.73);b(.47,.48,.06,0x443327,x+2.2,y+1.04,z-2.08);solid(x+2.2,z-2.75,1.45,1.35);table(x-1.15,z-2.5,2.9,.78);for(const a of [-1.8,1.8])for(const k of [0,2.5]){table(x+a,z+k,1.6,.77);kit.jar(x+a,y+.83,z+k,.39,0xa65b43);}
  }

@@ -64,5 +64,5 @@ if(page)try{await page.screenshot({path:'qa-screen.png',timeout:10000})}catch(e)
 fs.writeFileSync('qa-report.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
 if(browser)await browser.close();
-if(report.fatal||report.errors.length||report.results.length!==305||report.results.some(r=>!r.pass))process.exitCode=1;
+if(report.fatal||report.errors.length||report.results.length!==306||report.results.some(r=>!r.pass))process.exitCode=1;
 }})().catch(e=>{console.error(e);process.exitCode=1});

@@ -926,7 +926,7 @@ const merchantArchitecture={};
  b(3.42,.15,.085,0xc4a479,0,2.43,1.95);for(let j=0;j<8;j++)b(.40,.13,.07,red,-1.4+j*.4,2.32,1.95);
  for(const a of [-1,1])kit.rod([nx+a*1.35,ny+2.2,nz+.9],[nx+a*1.63,ny+2.45,nz+1.95],wood,.055);
  // Rear storage and weighing station are not extra sellable inventory.
- kit.rack(nx,ny,nz-.46,1.8,.38,1.48,[.18,.82,1.45]);
+ kit.rack(nx,ny,nz-.46,1.8,.38,1.60,[.18,.82,1.45]);
  kit.jar(nx-.62,ny+.18,nz-.46,.52,0xb16e4e);kit.sack(nx+.62,ny+.18,nz-.46,.55,0xc3ac82);
  b(.36,.035,.30,0x8c734b,0,.918,1.2);b(.055,.28,.055,0x766347,0,1.04,1.2);
  kit.rod([nx-.24,ny+1.18,nz+1.2],[nx+.24,ny+1.18,nz+1.2],0x9e8455,.035);
@@ -1620,7 +1620,7 @@ function worldInit(){
 worldInit();
 const residenceYards=[];
 function buildResidenceYard(n){
- const h=n.home,choices=[[-3.2,0],[3.2,0],[-3.2,-2],[3.2,-2],[0,-3.4],[-4.4,1],[4.4,1]];
+ const h=n.home,choices=[[-3.2,0],[3.2,0],[-3.2,-2],[3.2,-2],[0,-3.4],[-4.4,1],[4.4,1],[-4.4,-2],[4.4,-2],[-5.5,0],[5.5,0],[-3.5,-4],[3.5,-4],[0,-5.5]];
  let site=null;for(const [dx,dz] of choices){const x=h.x+dx,z=h.z+dz;
  if(protectedWalkway(x,z,1.4)||![[0,0],[-.9,-.8],[.9,-.8],[-.9,.8],[.9,.8]].every(([a,b])=>npcNavClear(x+a,z+b)))continue;
  const ys=[H(x-.9,z-.8),H(x+.9,z+.8),H(x,z)];if(Math.max(...ys)-Math.min(...ys)>.65)continue;site=[x,z];break;}
@@ -1637,7 +1637,7 @@ for(const n of villagePeople)buildResidenceYard(n);
 const forumLamps=storageKit('Forum · civic lamps',scene),forumLampSites=[];
 for(const [x,z] of [[-55,70],[-33,70],[-55,78],[-33,78]]){if(protectedWalkway(x,z,.5)||!npcNavClear(x,z))continue;const y=H(x,z);forumLamps.b(.44,.24,.44,0xa4967f,x,y+.12,z);forumLamps.b(.12,1.85,.12,0x735138,x,y+1.10,z);forumLamps.b(.32,.10,.32,0x735138,x,y+2.05,z);forumLamps.b(.23,.30,.23,0xd8ae67,x,y+2.25,z);forumLamps.b(.34,.10,.34,0x735138,x,y+2.45,z);worldSolids.push({x,z,w:.22,d:.22,angle:0});forumLampSites.push([x,z,y]);}
 forumLamps.finish();forumLayout.batches.push(forumLamps.g);
-const forumGlow=new THREE.InstancedMesh(new THREE.BoxGeometry(.17,.22,.17),new THREE.MeshBasicMaterial({color:0xf4c67d}),forumLampSites.length),forumGlowTmp=new THREE.Object3D();forumLampSites.forEach(([x,z,y],i)=>{forumGlowTmp.position.set(x,y+2.25,z);forumGlowTmp.updateMatrix();forumGlow.setMatrixAt(i,forumGlowTmp.matrix);});scene.add(forumGlow);
+const forumGlow=new THREE.InstancedMesh(new THREE.BoxGeometry(.17,.22,.17),new THREE.MeshBasicMaterial({color:0xf4c67d}),forumLampSites.length),forumGlowTmp=new THREE.Object3D();forumLampSites.forEach(([x,z,y],i)=>{forumGlowTmp.position.set(x,y+2.25,z+.13);forumGlowTmp.updateMatrix();forumGlow.setMatrixAt(i,forumGlowTmp.matrix);});scene.add(forumGlow);
 function worldTick(dt){worldDoorTick(dt);forumGlow.visible=citizenPhase(T)==='home';for(const f of worldFacilities)f.g.visible=worldNear(P.x,P.z,f,65);for(const f of worldStations)f.g.visible=worldNear(P.x,P.z,f,65);}
 
 let livingElapsed=0;
@@ -2021,7 +2021,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  test('Table supported by four legs',legs.length===4&&legs.every(b=>Math.abs(b.min.y-by-.555)<.04&&tables.some(t=>Math.abs(t.min.y-b.max.y)<.04)),legs.length);
  test('Decorative tree species grounded and batched',landscapeTreeQA.length===4&&landscapeTreeQA.every(t=>t.count===t.mesh.count&&t.base<=0&&t.base>=-.2&&t.top>2)&&['olive','pine','poplar'].every(k=>landscapeTreeQA.some(t=>t.kind===k)),landscapeTreeQA.map(t=>({kind:t.kind,count:t.count,base:t.base,top:t.top})));
  test('Resource chunk bounds contain full growth envelope',[...forestChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,true).containsPoint(new THREE.Vector3(o.x,o.y+7,o.z))))&&[...rockChunks.values()].every(ch=>ch.items.every(o=>resourceBounds(ch,false).containsPoint(new THREE.Vector3(o.x,o.y+.8,o.z)))),{forestChunks:forestChunks.size,rockChunks:rockChunks.size});
- test('Storage racks use supported levels',storageQA.racks.length===2+housingPlots.length&&storageQA.racks.every(r=>r.levels.every(l=>l>.15&&l<r.h-.1)),storageQA.racks.map(r=>r.name));
+ test('Storage racks use supported levels',storageQA.racks.length===4+housingPlots.length&&storageQA.racks.filter(r=>r.name==='Lucius · Taberna Alimentaria'||r.name==='Marcus · Officina Materia').length===2&&storageQA.racks.every(r=>r.levels.every(l=>l>.15&&l<r.h-.1)),storageQA.racks.map(r=>r.name));
  test('Pantry contains functional prop types',['crate','sack','amphora','basket'].every(t=>storageQA.props.some(p=>p.name==='Founder pantry'&&p.type===t)),storageQA.props.length);
  test('Drying rail cords descend from rail',storageQA.cords.length===5&&storageQA.cords.every(c=>Math.abs(c.top-(by+2.91))<.001&&c.base<c.top),storageQA.cords.length);
  test('Storage meshes use three merged groups',[pantry.g,herbs.g,warehouse.g].every(g=>g.children.length===1&&g.children[0].isMesh),3);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.47.3-architecture QA)</title>
+<title>Roman Civitas — Day 3 (v0.47.4-rebuild QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -135,14 +135,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvcontrols" aria-label="Kamera karakter"><div class="pvgroup"><button type="button" data-view="body" class="on">Badan</button><button type="button" data-view="face">Wajah</button><button type="button" data-view="outfit">Pakaian</button></div><div class="pvgroup"><button type="button" data-angle="0" class="on">Depan</button><button type="button" data-angle="90">Samping</button><button type="button" data-angle="180">Belakang</button><button id="pvspin" type="button" aria-pressed="false">Putar</button><button id="pvwalk" type="button" aria-pressed="false">Jalan</button></div><label class="pvzoom">Zoom <input id="pvzoom" type="range" min="0.85" max="1.55" step="0.05" value="1"></label></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.47.3-architecture QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.47.4-rebuild QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.47.3-architecture QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.47.4-rebuild QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -364,6 +364,21 @@ function sack(x,y,z,k,c){mesh(propGeo.sack,c,x,y,z,k,k,k,0,.4,0);mesh(propGeo.ri
 function basket(x,y,z,k){mesh(propGeo.basket,0x9e7948,x,y,z,k,k,k);mesh(propGeo.ring,0xb2915b,x,y+.32*k,z,.32*k,.32*k,.085*k,Math.PI/2);for(let i=0;i<7;i++){const a=i*2.399,r=i? .19*k:0;mesh(propGeo.round,[0xa74c36,0x718149,0xd6a054][i%3],x+Math.cos(a)*r,y+.27*k+(i===0?.08*k:0),z+Math.sin(a)*r,.105*k,.12*k,.105*k);}storageQA.props.push({name,type:'basket',x,y,z,h:.47*k});}
 function finish(){const geo=mergeGeo(pieces);const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}));m.name=name+'-merged';m.castShadow=m.receiveShadow=true;g.add(m);for(const [p] of pieces)p.dispose();return g;}
 return {g,b,mesh,rod,rack,crate,jar,sack,basket,finish};}
+// Architecture V4: geometry is built from clean, dimensioned structural parts.
+function rebuildRoof(kit,x,y,z,w,d,rise,color=0xa65b43){
+ const half=d/2,angle=Math.atan2(rise,half),len=Math.hypot(half,rise);
+ for(const sign of [-1,1]){
+  kit.mesh(propGeo.cube,color,x,y+rise/2,z+sign*half/2,w,.12,len,sign*angle);
+  kit.mesh(propGeo.cube,0x704832,x,y+rise/2-.10,z+sign*half/2,w,.12,len,sign*angle);
+  kit.b(w,.15,.12,0x795039,x,y-.015,z+sign*half);
+ }
+ kit.b(w,.14,.22,0x854b36,x,y+rise+.035,z);
+}
+function rebuildGable(parent,x,y,z,w,d,rise,color){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([0,0,-d/2,0,0,d/2,0,rise,0],3));geo.computeVertexNormals();for(const side of [-1,1]){const m=new THREE.Mesh(geo, new THREE.MeshLambertMaterial({color,side:THREE.DoubleSide}));m.position.set(x+side*w/2,y,z);parent.add(m);}}
+function rebuildSheaf(x,z,ground,parent=scene,stack=1){const k=storageKit('Bound sheaves',parent);for(let i=0;i<stack;i++){const dx=stack>1?(i===2?0:(i===0?-.35:.35)):0,y=ground+.23+(i===2?.43:0);
+ k.b(.65,.40,.80,0xbda064,x+dx,y,z);for(const a of [-.20,.20]){k.b(.66,.035,.045,0x826b3e,x+dx,y+.215,z+a);k.b(.66,.035,.045,0x826b3e,x+dx,y-.215,z+a);for(const side of [-1,1])k.b(.035,.40,.045,0x826b3e,x+dx+side*.33,y,z+a);}
+ for(let j=0;j<6;j++)k.b(.045,.035,.73,[0xd0b678,0xb29858][j%2],x+dx-.27+j*.105,y+.22,z);
+ }k.finish();return k.g;}
 const pantry=storageKit('Founder pantry',scene);
 {const x=HX+3.1,y=by+.555,z=HZ-2.18;pantry.rack(x,y,z,1.65,.66,2.06,[.18,.82,1.47]);pantry.crate(x-.43,y+.18,z,.65,.43,.51);pantry.sack(x+.43,y+.18,z,.70,0xb9a17c);pantry.jar(x-.46,y+.82,z,.62,0xb56d45);pantry.jar(x+.10,y+.82,z,.60,0x92543d);pantry.jar(x+.52,y+.82,z,.48,0xc28b5c);pantry.basket(x-.42,y+1.47,z,.65);pantry.sack(x+.35,y+1.47,z,.54,0xc6ad83);pantry.jar(HX+3.56,y,HZ-1.34,.68,0xab6848);pantry.basket(HX+2.64,y,HZ-1.38,.74);pantry.finish();}
 colBox(HX+2.3,HX+3.9,HZ-2.6,HZ-1.1);
@@ -413,7 +428,7 @@ for(let i=0;i<14;i++){R();R();R()} // Preserve seeded world generation; remove s
    [[.78,.72],[.7,.93]].forEach(([dx,dz])=>{const l=M(new THREE.SphereGeometry(.12,7,5),0xc98a3a,ox+dx,sy0+.08,oz+dz);l.scale.set(1.3,.7,.8)});cyl(.2,.3,0xb4673e,ox-.78,sy0+.21,oz+.75);
    circles.push([ox,oz,1.3]);circles.push([ox-1.35,oz+.1,.55])}
   const wx=HX-6.5,wz=HZ+19,wy=H(wx,wz);box(1.1,.35,.7,0x7a5232,wx,wy+.65,wz);box(.9,.06,.06,0x6b4f33,wx-.9,wy+.55,wz+.3);box(.9,.06,.06,0x6b4f33,wx-.9,wy+.55,wz-.3);const wl=cyl(.28,.1,0x3b2e22,wx+.7,wy+.28,wz);wl.rotation.x=1.571;circles.push([wx,wz,.8]);
-  {const bx=HX-6.3,bz=HZ+23,b0=H(bx,bz);[[-.45,0],[.45,0],[0,1]].forEach(([dx,up])=>{const m=cyl(.45,.95,up?0xd2b468:0xc9a85a,bx+dx,b0+.42+up*.78,bz);m.rotation.x=1.571});circles.push([bx,bz,1.1])}
+  {const bx=HX-6.3,bz=HZ+23;rebuildSheaf(bx,bz,H(bx,bz),scene,3);circles.push([bx,bz,1.1])}
   cyl(.35,.4,0x9b7b4e,HX-6.8,H(HX-6.8,HZ+17)+.2,HZ+17);cyl(.3,.35,0x9b7b4e,HX-7.5,H(HX-7.5,HZ+17.3)+.18,HZ+17.3)}
 // v0.17: interior tambahan
 let LL=null;
@@ -483,7 +498,7 @@ sway(0);scene.add(wh);const wheatBounds=new THREE.Box3();for(const w of wd){whea
   [0x6bb04f,0xd8301f,0xe8741a,0xb04a8a,0xe58a2a,0x7fbf4a].forEach((c,ri)=>{const x=HX-18+ri*1.8,z=HZ+16.6,y=H(x,z);box(.04,.45,.04,0x6b4f33,x,y+.22,z);box(.3,.16,.03,c,x,y+.5,z)});
   dm.scale.set(1,1,1)}
 {const x=HX+11,z=HZ+23,y=H(x,z);box(.12,2.2,.12,0x6b4f33,x,y+1.1,z);box(1.7,.1,.1,0x6b4f33,x,y+1.7,z);box(.55,.8,.3,0xb8955a,x,y+1.45,z);box(.32,.32,.32,0xe0c9a0,x,y+2.05,z);cyl(.35,.04,0x4a3a28,x,y+2.25,z);cyl(.17,.25,0x4a3a28,x,y+2.4,z);circles.push([x,z,.5])}
-for(const [x,z] of [[HX+3,HZ+18],[HX+3,HZ+20.2],[HX+3.2,HZ+29.5]]){const m=cyl(.5,1,0xd7bb5e,x,H(x,z)+.5,z);m.rotation.z=Math.PI/2;circles.push([x,z,.9])}
+for(const [x,z] of [[HX+3,HZ+18],[HX+3,HZ+20.2],[HX+3.2,HZ+29.5]]){rebuildSheaf(x,z,H(x,z));circles.push([x,z,.9])}
 NS=true;for(let i=0;i<30;i++){let x,z;if(i<7){x=HX-16+2.5+i;z=HZ-6.5}else{x=HX-9.8;z=HZ-6.5+(i-7)}const y=H(x,z);box(1.1,.04,i<7?.9:1.1,0x6b4f33,x,y+.03,z);box(i<7?1.05:.5,.05,i<7?.5:1.05,0x4aa8c8,x,y+.06,z)}NS=false;
 // Mata air
 const spx=HX-16,spz=HZ-8,spy=H(spx,spz);
@@ -604,7 +619,7 @@ trees(ef,{th:2,tr:.28,tc:0x6b5a45,kind:'olive',cc:0x8e9f6b,cy:3,sx:1.3,parent:zE
   B(.5,.4,.5,0xc8a24a,cx-W/2+.7,y+.4,cz-D/2+.6);
   B(.07,1.5,.07,0x4e3a25,cx+W/2-.5,y+1,cz-.3);B(.3,.08,.05,0x777777,cx+W/2-.5,y+1.8,cz-.3);
   const jar=new THREE.Mesh(new THREE.CylinderGeometry(.3,.35,.8,10),mat(0xa8663a));jar.position.set(cx+W/2+.8,y+.4,cz+D/2-.3);jar.castShadow=true;zE.add(jar);
-  const hay=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.7,10),mat(0xc8a64a));hay.rotation.z=1.571;hay.position.set(cx-W/2-1.1,y+.6,cz+D/2-.4);hay.castShadow=true;zE.add(hay);
+  const hx=cx-W/2-1.1,hz=cz+D/2-.4;rebuildSheaf(hx,hz,H(hx,hz),zE);circles.push([hx,hz,.55]);
   const f=.3,x1=cx-W/2-f,x2=cx+W/2+f,z1=cz-D/2-f,z2=cz+D/2+f;
   boxes.push([x1,x2,z1,cz+D/2-t-.05],[cx-W/2-f,cx-dg/2,cz+D/2-t,z2],[cx+dg/2,x2,cz+D/2-t,z2]);
   boxes.length-=3;
@@ -916,45 +931,45 @@ addEventListener('keydown',e=>{if(e.code==='Escape')shopE.style.display='none'})
 // The two merchants retain their trade anchors and stock surfaces.
 const merchantArchitecture={};
 {const nx=-52,nz=61.5,ny=H(nx,nz),npc=buildTitus('lucius');npc.position.set(nx,ny,nz);scene.add(npc);
- const kit=storageKit('Lucius · Taberna Alimentaria',scene),b=(w,h,d,c,x,y,z)=>kit.b(w,h,d,c,nx+x,ny+y,nz+z);
- const wood=0x765337,plaster=0xd8c3a0,red=0x9d5141;
- b(2.4,.74,.8,plaster,0,.37,1.1);b(2.48,.16,.86,wood,0,.82,1.1);b(2.3,.10,.10,0x9c7650,0,.20,1.51);
- for(const a of [-1.35,1.35])for(const z of [-.65,1.5])b(.13,2.52,.13,wood,a,1.26,z);
- b(2.7,1.28,.16,plaster,0,.64,-.68);b(2.8,.12,.20,wood,0,1.35,-.68);
- // Single sloped canopy, broad canvas panels, scalloped edge and rope supports.
- kit.mesh(propGeo.cube,red,nx,ny+2.65,nz+.55,3.4,.075,2.9,.14);
- b(3.42,.15,.085,0xc4a479,0,2.43,1.95);for(let j=0;j<8;j++)b(.40,.13,.07,red,-1.4+j*.4,2.32,1.95);
- for(const a of [-1,1])kit.rod([nx+a*1.35,ny+2.2,nz+.9],[nx+a*1.63,ny+2.45,nz+1.95],wood,.055);
- // Rear storage and weighing station are not extra sellable inventory.
- kit.rack(nx,ny,nz-.46,1.8,.38,1.60,[.18,.82,1.45]);
- kit.jar(nx-.62,ny+.18,nz-.46,.52,0xb16e4e);kit.sack(nx+.62,ny+.18,nz-.46,.55,0xc3ac82);
- b(.36,.035,.30,0x8c734b,0,.918,1.2);b(.055,.28,.055,0x766347,0,1.04,1.2);
- kit.rod([nx-.24,ny+1.18,nz+1.2],[nx+.24,ny+1.18,nz+1.2],0x9e8455,.035);
- for(const a of [-.23,.23]){kit.rod([nx+a,ny+1.18,nz+1.2],[nx+a,ny+1.02,nz+1.2],0x84724f,.018);kit.mesh(propGeo.tube,0xc1a26b,nx+a,ny+1.02,nz+1.2,.11,.035,.11);}
- kit.finish();merchantArchitecture.lucius={g:kit.g,style:'canvas-food',x:nx,z:nz};
- boxes.push([nx-1.3,nx+1.3,nz+.6,nz+1.6],[nx-1.35,nx+1.35,nz-.87,nz-.56]);circles.push([nx,nz,.5]);
+ const kit=storageKit('Lucius · Taberna Alimentaria',scene),b=(w,h,d,c,x,y,z)=>kit.b(w,h,d,c,nx+x,ny+y,nz+z),wood=0x78593e,clay=0xa85e47;
+ // Full shop shell replaced: timber booth on low plinth, rear store, open counter.
+ b(3.5,.06,2.9,0xc6b18e,0,.015,.25);b(2.7,.69,.88,0xbba485,0,.345,1.1);b(2.78,.17,.94,wood,0,.775,1.1);
+ b(2.7,.10,.06,0x92744e,0,.23,1.55);
+ for(const a of [-1,1]){b(.17,2.50,.17,wood,a*1.48,1.25,-.83);b(.17,2.05,.17,wood,a*1.48,1.025,1.52);b(.22,.12,.22,0x97816a,a*1.48,.06,1.52);}
+ b(3.2,.18,.18,wood,0,2.48,-.83);b(3.2,.18,.18,wood,0,2.05,1.52);
+ for(const a of [-1,1])kit.rod([nx+a*1.48,ny+2.48,nz-.83],[nx+a*1.48,ny+2.05,nz+1.52],wood,.12,true);
+ const angle=Math.atan2(.43,2.35),len=Math.hypot(.43,2.35);
+ kit.mesh(propGeo.cube,clay,nx,ny+2.265,nz+.345,3.48,.07,len+.20,angle);
+ b(3.46,.18,.07,clay,0,1.99,1.63);
+ b(3.05,1.66,.17,0xd7c2a1,0,.83,-.92);
+ kit.rack(nx,ny,nz-.57,1.8,.38,1.60,[.18,.82,1.45]);
+ kit.jar(nx-.60,ny+.18,nz-.57,.48,0xb36c49);kit.sack(nx+.60,ny+.18,nz-.57,.56,0xc7b18a);
+ b(.35,.045,.25,0x8e7950,0,.89,1.15);b(.05,.23,.05,0x8e7950,0,1.03,1.15);b(.43,.045,.055,0xb69a64,0,1.15,1.15);
+ for(const a of [-.20,.20]){kit.rod([nx+a,ny+1.15,nz+1.15],[nx+a,ny+1.01,nz+1.15],0x84704c,.012);kit.mesh(propGeo.tube,0xbfa16b,nx+a,ny+1.01,nz+1.15,.095,.035,.095);}
+ kit.finish();merchantArchitecture.lucius={g:kit.g,style:'timber-taberna-v4',x:nx,z:nz};
+ boxes.push([nx-1.36,nx+1.36,nz+.66,nz+1.55],[nx-1.53,nx+1.53,nz-1.01,nz-.83]);circles.push([nx,nz,.5]);
  acts.push({x:nx,z:nz+2,r:3.4,t:'Bicara dengan Lucius (jual/beli)',f:()=>{openShop();return ''}});}
 
 function boundaryRail(x1,z1,x2,z2){const len=Math.hypot(x2-x1,z2-z1),n=Math.ceil(len/2),posts=new THREE.InstancedMesh(new THREE.BoxGeometry(.19,1.25,.19),mat(0x67482e),n+1),rails=new THREE.InstancedMesh(new THREE.BoxGeometry(.12,.13,1),mat(0x92704a),n*2),o=new THREE.Object3D();let k=0;for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n,z=z1+(z2-z1)*i/n;o.position.set(x,H(x,z)+.625,z);o.quaternion.identity();o.scale.set(1,1,1);o.updateMatrix();posts.setMatrixAt(i,o.matrix);if(i===n)continue;const xx=x1+(x2-x1)*(i+1)/n,zz=z1+(z2-z1)*(i+1)/n;for(const h of [.48,.92]){const p=new THREE.Vector3(x,H(x,z)+h,z),q=new THREE.Vector3(xx,H(xx,zz)+h,zz),d=q.clone().sub(p);o.position.copy(p.add(q).multiplyScalar(.5));o.scale.set(1,1,d.length());o.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),d.normalize());o.updateMatrix();rails.setMatrixAt(k++,o.matrix)}boxes.push([Math.min(x,xx)-.12,Math.max(x,xx)+.12,Math.min(z,zz)-.12,Math.max(z,zz)+.12])}posts.frustumCulled=rails.frustumCulled=false;scene.add(posts,rails)}
-// Forum: continuous stone paving, central pedestrian axis and two service bays.
+// Clean piazza: edge-to-edge ground, unobstructed axis, recessed side bays.
 const forumLayout={axis:{x:-44,z0:59,z1:81,half:2},loading:{x:-48.7,z:68.5},zones:[],batches:[]};
 {
- const kit=storageKit('Forum · stone paving',scene);
- // All paving is flush with the flattened market terrain (.25); no raised collision on the main axis.
- kit.b(26,.045,22,0xa59b87,-44,.2675,70);
- kit.b(4.2,.012,22,0xc3b49a,-44,.296,70);
- for(const x of [-46.16,-41.84])kit.b(.12,.014,22,0x857b69,x,.298,70);
- for(const x of [-52,-36]){kit.b(6.8,.014,4.4,0xae9474,x,.298,62);kit.b(6.8,.012,.10,0x81715e,x,.306,64.2);}
- // Large individual stone slabs on the main axis, merged into one geometry.
- for(let i=0;i<18;i++){const z=59.62+i*1.22;for(let j=0;j<3;j++)kit.b(1.33,.012,1.16,[0xb9ad98,0xc5b79f,0xb3a58f][(i+j)%3],-45.36+j*1.36,.31,z);}
+ const kit=storageKit('Forum · limestone plaza V4',scene);
+ kit.b(26,.036,22,0xb4aa96,-44,.268,70);
+ for(const x of [-56.75,-31.25])kit.b(.45,.06,22,0x9c917e,x,.28,70);
+ for(const x of [-46.4,-41.6])kit.b(.16,.012,22,0x948773,x,.293,70);
+ for(const x of [-52,-36])kit.b(6.6,.009,4.25,0xc4ad8d,x,.292,62);
  kit.finish();kit.g.children[0].castShadow=false;forumLayout.batches.push(kit.g);
- const loading=storageKit('Forum · cargo bay',scene),lx=forumLayout.loading.x,lz=forumLayout.loading.z;
- loading.b(2.6,.025,2.1,0x9a8c74,lx,H(lx,lz)+.075,lz);
- for(const x of [-1.25,1.25])loading.b(.075,.018,2.05,0xd5bd8e,lx+x,H(lx,lz)+.097,lz);
- for(const z of [-1,1])loading.b(2.55,.018,.075,0xd5bd8e,lx,H(lx,lz)+.097,lz+z);
+ const loading=storageKit('Forum · cargo bay V4',scene),lx=forumLayout.loading.x,lz=forumLayout.loading.z;
+ loading.b(2.5,.012,2.0,0xa79a81,lx,.302,lz);
+ for(const x of [-1.2,1.2])loading.b(.08,.009,1.9,0xc9b58d,lx+x,.313,lz);
  loading.finish();loading.g.children[0].castShadow=false;forumLayout.batches.push(loading.g);
- // The perimeter preserves the original northern/southern openings and collision.
- boundaryRail(-57,59,-46,59);boundaryRail(-42,59,-31,59);boundaryRail(-57,59,-57,81);boundaryRail(-31,59,-31,81);boundaryRail(-57,81,-46,81);boundaryRail(-42,81,-31,81);
+ // Low masonry perimeter with wider entrances, instead of the old wooden fence.
+ const edge=storageKit('Forum · low stone boundary',scene);
+ for(const [x1,z1,x2,z2] of [[-57,59,-47,59],[-41,59,-31,59],[-57,59,-57,81],[-31,59,-31,81],[-57,81,-47,81],[-41,81,-31,81]]){
+ const cx=(x1+x2)/2,cz=(z1+z2)/2,w=Math.max(.25,Math.abs(x2-x1)),d=Math.max(.25,Math.abs(z2-z1)),gy=H(cx,cz);
+ edge.b(w,.53,d,0xb1a18a,cx,gy+.265,cz);edge.b(w+.08,.10,d+.08,0xc6b69c,cx,gy+.58,cz);boxes.push([cx-w/2,cx+w/2,cz-d/2,cz+d/2]);}
+ edge.finish();forumLayout.batches.push(edge.g);
 }
 
 {const x1=HX-23,x2=HX+23,z1=HZ-16,z2=HZ+34;boundaryRail(x1,z1,x2,z1);boundaryRail(x1,z1,x1,z2);boundaryRail(x2,z1,x2,HZ+3);boundaryRail(x2,HZ+9,x2,z2);boundaryRail(x1,z2,HX-3,z2);boundaryRail(HX+3,z2,x2,z2);}
@@ -1122,26 +1137,45 @@ function stoneMenu(){productionMenu('stone')}
 function woodMenu(){productionMenu('wood')}
 function marcusShop(){modal('Marcus · Pedagang material','<p>Saldo: '+wal.d+' D · Stok pulih 10 unit/menit.</p>');btn('furniture','Katalog furnitur',liShop);btn('industry','Lokasi bengkel pengrajin',()=>modal('Officinae','<p>Bengkel kayu dan batu berada di sisi selatan papan pasar. Datangi meja kerja untuk mengolah bahan.</p>'));for(const k of Object.keys(materialMarket)){const spec=materialMarket[k],s=materialStock(k),p=document.createElement('p');p.textContent=NM[k]+' · stok '+s.q+'/'+spec.max+' · tas '+inv[k]+'/'+CAP[k];body.insertBefore(p,body.lastChild);for(const q of [1,10])btn('mb'+k+q,'Beli '+q+' '+NM[k]+' · '+marketQuote(k,spec.buy,q,true).total+' D',()=>{materialTrade(k,q,true);marcusShop()},s.q<q||room(k)<q||wal.d<marketQuote(k,spec.buy,q,true).total);for(const q of [1,10])btn('ms'+k+q,'Jual '+q+' '+NM[k]+' · '+marketQuote(k,spec.sell,q,false).total+' D',()=>{materialTrade(k,q,false);marcusShop()},inv[k]<q||s.q+q>spec.max)}}
 {const x=-36,z=61.5,y=H(x,z),g=new THREE.Group();g.position.set(x,y,z);scene.add(g);const npc=buildTitus('marcus');g.add(npc);
- const kit=storageKit('Marcus · Officina Materia',g),b=kit.b,stone=0xb7a58a,timber=0x674b35,roof=0xa65b43;
- b(2.8,.73,.85,stone,0,.365,1.15);b(2.84,.12,.89,0x8c8272,0,.79,1.15);
- masonryBox(3.35,2.32,.24,'stone',0xc0af94,0,1.16,-.75,g,'market');for(const a of [-1,1]){b(.28,2.42,.30,stone,a*1.62,1.21,1.5);b(.42,.24,.44,0x94816b,a*1.62,.12,1.5);b(.38,.18,.40,0x94816b,a*1.62,2.43,1.5);b(.22,1.15,1.82,0xa99c84,a*1.56,.575,.05);}
- b(3.54,.18,.28,timber,0,2.55,1.5);b(3.54,.18,.28,timber,0,2.55,-.7);
- for(const side of [-1,1])kit.mesh(propGeo.cube,roof,0,2.92,.42+side*.81,3.82,.16,1.76,side*.30);
- b(3.9,.16,.22,0x784833,0,3.19,.42);
- // Heavy material racks, cutting jig, sample chisel and stone blocks.
- kit.rack(0,0,-.47,2.85,.45,2.2,[.20,.87,1.55]);for(const a of [-1,1])b(.34,.30,.36,0x8a8274,a*.9,.35,-.45);
- b(.42,.08,.35,timber,1.06,.91,1.12);b(.36,.035,.06,0x9ca09b,1.06,.99,1.12);b(.12,.065,.065,0x68503a,1.26,.99,1.12);
- kit.finish();merchantArchitecture.marcus={g:kit.g,style:'masonry-material',x,z};
- boxes.push([x-1.4,x+1.4,z+.72,z+1.58],[x-1.7,x+1.7,z-.93,z-.63],[x-1.72,x-1.40,z-.85,z+.96],[x+1.40,x+1.72,z-.85,z+.96]);circles.push([x,z,.5]);
+ const kit=storageKit('Marcus · Officina Materia',g),b=kit.b,stone=0xb6a88f,wood=0x73543b;
+ b(3.65,.055,2.95,0xb6a58a,0,.015,.2);b(2.8,.69,.85,stone,0,.345,1.15);b(2.9,.16,.92,0x938774,0,.77,1.15);
+ masonryBox(3.5,2.48,.24,'stone',0xc8b79b,0,1.24,-.90,g,'market');
+ for(const a of [-1,1]){b(.31,2.48,.31,stone,a*1.67,1.24,1.42);b(.43,.18,.43,0x9d8f78,a*1.67,.09,1.42);b(.43,.18,.43,0xcbbb9c,a*1.67,2.39,1.42);b(.23,1.35,2.25,stone,a*1.64,.675,.25);}
+ b(3.75,.22,.33,wood,0,2.49,1.42);b(3.75,.22,.33,wood,0,2.49,-.90);
+ rebuildRoof(kit,0,2.61,.26,3.95,2.95,.66);
+ kit.rack(0,0,-.59,2.7,.45,2.2,[.20,.87,1.55]);
+ for(const a of [-1,1]){b(.50,.24,.38,0x9b9280,a*.65,.32,-.59);b(.48,.065,.28,0xa77b50,a*.65,.92,-.59);}
+ b(.35,.055,.26,wood,1.07,.87,1.10);b(.32,.04,.065,0x9da09b,1.07,.92,1.10);
+ kit.finish();rebuildGable(g,0,2.61,.26,3.65,2.7,.66,0xb5a388);merchantArchitecture.marcus={g:kit.g,style:'stone-officina-v4',x,z};
+ boxes.push([x-1.45,x+1.45,z+.72,z+1.58],[x-1.75,x+1.75,z-1.02,z-.78],[x-1.77,x-1.50,z-.85,z+1.48],[x+1.50,x+1.77,z-.85,z+1.48]);circles.push([x,z,.5]);
  acts.push({x,z:z+2,r:3,t:'Bicara dengan Marcus · Material',f:()=>{marcusShop();return ''}});}
 
 const workshops=[];
-function buildWorkshop(x,z,kind){const g=new THREE.Group();scene.add(g);g.position.set(x,H(x,z),z);const parts=[];const add=(w,h,d,col,dx,dy,dz)=>{const m=box(w,h,d,col,dx,dy,dz,g);parts.push(m);return m};let top=-Infinity;for(let dx=-3;dx<=3;dx++)for(let dz=-2;dz<=2;dz++)top=Math.max(top,H(x+dx,z+dz));const y=top-g.position.y+.08;const bottom=Math.min(...Array.from({length:7},(_,i)=>Array.from({length:5},(_,j)=>H(x+i-3,z+j-2))).flat())-g.position.y-.12;skinHeritage(add(6,y-bottom,4,0x93816a,0,(y+bottom)/2,0),'plinth',0xa99c88,'workshop');for(const dx of [-2.65,2.65])for(const dz of [-1.65,1.65])add(.22,2.8,.22,0x67452e,dx,y+1.4,dz);for(const side of [-1,1]){const roof=skinHeritage(add(6.25,.17,2.35,0xa65b43,0,y+3.18,side*1.1),'roof',0xb56849,'workshop');roof.rotation.x=side*.29;for(let j=0;j<5;j++){const rib=add(.09,.1,2.35,0x79432e,-2.6+j*1.3,y+3.28,side*1.1);rib.rotation.x=side*.29}}add(6.3,.18,.23,0x78432e,0,y+3.54,0);add(4.8,.16,1.1,0x785235,0,y+1.02,0);for(const dx of [-2,2])add(.22,1,.8,0x63432c,dx,y+.5,0);for(let j=0;j<4;j++){if(kind==='wood')add(2.3,.13,.28,0xb88b52,-.8,y+1.18+j*.13,0);else add(.75,.45,.7,0x9b9586,-1.65+j*1.05,y+1.32,0)}add(.65,.08,.16,0x8c9292,1.5,y+1.16,.35);add(.35,.09,.1,0x62432b,2,y+1.16,.35);const bounds=[x-3,x+3,z-2,z+2];boxes.push(bounds);const action={x,z:z+3,r:2.8,t:kind==='wood'?'Officina Lignaria · Olah kayu':'Officina Lapidaria · Pahat batu',f:()=>{(kind==='wood'?woodMenu:stoneMenu)();return ''}};acts.push(action);workshops.push({kind,g,parts,bounds,action})}
+function buildWorkshop(x,z,kind){const g=new THREE.Group();scene.add(g);g.position.set(x,H(x,z),z);const parts=[],kit=storageKit('Workshop V4 '+kind,g),b=kit.b;let hi=-Infinity,lo=Infinity;for(let a=-3;a<=3;a++)for(let d=-2;d<=2;d++){const h=H(x+a,z+d)-g.position.y;hi=Math.max(hi,h);lo=Math.min(lo,h);}const y=hi+.07;
+ const base=masonryBox(6,y-lo+.1,4,'plinth',0xb4a28c,0,(y+lo-.1)/2,0,g,'workshop');parts.push(base);
+ const timber=0x76543a,wall=kind==='wood'?0xc6ac87:0xb6a992;
+ // Sheltered workshops have actual side/back walls, a connected roof and open service front.
+ b(5.65,2.65,.22,wall,0,y+1.325,-1.77);for(const a of [-1,1]){b(.26,2.65,2.2,wall,a*2.67,y+1.325,-.65);b(.22,2.65,.22,timber,a*2.67,y+1.325,1.68);}
+ b(5.8,.23,.28,timber,0,y+2.65,1.68);b(5.8,.23,.28,timber,0,y+2.65,-1.77);
+ rebuildRoof(kit,0,y+2.77,0,6.35,4.45,.87,kind==='wood'?0xa96948:0x9c5840);
+ b(4.5,.15,.95,kind==='wood'?0x936d48:0x9f9581,0,y+.89,.60);
+ for(const a of [-1.9,1.9])b(.24,.81,.73,timber,a,y+.405,.60);
+ if(kind==='wood'){for(let i=0;i<3;i++)b(2.1,.10,.25,0xb08c60,-.7,y+1.02+i*.11,.55);b(.12,.12,.60,0x7d5940,1.55,y+1.02,.50);b(.52,.055,.12,0x9b9c94,1.45,y+1.08,.71);}
+ else{for(let i=0;i<3;i++)b(.72,.32,.58,0xa59d8d,-1.45+i*.85,y+1.125,.55);b(.45,.055,.075,0x92958f,1.4,y+1.02,.68);b(.14,.07,.14,timber,1.6,y+1.02,.68);}
+ kit.finish();parts.push(kit.g.children[0]);rebuildGable(g,0,y+2.77,0,5.6,3.8,.87,wall);
+ const bounds=[x-3,x+3,z-2,z+2];boxes.push(bounds);const action={x,z:z+3,r:2.8,t:kind==='wood'?'Officina Lignaria · Olah kayu':'Officina Lapidaria · Pahat batu',f:()=>{(kind==='wood'?woodMenu:stoneMenu)();return ''}};acts.push(action);workshops.push({kind,g,parts,bounds,action});}
+
 buildWorkshop(-52,86,'wood');buildWorkshop(-36,86,'stone');
-const forumDecor=[];for(const x of [-55,-33])for(const z of [70,79]){const y=H(x,z),g=new THREE.Group();g.position.set(x,y,z);scene.add(g);const pot=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(.17,0),new THREE.Vector2(.34,.2),new THREE.Vector2(.37,.45),new THREE.Vector2(.19,.72),new THREE.Vector2(.22,.76)],10),mat(0xb36c43));g.add(pot);const crate=box(.65,.48,.65,0x876344,0,.24,.85,g);crate.receiveShadow=false;const b=[x-.38,x+.38,z-.38,z+1.2];boxes.push(b);forumDecor.push({g,b})}
+// Remove loose oversized decoration: storage grouped at a safe edge on a grounded rack.
+const forumDecor=[];for(const [x,z] of [[-54.5,75.5],[-33.5,75.5]]){const y=H(x,z),g=new THREE.Group();g.position.set(x,y,z);scene.add(g);const kit=storageKit('Forum service storage V4',g);
+ kit.b(1.1,.12,.72,0x816247,0,.06,0);kit.crate(-.25,.12,0,.46,.39,.52);kit.jar(.27,.12,0,.50,0xb26f4c);kit.finish();
+ const b=[x-.58,x+.58,z-.40,z+.40];boxes.push(b);forumDecor.push({g,b});}
 
 function marketBoard(){modal('Forum Mercatorum · Harga pasar','<p>Harga per unit saat ini · beli / jual. Lucius: pangan, benih dan ikan. Marcus: material dan furnitur.</p>');btn('orders','Pesanan harian',orderMenu);btn('history','Riwayat transaksi',tradeHistory);btn('logistics','Logistik NPC',marketLogisticsMenu);for(const k of new Set([...Object.keys(EC.price),...Object.keys(EC.seed),...Object.keys(materialMarket)])){const buy=materialMarket[k]?.buy||EC.seed[k],sell=materialMarket[k]?.sell||EC.price[k],p=document.createElement('p');p.textContent=NM[k]+' · '+(buy?marketQuote(k,buy,1,true).total+' D':'—')+' / '+(sell?marketQuote(k,sell,1,false).total+' D':'—')+' · '+(marketPressure(k)>.1?'↑':marketPressure(k)<-.1?'↓':'—');body.insertBefore(p,body.lastChild)}}
-{const x=-38.5,z=75,y=H(x,z);box(.18,1.8,.18,0x694b32,x-.8,y+.9,z);box(.18,1.8,.18,0x694b32,x+.8,y+.9,z);const cv=document.createElement('canvas');cv.width=512;cv.height=256;const g=cv.getContext('2d');g.fillStyle='#513b28';g.fillRect(0,0,512,256);g.strokeStyle='#d3b579';g.lineWidth=12;g.strokeRect(8,8,496,240);g.fillStyle='#f4dfaa';g.textAlign='center';g.font='bold 43px Georgia';g.fillText('FORUM',256,100);g.font='32px Georgia';g.fillText('PRETIA MERCATUS',256,165);const m=new THREE.Mesh(new THREE.PlaneGeometry(2,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.position.set(x,y+1.5,z+.11);scene.add(m);box(2,1,.15,0x513b28,x,y+1.5,z);boxes.push([x-1.05,x+1.05,z-.18,z+.18]);acts.push({x,z:z+1,r:2.5,t:'Lihat papan harga pasar',f:()=>{marketBoard();return ''}})}
+{const x=-38.5,z=75,y=H(x,z),k=storageKit('Forum price lectern V4',scene);k.b(1.55,.15,.7,0xa69a84,x,y+.075,z);k.b(.30,.99,.30,0x8b7d68,x,y+.645,z);k.b(1.5,.72,.13,0x78543b,x,y+1.30,z);k.finish();
+ const cv=document.createElement('canvas');cv.width=512;cv.height=256;const ctx=cv.getContext('2d');ctx.fillStyle='#60472f';ctx.fillRect(0,0,512,256);ctx.strokeStyle='#c7ab77';ctx.lineWidth=9;ctx.strokeRect(9,9,494,238);ctx.fillStyle='#f1dfb5';ctx.textAlign='center';ctx.font='bold 46px Georgia';ctx.fillText('FORVM',256,105);ctx.font='32px Georgia';ctx.fillText('PRETIA MERCATUS',256,177);const tex=new THREE.CanvasTexture(cv);
+ for(const side of [-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(1.42,.65),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y+1.30,z+side*.071);m.rotation.y=side===1?0:Math.PI;scene.add(m);}boxes.push([x-.78,x+.78,z-.35,z+.35]);acts.push({x,z:z+1,r:2.5,t:'Lihat papan harga pasar',f:()=>{marketBoard();return ''}});}
+
 function storage(title='Peti pribadi'){modal(title,'<p>Simpan atau ambil barang, kapasitas 30 per jenis.</p>');for(const k of Object.keys(inv)){const q=legacy.storage[k]||0;if(!q&&!inv[k])continue;btn(k,'Simpan '+NM[k]+' ('+inv[k]+' / peti '+q+')',()=>{if(inv[k]&&q<30){inv[k]--;legacy.storage[k]=q+1;commit();storage(title)}},!inv[k]||q>=30);btn(k+'out','Ambil '+NM[k],()=>{if(q&&room(k)){legacy.storage[k]=q-1;give(k,1);commit();storage(title)}},!q||!room(k))}}
 acts.push({x:px,z:pz+4,r:3,t:'Kelola properti pribadi',f:()=>{property();return ''}});
 const rockGeo=new THREE.DodecahedronGeometry(.65,0),rockMat=mat(0x89877d),rockMeshes=[],rockChunks=new Map(),rockDummy=new THREE.Object3D();
@@ -1178,7 +1212,7 @@ forumGateway();
 RCQA.rebuildTest=()=>[{name:'Founder roof rebuilt',pass:founderShell.children.some(m=>m.isInstancedMesh)},{name:'Road geometry finite',pass:rebuildRoads.every(m=>Array.from(m.geometry.attributes.position.array).every(Number.isFinite))},{name:'Gateway collision registered',pass:rebuildProps.length===2&&rebuildProps.every(b=>boxes.includes(b))}];const villageScenery=[];function sceneryBatch(geo,color,items){const m=new THREE.InstancedMesh(geo,mat(color),items.length),d=new THREE.Object3D();items.forEach(([x,z,sx,sy,sz,dy],i)=>{d.position.set(x,H(x,z)+dy,z);d.scale.set(sx,sy,sz);d.rotation.set(0,i*2.399,0);d.updateMatrix();m.setMatrixAt(i,d.matrix)});m.frustumCulled=false;scene.add(m);villageScenery.push(m);return m}
 const cypressSites=[[-59,67],[-59,75],[-29,67],[-29,75],[-59,85],[-29,85]];sceneryBatch(new THREE.CylinderGeometry(.12,.18,1,7),0x68503a,cypressSites.map(([x,z])=>[x,z,1,1.4,1,.7]));sceneryBatch(new THREE.SphereGeometry(1,8,7),0x526b40,cypressSites.map(([x,z],i)=>[x,z,.65,2.4+(i%3)*.25,.65,2.8+(i%3)*.25]));for(const [x,z] of cypressSites)circles.push([x,z,.45]);
 const farmEdges=[];for(let i=0;i<12;i++){farmEdges.push([89+i*.95,25.8,.38,.24,.32,.24]);farmEdges.push([89+i*.95,35.3,.38,.24,.32,.24])}sceneryBatch(new THREE.DodecahedronGeometry(1,0),0xc6b89f,farmEdges);
-const marketSigns=[];for(const [x,label,color] of [[-52,'LVCIVS · FRVMENTA','#963e2d'],[-36,'MARCVS · MATERIA','#72513a']]){const cv=document.createElement('canvas');cv.width=256;cv.height=64;const ctx=cv.getContext('2d');ctx.fillStyle=color;ctx.fillRect(0,0,256,64);ctx.fillStyle='#f0d7a5';ctx.font='bold 23px Georgia';ctx.textAlign='center';ctx.fillText(label,128,42);const m=new THREE.Mesh(new THREE.PlaneGeometry(2.5,.48),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.position.set(x,H(x,61.5)+(x===-52?2.40:2.55),63.47);scene.add(m);marketSigns.push(m)}
+const marketSigns=[];for(const [x,label,color] of [[-52,'LVCIVS · FRVMENTA','#963e2d'],[-36,'MARCVS · MATERIA','#72513a']]){const cv=document.createElement('canvas');cv.width=256;cv.height=64;const ctx=cv.getContext('2d');ctx.fillStyle=color;ctx.fillRect(0,0,256,64);ctx.fillStyle='#f0d7a5';ctx.font='bold 23px Georgia';ctx.textAlign='center';ctx.fillText(label,128,42);const m=new THREE.Mesh(new THREE.PlaneGeometry(2.5,.48),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.position.set(x,H(x,61.5)+(x===-52?2.04:2.49),x===-52?63.18:63.10);scene.add(m);marketSigns.push(m)}
 RCQA.villageTest=()=>[{name:'Village scenery batched',pass:villageScenery.length===3&&villageScenery.every(m=>m.isInstancedMesh&&m.count>0)},{name:'Cypress collision registered',pass:cypressSites.every(([x,z])=>circles.some(b=>b[0]===x&&b[1]===z))},{name:'Merchant signs finite',pass:marketSigns.length===2&&marketSigns.every(m=>Number.isFinite(m.position.y))},{name:'Farm plots preserved',pass:PLOT.length===6}];const villagePeople=[{id:'gaius',name:'Gaius',role:'Petani',x:88,z:30,tc:2,tip:'Enam petak tersedia. Siapkan benih dan air sebelum menanam.',item:'gandum',qty:5,reward:22},{id:'titus',name:'Titus',role:'Pengrajin',x:-48,z:89,tc:1,tip:'Bawa kayu ke bengkel. Papan dapat dijual kepada Marcus.',item:'papan',qty:3,reward:15},{id:'livia',name:'Livia',role:'Warga',x:-44,z:72,tc:3,tip:'Forum adalah tempat bertemu pedagang dan warga.',item:'sayur',qty:4,reward:28}];
 function citizenQuestState(){if(!legacy.citizenQuests||typeof legacy.citizenQuests!=='object'||Array.isArray(legacy.citizenQuests))legacy.citizenQuests={};return legacy.citizenQuests}
 function citizenDeliver(id){const n=villagePeople.find(p=>p.id===id);if(!n||citizenQuestState()[id]===true||inv[n.item]<n.qty)return false;inv[n.item]-=n.qty;wal.d+=n.reward;citizenQuestState()[id]=true;return true}
@@ -1186,31 +1220,34 @@ function citizenTalk(n){modal(n.name+' · '+n.role,'<p>Salve, warga! '+n.tip+'</
 // Living citizens: role-specific homes and a game-clock schedule. No quest or economy state mutations.
 const villageHomes=[[109,15],[-61,94],[-27,94]];
 function citizenHome(n,i){
- const [bx,bz]=villageHomes[i],g=new THREE.Group();g.name='Residence · '+n.name;scene.add(g);const w=3.6,d=3.0,h=2.35,style=[{name:'farm-casa',wall:0xd9c5a2,trim:0x8f704d,rise:.68},{name:'artisan-officina',wall:0xc7ad8e,trim:0x6c4f37,rise:.98},{name:'civic-domus',wall:0xe0cdb3,trim:0x84918a,rise:.82}][i];
- const fits=(x,z)=>{for(let a=-2.05;a<=2.05;a+=.5)for(let b=-1.75;b<=2.75;b+=.5)if(!citizenClear(x+a,z+b))return false;return true;};
- let site=null;for(let r=0;r<=12&&!site;r+=2)for(const a of r===0?[0]:[-r,0,r])for(const b of r===0?[0]:[-r,0,r]){if(site||Math.max(Math.abs(a),Math.abs(b))!==r)continue;if(fits(bx+a,bz+b))site=[bx+a,bz+b];}
- if(!site)throw Error('No clear citizen home site '+n.id);
- const [x,z]=site;let lo=Infinity,hi=-Infinity;
- for(const a of [-1.8,0,1.8])for(const b of [-1.5,0,1.5]){const v=H(x+a,z+b);lo=Math.min(lo,v);hi=Math.max(hi,v);}
- const y=hi+.09; masonryBox(w,y-lo+.15,d,'plinth',0xb2a391,x,y-(y-lo+.15)/2,z,g,'residential');
- masonryBox(w,h,.24,'stone',style.wall,x,y+h/2,z-1.38,g,'residential');
- for(const a of [-1,1]){masonryBox(.24,h,d-.24,'stone',style.wall,x+a*1.68,y+h/2,z+.12,g,'residential');masonryBox(1.05,h,.24,'stone',style.wall,x+a*1.275,y+h/2,z+1.38,g,'residential');}
- masonryBox(1.5,.35,.24,'stone',style.wall,x,y+h-.175,z+1.38,g,'residential');quoinBand(g,x,y,z,w,d,h,'residential',1.5);romanRoof(x,y+h,z,w+.5,d+.5,style.rise,g);
- const kit=storageKit('Citizen home '+n.id,g);
- // Open center aisle; narrow furniture against left wall, bed remains on right.
- kit.b(.55,.085,1.25,0x78543a,x-1.25,y+.74,z-.53);for(const a of [-.45,.45])kit.b(.10,.70,.13,0x624832,x-1.25,y+.35,z-.53+a);
- if(i===0){kit.sack(x-1.25,y+.79,z-.78,.48,0xb9a17b);kit.jar(x-1.25,y+.79,z-.30,.42,0xb16c47);kit.b(.38,.06,.65,0x88724c,x-1.25,y+.12,z-.53);}
- else if(i===1){kit.b(.43,.085,.48,0xa48056,x-1.25,y+.84,z-.77);kit.b(.28,.045,.08,0x9b9c91,x-1.25,y+.90,z-.37);kit.b(.08,.08,.23,0x765337,x-1.25,y+.90,z-.30);kit.b(.43,.07,.45,0x92734e,x-1.25,y+.2,z-.63);}
- else{kit.jar(x-1.25,y+.79,z-.77,.42,0xb36e54);kit.mesh(propGeo.tube,0xcab38d,x-1.25,y+.81,z-.30,.16,.045,.16);kit.b(.45,.05,.6,0x8d9a82,x-1.25,y+.15,z-.53);}
- for(const a of [-1,1]){kit.b(.70,.12,.10,style.trim,x+a*1.27,y+1.98,z+1.52);kit.b(.48,.64,.07,0x53473b,x+a*1.27,y+1.55,z+1.51);kit.b(.18,.64,.085,style.trim,x+a*1.27-.16,y+1.55,z+1.56);kit.b(.18,.64,.085,style.trim,x+a*1.27+.16,y+1.55,z+1.56);}
- kit.b(1.68,.13,.19,style.trim,x,y+2.19,z+1.54);
- if(i===0){kit.b(2.7,.10,.75,0x9f8965,x,y+2.18,z+1.76);for(const a of [-1.18,1.18])kit.rod([x+a,y+1.82,z+1.48],[x+a,y+2.13,z+2.02],style.trim,.08,true);}
- if(i===1){kit.b(3.72,.20,.18,style.trim,x,y+.30,z+1.53);kit.b(3.72,.14,.18,style.trim,x,y+2.23,z+1.53);}
- if(i===2){for(const a of [-1,1]){kit.b(.23,1.85,.22,0xc2b198,x+a*1.67,y+.98,z+1.55);kit.b(.30,.17,.29,0xa89c84,x+a*1.67,y+1.97,z+1.55);}}
- kit.finish();boxes.push([x-1.525,x-.975,z-1.155,z+.095]);
+ const [bx,bz]=villageHomes[i],g=new THREE.Group();g.name='Residence V4 · '+n.name;scene.add(g);
+ const style=[{name:'farm-casa-v4',wall:0xd2bd94,trim:0x876c4b,h:2.27,rise:.54},{name:'artisan-officina-v4',wall:0xc2ad91,trim:0x72513c,h:2.55,rise:.88},{name:'civic-domus-v4',wall:0xe1d1b2,trim:0x7f8d83,h:2.42,rise:.69}][i],h=style.h;
+ const fits=(x,z)=>{for(let a=-2.15;a<=2.15;a+=.5)for(let b=-1.85;b<=2.75;b+=.5)if(!citizenClear(x+a,z+b))return false;return true;};
+ let site=null;for(let r=0;r<=16&&!site;r+=2)for(const a of r===0?[0]:[-r,0,r])for(const b of r===0?[0]:[-r,0,r]){if(site||Math.max(Math.abs(a),Math.abs(b))!==r)continue;if(fits(bx+a,bz+b))site=[bx+a,bz+b];}if(!site)throw Error('No clear citizen home site '+n.id);
+ const [x,z]=site;let lo=Infinity,hi=-Infinity;for(const a of [-1.8,0,1.8])for(const d of [-1.5,0,1.5]){const v=H(x+a,z+d);lo=Math.min(lo,v);hi=Math.max(hi,v);}const y=hi+.07;
+ masonryBox(3.6,y-lo+.10,3.0,'plinth',0xb3a38b,x,y-(y-lo+.10)/2,z,g,'residential');
+ const shell=storageKit('Residence structure '+n.id,g),b=(w,H,d,c,a,Y,Z)=>shell.b(w,H,d,c,x+a,y+Y,z+Z),wall=style.wall,trim=style.trim;
+ b(3.6,h,.24,wall,0,h/2,-1.38);for(const a of [-1,1])b(.24,h,2.76,wall,a*1.68,h/2,.0);
+ // Actual front window openings in the wall, not painted or stacked fake shutters.
+ for(const a of [-1,1]){const X=a*1.275;b(1.05,1.04,.24,wall,X,.52,1.38);b(1.05,h-1.70,.24,wall,X,(h+1.70)/2,1.38);for(const dx of [-.395,.395])b(.26,.66,.24,wall,X+dx,1.37,1.38);
+ b(.66,.10,.28,trim,X,1.04,1.40);b(.66,.10,.28,trim,X,1.70,1.40);b(.075,.60,.15,trim,X,1.37,1.43);
+ b(.21,h,.17,trim,a*1.69,h/2,1.43);}
+ b(1.5,h-1.94,.24,wall,0,(h+1.94)/2,1.38);b(1.56,.14,.24,trim,0,2.00,1.42);
+ for(const a of [-1,1])b(.12,1.94,.22,trim,a*.73,.97,1.40);
+ rebuildRoof(shell,x,y+h+.04,z,4.02,3.42,style.rise,i===1?0x99543d:0xa8694c);
+ if(i===0){b(1.45,.09,.64,0xa58b62,-.85,2.09,1.63);for(const a of [-1.40,-.28])shell.rod([x+a,y+1.73,z+1.51],[x+a,y+2.04,z+1.93],trim,.065,true);}
+ if(i===1){b(3.6,.15,.16,trim,0,h-.12,1.51);b(.19,1.0,.18,trim,-1.65,.5,-.8);}
+ if(i===2){b(3.60,.14,.18,0xc5b69a,0,h-.14,1.51);for(const a of [-1,1])b(.28,.13,.26,0xc5b69a,a*1.68,h-.26,1.53);}
+ shell.finish();rebuildGable(g,x,y+h+.04,z,3.55,3.0,style.rise,wall);
+ const kit=storageKit('Citizen home '+n.id,g);kit.b(.52,.10,1.16,trim,x-1.28,y+.74,z-.58);for(const a of [-.42,.42])kit.b(.11,.69,.13,trim,x-1.28,y+.345,z-.58+a);
+ if(i===0){kit.sack(x-1.28,y+.79,z-.8,.48,0xb7a07a);kit.jar(x-1.28,y+.79,z-.35,.38,0xb16c47);}
+ else if(i===1){kit.b(.42,.08,.48,0xa68256,x-1.28,y+.83,z-.78);kit.b(.30,.04,.07,0x9b9c91,x-1.28,y+.89,z-.35);kit.b(.08,.07,.20,trim,x-1.28,y+.89,z-.27);}
+ else{kit.jar(x-1.28,y+.79,z-.78,.42,0xb46d51);kit.mesh(propGeo.tube,0xd2b88c,x-1.28,y+.81,z-.31,.16,.045,.16);}
+ kit.finish();boxes.push([x-1.54,x-1.02,z-1.16,z]);
  const walls=[[x-1.8,x-1.56,z-1.5,z+1.5],[x+1.56,x+1.8,z-1.5,z+1.5],[x-1.8,x+1.8,z-1.5,z-1.26],[x-1.8,x-.75,z+1.26,z+1.5],[x+.75,x+1.8,z+1.26,z+1.5]];boxes.push(...walls);citizenHomeFloors.push({x,z,y});
  return {g,x,z,y,entry:[x,z+2.2],rest:[x,z+.4],walls,style:style.name,interior:kit.g};
 }
+
 function citizenClear(x,z){
  if(H(x,z)<-.55)return false;const pad=.38;
  return !boxes.some(b=>x>b[0]-pad&&x<b[1]+pad&&z>b[2]-pad&&z<b[3]+pad)&&!circles.some(b=>Math.hypot(x-b[0],z-b[1])<b[2]+pad);
@@ -1681,8 +1718,8 @@ else if(k==='kayu')kit.mesh(propGeo.tube,col,0,.055,0,.055,.42,.055,Math.PI/2);
 else kit.b(stack?.31:.13,.085,stack?.36:.16,col,0,.0425,0);
 kit.finish();const mesh=kit.g.children[0],inst=new THREE.InstancedMesh(mesh.geometry,mesh.material,n),m=new THREE.Matrix4();for(let i=0;i<n;i++){m.makeTranslation(x+(stack?0:(i-(n-1)/2)*.16),y+(stack?i*.10:0),z);inst.setMatrixAt(i,m);}inst.instanceMatrix.needsUpdate=true;inst.frustumCulled=false;inst.castShadow=false;inst.receiveShadow=true;inst.count=0;scene.add(inst);marketDisplays.push({k,mesh:inst,n,cap,read});}
 const ly=H(-52,61.5),my=H(-36,61.5),marketFittings=storageKit('Forum merchant fittings',scene);
-for(const [j,k] of ['benihG','benihS','umpan'].entries())marketDisplay(k,-52.78+j*.78,ly+.90,62.72,3,60,()=>economyStock(k,true).q);
-for(const [j,k] of ['gandum','sayur','ikanK'].entries())marketDisplay(k,-52.78+j*.78,ly+.90,62.27,3,80,()=>80-economyStock(k,false).q);
+for(const [j,k] of ['benihG','benihS','umpan'].entries())marketDisplay(k,-52.78+j*.78,ly+.86,62.72,3,60,()=>economyStock(k,true).q);
+for(const [j,k] of ['gandum','sayur','ikanK'].entries())marketDisplay(k,-52.78+j*.78,ly+.86,62.27,3,80,()=>80-economyStock(k,false).q);
 // Side shelves attach to the rear side walls, away from the counter and customer lane.
 for(const [side,items] of [[-1,['telur','susu','sup','garum']],[1,['ikanB','belut','kayu']]]){const X=-52+side*1.12;for(const Y of [.98,1.40]){marketFittings.b(.36,.075,.83,0x805b3d,X,ly+Y,61.42);for(const Z of [61.08,61.76])marketFittings.b(.075,.45,.075,0x604630,X,ly+Y-.21,Z);}for(const [i,k] of items.entries())marketDisplay(k,X,ly+(i<2?1.018:1.438),61.22+(i%2)*.40,2,80,()=>80-economyStock(k,false).q);}
 for(const [i,k] of marketMaterial.entries())marketDisplay(k,-36.94+i*.62,my+.85,62.65,4,materialMarket[k].max,()=>materialStock(k).q,true);
@@ -1769,7 +1806,7 @@ RCQA.worldInteractionTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,p
  test('Protected Forum and home approaches',()=>protectedWalkway(-44,75)&&protectedWalkway(-44,58.5)&&villagePeople.every(n=>protectedWalkway(...n.home.entry))&&worldFacilities.every(f=>!protectedWalkway(f.x,f.z,1.35))&&worldStations.every(f=>!protectedWalkway(f.x,f.z,.8)));
  test('Navigation avoids public furniture',()=>worldFacilities.every(f=>!npcNavClear(f.x,f.z)));
  test('Architecture Forum central pedestrian axis remains physically clear',()=>Array.from({length:43},(_,i)=>59+i*.5).every(z=>[-45,-44,-43].every(x=>npcNavClear(x,z))));
- test('Architecture distinct merchant structures preserve interaction anchors',()=>merchantArchitecture.lucius.style!==merchantArchitecture.marcus.style&&Object.values(merchantArchitecture).every(m=>m.g.children.length===1&&acts.some(a=>a.x===m.x&&a.z===m.z+2)));
+ test('Architecture distinct merchant structures preserve interaction anchors',()=>merchantArchitecture.lucius.style==='timber-taberna-v4'&&merchantArchitecture.marcus.style==='stone-officina-v4'&&Object.values(merchantArchitecture).every(m=>m.g.children.length===1&&acts.some(a=>a.x===m.x&&a.z===m.z+2)));
  test('Architecture three residence identities and clear entry',()=>new Set(villagePeople.map(n=>n.home.style)).size===3&&villagePeople.every(n=>n.home.interior.children.length===1&&citizenClear(...n.home.entry)&&citizenClear(...n.home.threshold)));
  test('Architecture residential yards respect protected routes and registered collision',()=>residenceYards.length===3&&residenceYards.every(y=>!protectedWalkway(y.x,y.z,1.4)&&worldSolids.includes(y.solid)&&acts.some(a=>a.x===y.x&&a.z===y.z)));
  test('Architecture cargo and lamps avoid blocking pedestrian corridors',()=>npcNavClear(forumLayout.loading.x,forumLayout.loading.z)&&forumLampSites.every(([x,z])=>!protectedWalkway(x,z,.5))&&forumLayout.batches.every(g=>g.children.length===1));

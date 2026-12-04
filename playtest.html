@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.48.7-vicus-road-polish QA)</title>
+<title>Roman Civitas — Day 3 (v0.48.8-gable-fix QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -135,14 +135,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvcontrols" aria-label="Kamera karakter"><div class="pvgroup"><button type="button" data-view="body" class="on">Badan</button><button type="button" data-view="face">Wajah</button><button type="button" data-view="outfit">Pakaian</button></div><div class="pvgroup"><button type="button" data-angle="0" class="on">Depan</button><button type="button" data-angle="90">Samping</button><button type="button" data-angle="180">Belakang</button><button id="pvspin" type="button" aria-pressed="false">Putar</button><button id="pvwalk" type="button" aria-pressed="false">Jalan</button></div><label class="pvzoom">Zoom <input id="pvzoom" type="range" min="0.85" max="1.55" step="0.05" value="1"></label></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.48.7-vicus-road-polish QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.48.8-gable-fix QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.48.7-vicus-road-polish QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.48.8-gable-fix QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -1265,7 +1265,18 @@ function estateRoof(k,x,y,z,w,d,rise,axis='x',lean=false){
  k.b(axis==='x'?along:.15,.18,axis==='x'?.15:along,estateColors.wood,x+(axis==='z'?sign*span/2:0),y-.015,z+(axis==='x'?sign*span/2:0));}
  if(!lean)k.b(axis==='x'?along+.07:.22,.18,axis==='x'?.22:along+.07,0x8f513a,x,y+rise+.035,z);
 }
-function estateGables(g,x,y,z,w,d,rise,axis,wall){if(axis==='x'){rebuildGable(g,x,y,z,w,d,rise,wall);return;}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute([-w/2,0,0,w/2,0,0,rise,0],3));q.computeVertexNormals();for(const k of [-1,1]){const m=new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:wall,side:THREE.DoubleSide}));m.position.set(x,y,z+k*d/2);g.add(m);}}
+const estateGableChecks=[];
+function estateGables(kit,x,y,z,w,d,rise,axis,wall,overhang){
+ const half=(axis==='x'?d:w)/2,roofHalf=half+overhang/2,eave=rise*(1-half/roofHalf);
+ const shape=new THREE.Shape();shape.moveTo(-half,-.055);shape.lineTo(half,-.055);shape.lineTo(half,eave);shape.lineTo(0,rise);shape.lineTo(-half,eave);shape.closePath();
+ const geo=new THREE.ExtrudeGeometry(shape,{depth:.23,bevelEnabled:false,steps:1});geo.translate(0,0,-.115);geo.computeBoundingBox();
+ const bounds=geo.boundingBox.clone();
+ for(const sign of [-1,1]){
+  const X=x+(axis==='x'?sign*(w/2-.115):0),Z=z+(axis==='z'?sign*(d/2-.115):0);
+  kit.mesh(geo,wall,X,y,Z,1,1,1,0,axis==='x'?-Math.PI/2:0,0);
+ }
+ estateGableChecks.push({half,roofHalf,eave,rise,bounds,axis,group:kit.g});geo.dispose();
+}
 function estatePost(k,x,z,y,h,stone=false){const c=estateColors;k.b(.32,.14,.32,c.stone,x,y+.07,z);k.b(stone?.24:.19,h-.22,stone?.24:.19,stone?c.wall:c.wood,x,y+(h+.05)/2,z);k.b(.32,.13,.32,stone?c.stone:c.beam,x,y+h-.065,z);}
 function estatePave(k,x,z,w,d,y,seed=0){const nx=Math.ceil(w/.88),nz=Math.ceil(d/.88),a=w/nx,b=d/nz;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)k.b(a-.023,.075,b-.023,[0xc6b89f,0xbbaa90,0xcdbda5][(i*7+j*3+seed)%3],x-w/2+a*(i+.5),y-.038,z-d/2+b*(j+.5));}
 function citizenHome(n,i){
@@ -1284,7 +1295,7 @@ function citizenHome(n,i){
  b(ww+.16,.10,.32,C.wood,X,y+1.04,F+.015);b(ww+.16,.12,.32,C.wood,X,y+1.76,F+.015);b(.065,.70,.16,C.wood,X,y+1.40,F+.02);b(sw,.20,.07,C.stone,X,y+.10,F+.02);coll(X,F-.115,sw,.23);}
  b(1.5,h-1.98,.23,wall,x,y+(h+1.98)/2,F-.115);b(1.68,.17,.30,C.wood,x,y+2.04,F+.015);
  for(const sign of [-1,1])b(.13,1.98,.27,C.wood,x+sign*.75,y+.99,F-.10);
- estateRoof(k,x,y+h,z,W+.48,D+.48,p.rise,p.axis);estateGables(g,x,y+h,z,W,D,p.rise,p.axis,wall);
+ estateRoof(k,x,y+h,z,W+.48,D+.48,p.rise,p.axis);estateGables(k,x,y+h,z,W,D,p.rise,p.axis,wall,.48);
  if(h>3.4){b(W+.08,.16,.09,C.beam,x,y+2.57,F+.02);for(const j of [-1,0,1]){const X=x+j*W*.25;b(.50,.57,.045,C.shadow,X,y+h-.68,F+.018);b(.66,.105,.17,C.wood,X,y+h-1.02,F+.05);b(.66,.10,.17,C.wood,X,y+h-.34,F+.05);b(.065,.57,.09,C.wood,X,y+h-.68,F+.055);}}
  const ph=Math.min(2.30,h-.18),porch=p.porch,stonePost=['gaius','livia','lucius','marcus'].includes(p.id);
  for(const sign of [-1,1]){const X=x+sign*(W/2-.26),Z=F+porch-.12;estatePost(k,X,Z,y,ph,stonePost);coll(X,Z,.32,.32);if(!stonePost)k.rod([X,y+ph-.48,Z],[X-sign*.56,y+ph-.05,Z],C.wood,.10,true);}
@@ -1298,7 +1309,7 @@ function citizenHome(n,i){
  for(const X of ww>6?[post,wx]:[post]){estatePost(k,X,wf-.13,y,wh,false);coll(X,wf-.13,.32,.32);}
  b(ww+.10,.20,.19,C.wood,wx,y+wh-.09,wf-.13);k.rod([post,y+wh-.55,wf-.13],[post-side*.60,y+wh-.05,wf-.13],C.wood,.11,true);
  const lean=['livia','dock','herder','cook'].includes(p.id),rise=p.id==='lucius'?.82:p.id==='titus'?.72:.53;
- estateRoof(k,wx,y+wh,wz,ww+.36,wd+.36,rise,'x',lean);if(!lean)estateGables(g,wx,y+wh,wz,ww,wd,rise,'x',wall);else b(ww,rise,.22,wall,wx,y+wh+rise/2,wb+.11);
+ estateRoof(k,wx,y+wh,wz,ww+.36,wd+.36,rise,'x',lean);if(!lean)estateGables(k,wx,y+wh,wz,ww,wd,rise,'x',wall,.36);else b(ww,rise,.22,wall,wx,y+wh+rise/2,wb+.11);
  if(p.id==='cook'||p.id==='titus'){b(.68,1.0,.68,C.stone,post-side*.55,y+wh+.44,wb+.65);b(.85,.15,.85,C.roof,post-side*.55,y+wh+.99,wb+.65);}
  estatePave(k,x,F+porch/2,W-.08,porch,y-.035,i);estatePave(k,wx,wf+.48,ww-.08,.96,y-.035,i+1);
  const gate=[x,f],walk=f-F-porch;for(let j=0;j<Math.ceil(walk/.64);j++){const Z=F+porch+.30+j*.64;if(Z<f-.1)b(1.48,.065,.59,C.stone,x+Math.sin(j*.6)*.10,H(x,Z)+.035,Z);}
@@ -2010,6 +2021,7 @@ RCQA.worldInteractionTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,p
  test('Protected Forum and home approaches',()=>protectedWalkway(-44,75)&&protectedWalkway(-44,58.5)&&villagePeople.every(n=>protectedWalkway(...n.home.entry))&&worldFacilities.every(f=>!protectedWalkway(f.x,f.z,1.35))&&worldStations.every(f=>!protectedWalkway(f.x,f.z,.8)));
  test('Navigation avoids public furniture',()=>worldFacilities.every(f=>!npcNavClear(f.x,f.z)));
  test('Rebuild V4 structural batches finite and merchant signs aligned',()=>Object.values(merchantArchitecture).every(m=>m.g.children.length===1&&m.g.children[0].geometry.attributes.position.array.every(Number.isFinite))&&marketSigns.every(m=>m.position.z>62.9&&m.position.z<63.3));
+ test('Estate gable solids overlap roof planes and wall tops',()=>estateGableChecks.length===12&&estateGableChecks.every(q=>q.group.children.length===1&&q.bounds.min.y<-.05&&Math.abs(q.bounds.max.y-q.rise)<.0001&&Math.abs(q.bounds.max.z-q.bounds.min.z-.23)<.0001&&Math.abs(q.bounds.max.x-q.half)<.0001&&q.eave>0&&Array.from({length:21},(_,i)=>{const u=q.half*i/20,top=q.rise+(q.eave-q.rise)*u/q.half,roof=q.rise*(1-u/q.roofHalf);return Math.abs(top-roof)<.0001;}).every(Boolean)));
  test('V7 profession-specific residential shells',()=>villagePeople.every(n=>n.home.style.endsWith('-v7')&&n.home.g.children.some(g=>g.name==='V7 architecture '+n.id)&&n.home.g.children.every(g=>!g.isInstancedMesh)));
  test('Architecture Forum central pedestrian axis remains physically clear',()=>Array.from({length:43},(_,i)=>59+i*.5).every(z=>[-45,-44,-43].every(x=>npcNavClear(x,z))));
  test('Architecture distinct merchant structures preserve interaction anchors',()=>merchantArchitecture.lucius.style==='timber-taberna-v4'&&merchantArchitecture.marcus.style==='stone-officina-v4'&&Object.values(merchantArchitecture).every(m=>m.g.children.length===1&&acts.some(a=>a.x===m.x&&a.z===m.z+2)));

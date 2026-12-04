@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.48.4-heritage-compounds QA)</title>
+<title>Roman Civitas — Day 3 (v0.48.5-estate-rebuild QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -135,14 +135,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvcontrols" aria-label="Kamera karakter"><div class="pvgroup"><button type="button" data-view="body" class="on">Badan</button><button type="button" data-view="face">Wajah</button><button type="button" data-view="outfit">Pakaian</button></div><div class="pvgroup"><button type="button" data-angle="0" class="on">Depan</button><button type="button" data-angle="90">Samping</button><button type="button" data-angle="180">Belakang</button><button id="pvspin" type="button" aria-pressed="false">Putar</button><button id="pvwalk" type="button" aria-pressed="false">Jalan</button></div><label class="pvzoom">Zoom <input id="pvzoom" type="range" min="0.85" max="1.55" step="0.05" value="1"></label></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.48.4-heritage-compounds QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.48.5-estate-rebuild QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.48.4-heritage-compounds QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.48.5-estate-rebuild QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -1227,86 +1227,76 @@ function citizenTalk(n){modal(n.name+' · '+n.role,'<p>Salve, warga! '+n.tip+'</
 /* Residential District V6: replace independent residence placement with a connected cadastral grid. */
 const residenceBlocks=[],districtRoads=[ [[-44,91],[-44,103],[-43,113],[-45,122],[-44,134],[-43,145],[-44,159]], [[-70,111],[-60,111],[-53,110.5],[-44,111],[-34,111.5],[-23,111],[-17,111]], [[-70,127],[-61,126.5],[-53,127],[-44,127],[-34,126.5],[-24,127],[-17,127]], [[-70,143],[-61,143],[-53,142.5],[-44,143],[-34,143.5],[-24,143],[-17,143]], [[-70,159],[-56,158.5],[-44,159],[-30,158.5],[-17,159]] ];
 function districtDistance(x,z){let d=Infinity;for(const pts of districtRoads)for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i],X=c-a,Z=e-b,t=Math.max(0,Math.min(1,((x-a)*X+(z-b)*Z)/(X*X+Z*Z)));d=Math.min(d,Math.hypot(x-a-X*t,z-b-Z*t));}return d;}
+
+/* V7 estate architecture: eight bespoke plans, replacing previous residence builders. */
 const districtLots=[
- {id:'gaius',name:'Gaius',role:'Petani',slot:0,w:5.7,d:4.6,h:2.35,rise:.58,side:-1,style:'rustic-farm-v6'},
- {id:'titus',name:'Titus',role:'Pengrajin',slot:1,w:4.5,d:5.6,h:3.72,rise:.96,side:1,style:'timber-officina-v6'},
- {id:'livia',name:'Livia',role:'Warga',slot:2,w:6.2,d:4.1,h:2.55,rise:.66,side:-1,style:'courtyard-domus-v6'},
- {id:'lucius',name:'Lucius',role:'Pedagang pangan',slot:3,w:6.0,d:4.5,h:3.65,rise:.75,side:1,style:'taberna-domus-v6'},
- {id:'marcus',name:'Marcus',role:'Pedagang material',slot:4,w:5.4,d:4.8,h:2.6,rise:.48,side:-1,style:'stone-warehouse-v6'},
- {id:'dock',name:'Petugas dermaga',role:'Nelayan',slot:5,w:4.8,d:3.7,h:2.2,rise:.42,side:1,style:'fisher-casa-v6'},
- {id:'herder',name:'Kavling peternak',role:'Peternak',slot:6,w:4.9,d:4.2,h:2.35,rise:.70,side:-1,style:'pastoral-casa-v6',future:true},
- {id:'cook',name:'Kavling juru masak',role:'Juru masak',slot:7,w:5.1,d:4.8,h:2.65,rise:.78,side:1,style:'culina-domus-v6',future:true}
+ {id:'gaius',name:'Gaius',role:'Petani',slot:0,w:7.0,d:5.3,h:2.8,rise:.98,side:-1,style:'villa-rustica-v7',wingW:6.4,wingD:3.3,wingH:2.15,axis:'x',porch:1.65},
+ {id:'titus',name:'Titus',role:'Pengrajin',slot:1,w:5.6,d:5.9,h:3.85,rise:1.12,side:1,style:'officina-fabri-v7',wingW:7.2,wingD:4.55,wingH:2.72,axis:'z',porch:1.65},
+ {id:'livia',name:'Livia',role:'Warga',slot:2,w:6.8,d:5.0,h:2.65,rise:.96,side:-1,style:'domus-peristyle-v7',wingW:6.4,wingD:2.9,wingH:2.20,axis:'x',porch:1.55},
+ {id:'lucius',name:'Lucius',role:'Pedagang pangan',slot:3,w:6.6,d:5.7,h:4.15,rise:1.04,side:1,style:'domus-taberna-v7',wingW:7.4,wingD:4.25,wingH:2.55,axis:'x',porch:1.40},
+ {id:'marcus',name:'Marcus',role:'Pedagang material',slot:4,w:6.0,d:5.1,h:3.25,rise:.80,side:-1,style:'horreum-materia-v7',wingW:7.7,wingD:4.7,wingH:2.8,axis:'z',porch:1.15},
+ {id:'dock',name:'Petugas dermaga',role:'Nelayan',slot:5,w:5.6,d:4.6,h:2.55,rise:.73,side:1,style:'casa-piscatoris-v7',wingW:6.0,wingD:3.1,wingH:2.05,axis:'x',porch:1.2},
+ {id:'herder',name:'Kavling peternak',role:'Peternak',slot:6,w:6.2,d:4.7,h:2.65,rise:.86,side:-1,style:'stabulum-rusticum-v7',wingW:7.4,wingD:4.5,wingH:2.15,axis:'x',porch:1.2,future:true},
+ {id:'cook',name:'Kavling juru masak',role:'Juru masak',slot:7,w:5.8,d:5.1,h:3.05,rise:.92,side:1,style:'culina-hospitium-v7',wingW:6.8,wingD:3.9,wingH:2.6,axis:'z',porch:1.4,future:true}
 ];
 function residenceTerrain(x,z,w,d){let hi=-Infinity,lo=Infinity;for(let a=-w/2;a<=w/2+.001;a+=w/Math.ceil(w/.45))for(let b=-d/2;b<=d/2+.001;b+=d/Math.ceil(d/.45)){const y=H(x+a,z+b);hi=Math.max(hi,y);lo=Math.min(lo,y);}return {hi,lo};}
 function districtLotBounds(p){const row=Math.floor(p.slot/2),z=96+row*16,offset=[0,.7,-.7,.3,.6,-.5,-.5,.8][p.slot],shift=[.5,-.5,0,.5,-.5,0,.5,-.5][p.slot];return p.slot%2?[-40+shift,-17+shift,z+offset,z+12.7+offset]:[-71+shift,-48+shift,z+offset,z+12.7+offset];}
-
-function districtSurface(kit,x,z,w,d,col=0xc6b89f,y=H(x,z)+.035){kit.b(w,.075,d,col,x,y-.0375,z);return y;}
-function districtSign(parent,x,z,label){const cv=document.createElement('canvas');cv.width=256;cv.height=64;const c=cv.getContext('2d');c.fillStyle='#614936';c.fillRect(0,0,256,64);c.fillStyle='#e4d5b3';c.font='bold 22px Georgia';c.textAlign='center';c.fillText(label,128,40);const m=new THREE.Mesh(new THREE.PlaneGeometry(2.65,.62),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.position.set(x,H(x,z)+1.26,z);parent.add(m);}
-function districtRoof(kit,x,y,z,w,d,rise,axis='x'){
- const along=axis==='x'?w:d,span=axis==='x'?d:w,half=span/2,ang=Math.atan2(rise,half),len=Math.hypot(half,rise),N=Math.ceil(along/.36),step=along/N;
- for(const sign of [-1,1]){
-  const X=x+(axis==='z'?sign*half/2:0),Z=z+(axis==='x'?sign*half/2:0),rx=axis==='x'?sign*ang:0,rz=axis==='z'?-sign*ang:0;
-  kit.mesh(propGeo.cube,0xa65b43,X,y+rise/2,Z,axis==='x'?along:len,.13,axis==='x'?len:along,rx,0,rz);
-  for(let j=0;j<N;j++){const a=-along/2+step*(j+.5);kit.mesh(propGeo.cube,[0xb76c50,0xa96147,0xb1684e][j%3],X+(axis==='x'?a:0),y+rise/2+.075,Z+(axis==='z'?a:0),axis==='x'?.045:len,.065,axis==='x'?len:.045,rx,0,rz);}
-  kit.b(axis==='x'?along:.14,.17,axis==='x'?.14:along,0x614936,x+(axis==='z'?sign*half:0),y-.01,z+(axis==='x'?sign*half:0));
- }
- kit.b(axis==='x'?along+.04:.20,.15,axis==='x'?.20:along+.04,0x864e38,x,y+rise+.035,z);
+function districtSign(parent,x,z,label){const cv=document.createElement('canvas');cv.width=256;cv.height=64;const c=cv.getContext('2d');c.fillStyle='#614936';c.fillRect(0,0,256,64);c.fillStyle='#e4d5b3';c.font='bold 22px Georgia';c.textAlign='center';c.fillText(label,128,40);const m=new THREE.Mesh(new THREE.PlaneGeometry(1.85,.43),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.position.set(x,H(x,z)+1.08,z);parent.add(m);}
+const estateColors={wall:0xd8c6a7,stone:0xc6b89f,wood:0x614936,beam:0x896449,roof:0xa65b43,shadow:0x514237};
+function estateRoof(k,x,y,z,w,d,rise,axis='x',lean=false){
+ const along=axis==='x'?w:d,span=axis==='x'?d:w,run=lean?span:span/2,ang=Math.atan2(rise,run),len=Math.hypot(run,rise);
+ for(const sign of lean?[1]:[-1,1]){
+ const X=x+(axis==='z'&&!lean?sign*run/2:0),Z=z+(axis==='x'&&!lean?sign*run/2:0),rx=axis==='x'?sign*ang:0,rz=axis==='z'?-sign*ang:0;
+ k.mesh(propGeo.cube,estateColors.roof,X,y+rise/2,Z,axis==='x'?along:len,.15,axis==='x'?len:along,rx,0,rz);
+ const N=Math.ceil(along/.40);for(let i=0;i<N;i++){const a=-along/2+along*(i+.5)/N;k.mesh(propGeo.cube,i%3===0?0xb77559:0xb26a50,X+(axis==='x'?a:0),y+rise/2+.09,Z+(axis==='z'?a:0),axis==='x'?.055:len,.055,axis==='x'?len:.055,rx,0,rz);}
+ k.b(axis==='x'?along:.15,.18,axis==='x'?.15:along,estateColors.wood,x+(axis==='z'?sign*span/2:0),y-.015,z+(axis==='x'?sign*span/2:0));}
+ if(!lean)k.b(axis==='x'?along+.07:.22,.18,axis==='x'?.22:along+.07,0x8f513a,x,y+rise+.035,z);
 }
-function districtLeanRoof(kit,x,y,z,w,d,rise=.32,color=0xa65b43){
- const ang=Math.atan2(rise,d),len=Math.hypot(d,rise);kit.mesh(propGeo.cube,color,x,y+rise/2,z,w,.13,len,ang);
- const N=Math.ceil(w/.38);for(let j=0;j<N;j++)kit.mesh(propGeo.cube,j%3===0?0xb76b50:0xb16a4d,x-w/2+w*(j+.5)/N,y+rise/2+.074,z,.045,.065,len,ang);
- kit.b(w,.16,.13,0x614936,x,y,z+d/2);
-}
-
-function districtGables(g,x,y,z,w,d,rise,axis,wall){if(axis==='x'){rebuildGable(g,x,y,z,w,d,rise,wall);return;}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute([-w/2,0,0,w/2,0,0,0,rise,0],3));q.computeVertexNormals();for(const k of [-1,1]){const m=new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:wall,side:THREE.DoubleSide}));m.position.set(x,y,z+k*d/2);g.add(m);}}
+function estateGables(g,x,y,z,w,d,rise,axis,wall){if(axis==='x'){rebuildGable(g,x,y,z,w,d,rise,wall);return;}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute([-w/2,0,0,w/2,0,0,rise,0],3));q.computeVertexNormals();for(const k of [-1,1]){const m=new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:wall,side:THREE.DoubleSide}));m.position.set(x,y,z+k*d/2);g.add(m);}}
+function estatePost(k,x,z,y,h,stone=false){const c=estateColors;k.b(.32,.14,.32,c.stone,x,y+.07,z);k.b(stone?.24:.19,h-.22,stone?.24:.19,stone?c.wall:c.wood,x,y+(h+.05)/2,z);k.b(.32,.13,.32,stone?c.stone:c.beam,x,y+h-.065,z);}
+function estatePave(k,x,z,w,d,y,seed=0){const nx=Math.ceil(w/.88),nz=Math.ceil(d/.88),a=w/nx,b=d/nz;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)k.b(a-.023,.075,b-.023,[0xc6b89f,0xbbaa90,0xcdbda5][(i*7+j*3+seed)%3],x-w/2+a*(i+.5),y-.038,z-d/2+b*(j+.5));}
 function citizenHome(n,i){
- const p=districtLots[i],bounds=districtLotBounds(p),[a,c,e,f]=bounds,x=(a+c)/2+p.side*(5.7+[.6,-.5,-.6,.25,.5,-.3,.1,-.55][i]),z=e+p.d/2+1.15+[.35,.1,.55,.45,.15,.75,.25,.6][i],g=new THREE.Group(),boxStart=boxes.length,floorStart=citizenHomeFloors.length;g.name='District · '+p.name;scene.add(g);
- const W=p.w,D=p.d,B=z-D/2,F=z+D/2,L=x-W/2,R=x+W/2,h=p.h,y=H(x,z)+.12,doorZ=F-.12,wall=p.id==='marcus'?0xc6b89f:p.id==='livia'||p.id==='lucius'?0xe1d1b2:0xd2bd94,wood=0x614936;
- const shell=storageKit('Residence structure '+p.id,g),b=shell.b;const axis=['titus','dock','cook'].includes(p.id)?'z':'x';
- b(W,.17,D,0xb4a48b,x,y-.085,z);for(const X of [L+.09,R-.09]){b(.18,h,.18,wood,X,y+h/2,F+.015);b(.18,h,.18,wood,X,y+h/2,B-.015);}for(const k of [-1,1])b((W-1.5)/2,.22,.08,0xb6a68e,x+k*(W+1.5)/4,y+.11,F+.015);b(.08,.22,D,0xb6a68e,L-.015,y+.11,z);b(.08,.22,D,0xb6a68e,R+.015,y+.11,z);b(W,h,.24,wall,x,y+h/2,B+.12);
- for(const X of [L+.12,R-.12])b(.24,h,D-.24,wall,X,y+h/2,z+.12);
- const sw=(W-1.5)/2;for(const k of [-1,1]){const X=x+k*(.75+sw/2),ww=p.id==='marcus'?.48:p.id==='dock'?.54:.78;b(sw,1.03,.24,wall,X,y+.515,doorZ);b(sw,h-1.68,.24,wall,X,y+(h+1.68)/2,doorZ);for(const t of [-1,1])b((sw-ww)/2,.65,.24,wall,X+t*(sw+ww)/4,y+1.355,doorZ);b(ww+.12,.10,.30,wood,X,y+1.03,doorZ+.04);b(ww+.12,.10,.30,wood,X,y+1.68,doorZ+.04);b(.07,.64,.17,wood,X,y+1.355,doorZ+.07);}
- b(1.5,h-1.94,.24,wall,x,y+(h+1.94)/2,doorZ);b(1.56,.12,.26,wood,x,y+2,doorZ+.04);for(const k of [-1,1])b(.12,1.94,.24,wood,x+k*.73,y+.97,doorZ+.02);
- districtRoof(shell,x,y+h,z,W+.38,D+.38,p.rise,axis);
- // Structural identities: verandah, tall gable, colonnade, loft, stone buttresses, utility lean-to.
- const porch=p.id==='gaius'?1.65:p.id==='livia'||p.id==='lucius'?1.55:p.id==='titus'?1.45:p.id==='herder'?1.10:.55;
- if(['gaius','livia','lucius','herder','titus'].includes(p.id)){const ph=p.id==='gaius'?1.96:2.10;for(const k of [-1,1]){const X=x+k*(W/2-.25),Z=F+porch-.14;b(p.id==='livia'?.30:.18,ph,.20,p.id==='livia'?0xc6b89f:wood,X,y+ph/2,Z);boxes.push([X-.15,X+.15,Z-.12,Z+.12]);}districtLeanRoof(shell,x,y+ph+.08,F+porch/2,W+.30,porch+.24,.28);for(const k of [-1,1]){const X=x+k*(W/2-.25),Z=F+porch-.14;shell.rod([X,y+ph-.42,Z],[X-k*.48,y+ph,Z],wood,.09,true);}b(W+.12,.14,.16,wood,x,y+ph-.01,F+porch-.14);}
- if(p.id==='titus'||p.id==='lucius'){for(const k of [-1,0,1]){const X=x+k*W*.25;b(.47,.55,.055,0x574434,X,y+h-.64,F+.025);b(.60,.09,.15,wood,X,y+h-.97,F+.06);b(.60,.09,.15,wood,X,y+h-.31,F+.06);b(.055,.55,.11,wood,X,y+h-.64,F+.07);}b(W,.14,.15,wood,x,y+2.58,F+.03);}
- if(p.id==='marcus'){for(const k of [-1,1])b(.40,2.22,.34,0xb3a38a,x+k*(W/2-.15),y+1.11,F+.06);}
- if(p.id==='dock'){districtLeanRoof(shell,x,y+1.96,F+.42,W*.7,.94,.22);}
- if(p.id==='cook'){b(.65,1.10,.65,0xb4a48b,x+W/2-.63,y+h+.40,z-.6);b(.79,.13,.79,0xa65b43,x+W/2-.63,y+h+.96,z-.6);}
- // Recompose the dwelling as a main volume and an attached, independently roofed service wing.
- const side=-p.side,ww=({gaius:3.1,titus:3.5,livia:3.2,lucius:3.5,marcus:3.0,dock:2.5,herder:2.7,cook:3.3})[p.id],wd=Math.min(D-.35,({gaius:3.4,titus:4.0,livia:3.5,lucius:3.8,marcus:3.6,dock:2.9,herder:3.3,cook:3.7})[p.id]);
- const edge=x+side*W/2,wx=edge+side*(ww/2+.025),wz=B+wd/2+.12,wb=wz-wd/2,wf=wz+wd/2,outer=edge+side*(ww+.025),wh=p.id==='dock'?1.94:p.id==='titus'?2.38:2.20,roofRise=p.id==='lucius'?.64:p.id==='gaius'?.52:.42;
- const wl=wx-ww/2,wr=wx+ww/2,wingBounds=[wl,wr,wb,wf];
- const addCol=(X,Z,W,D)=>boxes.push([X-W/2,X+W/2,Z-D/2,Z+D/2]);
- b(ww,.17,wd,0xb4a48b,wx,y-.085,wz);
- b(ww,wh,.18,wall,wx,y+wh/2,wb+.09);addCol(wx,wb+.09,ww,.18);
- const enclosed=['lucius','marcus','livia','cook'].includes(p.id);
- if(enclosed){b(.18,wh,wd-.16,wall,outer-side*.09,y+wh/2,wz);addCol(outer-side*.09,wz,.18,wd-.16);}
- else{b(.18,wh,Math.min(1.12,wd*.45),wall,outer-side*.09,y+wh/2,wb+.56);addCol(outer-side*.09,wb+.56,.18,Math.min(1.12,wd*.45));}
- const postX=outer-side*.12,postZ=wf-.12;b(.22,wh,.22,wood,postX,y+wh/2,postZ);addCol(postX,postZ,.22,.22);b(ww,.19,.19,wood,wx,y+wh-.09,wf-.10);
- shell.rod([postX,y+wh-.52,postZ],[postX-side*.50,y+wh-.08,postZ],wood,.105,true);
- if(['titus','gaius','lucius'].includes(p.id)){districtRoof(shell,wx,y+wh,wz,ww+.28,wd+.30,roofRise,'x');districtGables(g,wx,y+wh,wz,ww,wd,roofRise,'x',wall);}
- else districtLeanRoof(shell,wx,y+wh-.04,wz,ww+.28,wd+.30,.40);
- // Recessed shelf against the back wall; front of the annex stays accessible.
- const shelfZ=wb+.40,shelfW=ww-.46;for(const X of [wx-shelfW/2+.08,wx+shelfW/2-.08])b(.11,1.70,.48,wood,X,y+.85,shelfZ);
- for(const Y of [.40,.96,1.52])b(shelfW,.075,.50,0x9b7953,wx,y+Y,shelfZ);
- addCol(wx,shelfZ,shelfW,.50);
- if(p.id==='titus'||p.id==='marcus'){for(let j=0;j<3;j++)b(shelfW*.70,.09,.29,j===1?0xc6b89f:0xb18c5b,wx,y+.47+j*.10,shelfZ);for(let j=0;j<3;j++)shell.rod([wx-.55+j*.50,y+1.72,wb+.20],[wx-.55+j*.50,y+1.20,wb+.20],0x79573b,.055,true);}
- else if(p.id==='gaius'||p.id==='herder'){for(const k of [-1,1])shell.sack(wx+k*.53,y+.44,shelfZ,.42,0xc3aa82);for(let j=0;j<3;j++)shell.mesh(propGeo.tube,0xd1ae63,wx-.55+j*.55,y+1.24,shelfZ,.10,.45,.10);}
- else{for(const k of [-1,0,1])shell.jar(wx+k*.49,y+.44,shelfZ,.47,0xa65b43);for(const k of [-1,1])shell.jar(wx+k*.51,y+1.00,shelfZ,.39,0xb37b51);}
- // Raised limestone threshold and simple planted corner, not an enclosed boundary.
- b(ww-.10,.095,.62,0xc6b89f,wx,y-.045,wf+.25);citizenHomeFloors.push({x:wx,z:wz,y,l:wl,r:wr,b:wb,f:wf});
- shell.finish();districtGables(g,x,y+h,z,W,D,p.rise,axis,wall);
- const interior=storageKit('Citizen home '+p.id,g);interior.b(.62,.12,1.35,wood,L+.52,y+.74,z-.50);for(const k of [-.48,.48])interior.b(.12,.68,.14,wood,L+.52,y+.34,z-.50+k);interior.jar(L+.52,y+.80,z-.65,.42,0xa65b43);interior.finish();
- boxes.push([L+.21,L+.83,z-1.17,z+.17]);const walls=[[L,L+.24,B,F],[R-.24,R,B,F],[L,R,B,B+.24],[L,x-.75,F-.24,F],[x+.75,R,F-.24,F]];boxes.push(...walls);
- citizenHomeFloors.push({x,z,y,l:L,r:R,b:B,f:F});const fence=[],k=storageKit('District boundaries '+p.id,g);
- // Open property: no perimeter mesh, posts or invisible boundary collision.
- for(let j=0;j<Math.ceil((f-F)/.56);j++){const zz=F+.28+j*.56;if(zz>f)break;const xx=x+Math.sin(j*.53)*.12;k.b(1.45,.055,.51, j%3===0?0xc6b89f:0xb9a78d,xx,H(xx,zz)+.032,zz);}districtSurface(k,x,F+porch/2,W-.08,porch,0xc6b89f,y-.035);citizenHomeFloors.push({x,z,y:y-.035,l:L+.04,r:R-.04,b:F,f:F+porch});
- const signX=x+p.side*2.25;k.b(.13,1.6,.13,wood,signX,H(signX,f)+.8,f-.28);k.finish();districtSign(g,signX,f-.24,'A0'+(p.slot+1)+' · '+p.name);boxes.push(...fence);
- const X=(a+c)/2-p.side*5.45,Z=e+5.9,zone={x:X,z:Z,w:8.4,d:9.2};const lot={id:p.id,bounds,g,fences:fence,zone,gate:[x,f],plan:p,porchEnd:F+porch,front:1,homeBoxes:boxes.slice(boxStart),homeFloors:citizenHomeFloors.slice(floorStart),wingBounds};residenceBlocks.push(lot);
- const entry=[x,F+.82],rest=[x+.46,F-.74],threshold=[x,F-.73];return {g,x,z,y,entry,rest,threshold,walls,style:p.style,interior:interior.g,lot,L,R,B,F};
+ const p=districtLots[i],bounds=districtLotBounds(p),[a,c,e,f]=bounds,mid=(a+c)/2,side=-p.side;
+ const x=mid+p.side*(5.65+[.10,-.20,.25,-.15,.35,-.30,.10,-.05][i]),z=e+p.d/2+1.15+[.25,.05,.35,.12,.10,.60,.30,.35][i],g=new THREE.Group(),boxStart=boxes.length,floorStart=citizenHomeFloors.length;
+ g.name='V7 · '+p.style;scene.add(g);
+ const W=p.w,D=p.d,L=x-W/2,R=x+W/2,B=z-D/2,F=z+D/2,h=p.h,y=H(x,z)+.16,C=estateColors,wall=p.id==='marcus'?0xc6b89f:p.id==='livia'||p.id==='lucius'?0xe4d4b7:C.wall;
+ const k=storageKit('V7 architecture '+p.id,g),b=k.b,coll=(X,Z,W,D)=>boxes.push([X-W/2,X+W/2,Z-D/2,Z+D/2]);
+ b(W+.10,.22,D+.10,C.stone,x,y-.11,z);b(W,h,.23,wall,x,y+h/2,B+.115);coll(x,B+.115,W,.23);
+ for(const sign of [-1,1]){
+ const X=x+sign*(W/2-.115);b(.23,h,D,wall,X,y+h/2,z);coll(X,z,.23,D);
+ for(const Z of [z-.85,z+.85]){b(.032,.55,.48,0x66543c,X+sign*.125,y+1.36,Z);b(.075,.095,.66,C.wood,X+sign*.14,y+1.02,Z);b(.075,.095,.66,C.wood,X+sign*.14,y+1.70,Z);b(.065,.55,.055,C.wood,X+sign*.15,y+1.36,Z);}
+ for(const Z of [B+.12,F-.12])b(.18,h,.18,p.id==='marcus'?C.stone:C.wood,X,y+h/2,Z);}
+ const sw=(W-1.5)/2;for(const sign of [-1,1]){const X=x+sign*(.75+sw/2),ww=p.id==='marcus'?.54:.83;
+ b(sw,1.04,.23,wall,X,y+.52,F-.115);b(sw,h-1.76,.23,wall,X,y+(h+1.76)/2,F-.115);for(const t of [-1,1])b((sw-ww)/2,.72,.23,wall,X+t*(sw+ww)/4,y+1.40,F-.115);
+ b(ww+.16,.10,.32,C.wood,X,y+1.04,F+.015);b(ww+.16,.12,.32,C.wood,X,y+1.76,F+.015);b(.065,.70,.16,C.wood,X,y+1.40,F+.02);b(sw,.20,.07,C.stone,X,y+.10,F+.02);coll(X,F-.115,sw,.23);}
+ b(1.5,h-1.98,.23,wall,x,y+(h+1.98)/2,F-.115);b(1.68,.17,.30,C.wood,x,y+2.04,F+.015);
+ for(const sign of [-1,1])b(.13,1.98,.27,C.wood,x+sign*.75,y+.99,F-.10);
+ estateRoof(k,x,y+h,z,W+.48,D+.48,p.rise,p.axis);estateGables(g,x,y+h,z,W,D,p.rise,p.axis,wall);
+ if(h>3.4){b(W+.08,.16,.09,C.beam,x,y+2.57,F+.02);for(const j of [-1,0,1]){const X=x+j*W*.25;b(.50,.57,.045,C.shadow,X,y+h-.68,F+.018);b(.66,.105,.17,C.wood,X,y+h-1.02,F+.05);b(.66,.10,.17,C.wood,X,y+h-.34,F+.05);b(.065,.57,.09,C.wood,X,y+h-.68,F+.055);}}
+ const ph=Math.min(2.30,h-.18),porch=p.porch,stonePost=['gaius','livia','lucius','marcus'].includes(p.id);
+ for(const sign of [-1,1]){const X=x+sign*(W/2-.26),Z=F+porch-.12;estatePost(k,X,Z,y,ph,stonePost);coll(X,Z,.32,.32);if(!stonePost)k.rod([X,y+ph-.48,Z],[X-sign*.56,y+ph-.05,Z],C.wood,.10,true);}
+ b(W+.12,.18,.19,C.wood,x,y+ph-.07,F+porch-.12);estateRoof(k,x,y+ph+.02,F+porch/2,W+.36,porch+.28,.34,'x',true);
+ // Connected work wing shares the main masonry wall and is roofed as its own mass.
+ const ww=p.wingW,wd=p.wingD,edge=x+side*W/2,wx=edge+side*(ww/2+.025),wz=B+wd/2+[.08,.25,.15,.08,.17,.22,.18,.13][i],wl=wx-ww/2,wr=wx+ww/2,wb=wz-wd/2,wf=wz+wd/2,wh=p.wingH;
+ const wingBounds=[wl,wr,wb,wf],outer=wx+side*ww/2,post=outer-side*.18;
+ b(ww+.08,.22,wd+.08,C.stone,wx,y-.11,wz);b(ww,wh,.22,wall,wx,y+wh/2,wb+.11);coll(wx,wb+.11,ww,.22);
+ const closed=['lucius','marcus','cook','livia'].includes(p.id),outerD=closed?wd:wd*.66,outerZ=closed?wz:wb+wd*.33;
+ b(.22,wh,outerD,wall,outer-side*.11,y+wh/2,outerZ);coll(outer-side*.11,outerZ,.22,outerD);
+ for(const X of ww>6?[post,wx]:[post]){estatePost(k,X,wf-.13,y,wh,false);coll(X,wf-.13,.32,.32);}
+ b(ww+.10,.20,.19,C.wood,wx,y+wh-.09,wf-.13);k.rod([post,y+wh-.55,wf-.13],[post-side*.60,y+wh-.05,wf-.13],C.wood,.11,true);
+ const lean=['livia','dock','herder','cook'].includes(p.id),rise=p.id==='lucius'?.82:p.id==='titus'?.72:.53;
+ estateRoof(k,wx,y+wh,wz,ww+.36,wd+.36,rise,'x',lean);if(!lean)estateGables(g,wx,y+wh,wz,ww,wd,rise,'x',wall);else b(ww,rise,.22,wall,wx,y+wh+rise/2,wb+.11);
+ if(p.id==='cook'||p.id==='titus'){b(.68,1.0,.68,C.stone,post-side*.55,y+wh+.44,wb+.65);b(.85,.15,.85,C.roof,post-side*.55,y+wh+.99,wb+.65);}
+ estatePave(k,x,F+porch/2,W-.08,porch,y-.035,i);estatePave(k,wx,wf+.48,ww-.08,.96,y-.035,i+1);
+ const gate=[x,f],walk=f-F-porch;for(let j=0;j<Math.ceil(walk/.64);j++){const Z=F+porch+.30+j*.64;if(Z<f-.1)b(1.48,.065,.59,C.stone,x+Math.sin(j*.6)*.10,H(x,Z)+.035,Z);}
+ b(1.74,.085,.48,C.stone,x,y-.13,F+porch+.23);
+ const PX=x+p.side*(W/2-.64),PZ=F+porch+.58;b(1.18,.19,.62,C.stone,PX,H(PX,PZ)+.095,PZ);coll(PX,PZ,1.18,.62);for(let j=0;j<3;j++)k.mesh(propGeo.round,[0x596d42,0x87945e,0x70834f][j],PX+(j-1)*.32,H(PX,PZ)+.29,PZ,.26,.21,.24);
+ k.finish();
+ const interior=storageKit('V7 fitted interior '+p.id,g);interior.b(.61,.11,1.32,C.wood,L+.50,y+.74,z-.50);for(const t of [-.47,.47])interior.b(.12,.68,.13,C.wood,L+.50,y+.34,z-.50+t);interior.jar(L+.50,y+.80,z-.65,.42,C.roof);interior.finish();coll(L+.50,z-.50,.61,1.32);
+ const walls=boxes.slice(boxStart);citizenHomeFloors.push({x,z,y,l:L,r:R,b:B,f:F},{x,z,y:y-.035,l:L+.04,r:R-.04,b:F,f:F+porch},{x:wx,z:wz,y,l:wl,r:wr,b:wb,f:wf});
+ const zone={x:wx,z:(wf+f)/2,w:ww,d:f-wf},lot={id:p.id,bounds,g,fences:[],zone,gate,plan:p,front:1,porchEnd:F+porch,homeBoxes:boxes.slice(boxStart),homeFloors:citizenHomeFloors.slice(floorStart),wingBounds,wing:{x:wx,z:wz,w:ww,d:wd,b:wb,f:wf,y}};
+ residenceBlocks.push(lot);districtSign(g,x+p.side*(W/2-.42),F+.28,'A0'+(p.slot+1)+' · '+p.name);
+ return {g,x,z,y,entry:[x,F+.82],rest:[x+.46,F-.74],threshold:[x,F-.73],walls,style:p.style,interior:interior.g,lot,L,R,B,F};
 }
 
 function citizenClear(x,z){
@@ -1647,7 +1637,7 @@ function citizenPose(n,moving,mode,dt){n.phase+=dt*(moving?8:2.2);const rig=n.g.
  const pose=titusGait(rig.gaitPhase,rig.gaitBlend,stride,rig.longDress?.075:.13);applyTitusGait(rig,pose);
  for(let i=0;i<2;i++){const wave=Math.cos((rig.gaitPhase+i*.5)*Math.PI*2),arm=moving?wave*rig.fit.swing:work?(i===1?-.54+Math.sin(n.phase*1.6)*.34:-.34):(i===0?-.08:.04);rig.arms[i].rotation.y*=1-blend;rig.elbows[i].rotation.y*=1-blend;rig.elbows[i].rotation.z*=1-blend;rig.arms[i].rotation.x+=(arm-rig.arms[i].rotation.x)*blend;rig.elbows[i].rotation.x+=((work?-.48: moving?-.12:(i===0?-.16:-.08))-rig.elbows[i].rotation.x)*blend;}rig.body.position.y=(rig.baseBodyY||0)+(moving?Math.abs(Math.sin(n.phase))*.008:Math.sin(n.phase)*.002);rig.body.rotation.z+=((moving?Math.cos(rig.gaitPhase*2*Math.PI)*rig.fit.sway:.014+Math.sin(n.phase*.25)*.006)-rig.body.rotation.z)*blend;rig.body.rotation.y+=((moving?Math.cos(rig.gaitPhase*2*Math.PI)*rig.fit.swing*.15:0)-rig.body.rotation.y)*blend;for(let j=0;j<2;j++){rig.arms[j].rotation.z+=(((j?1:-1)*(moving?.045:.075))-rig.arms[j].rotation.z)*blend;}rig.head.rotation.x=work?.06:Math.sin(n.phase*.4)*.014;rig.head.rotation.y+=( (moving||n.talking?0:Math.sin(n.phase*.36)*.075)-rig.head.rotation.y)*blend;livingPose(rig,n,moving,mode,dt);return;}for(let i=0;i<2;i++){const sign=i?1:-1,walk=moving?Math.sin(n.phase+i*Math.PI)*.38:0;n.legs[i].rotation.x+=(walk-n.legs[i].rotation.x)*Math.min(1,dt*9);let arm=-walk*.7;if(!moving&&mode==='work')arm=-.30+Math.sin(n.phase*1.5+i*.6)*.20;if(!moving&&mode==='rest')arm=-.11;n.arms[i].rotation.x+=(arm-n.arms[i].rotation.x)*Math.min(1,dt*8);}}
 for(const [i,n] of villagePeople.entries()){
- n.home=citizenHome(n,i);n.work=i===0?[n.home.lot.zone.x-4.8,n.home.lot.zone.z]:i===1?[-48,89]:[-44,72];n.x=n.work[0];n.z=n.work[1];n.rest=[n.home.x-2.1,n.home.F+2.1];n.mode='work';n.phase=0;n.route=[];n.retry=0;
+ n.home=citizenHome(n,i);n.work=i===0?[n.home.x,n.home.F+n.home.lot.plan.porch+.80]:i===1?[-48,89]:[-44,72];n.x=n.work[0];n.z=n.work[1];n.rest=[n.home.x-2.1,n.home.F+2.1];n.mode='work';n.phase=0;n.route=[];n.retry=0;
  n.g=buildTitus(n.id);n.g.position.set(n.x,H(n.x,n.z),n.z);scene.add(n.g);
  const meshes=n.g.children.filter(m=>m.isMesh);const pivot=(parts,x,y)=>{const g=new THREE.Group();g.position.set(x,y,0);n.g.add(g);for(const m of parts){m.position.x-=x;m.position.y-=y;g.add(m);}return g;};
  if(n.g.userData.artisan){n.legs=n.g.userData.artisan.legs;n.arms=n.g.userData.artisan.arms;}else{n.legs=[-1,1].map(k=>pivot(meshes.filter(m=>m.position.x*k>.05&&m.position.y<.7),k*.14,.65));n.arms=[-1,1].map(k=>pivot(meshes.filter(m=>m.position.x*k>.28&&m.position.y>.7&&m.position.y<1.4),k*.40,1.33));}
@@ -1719,58 +1709,65 @@ worldInit();
 
 const residenceYards=[],districtExtraHomes={};
 for(let i=3;i<districtLots.length;i++){const p=districtLots[i];districtExtraHomes[p.id]=citizenHome(p,i);const h=districtExtraHomes[p.id],k=storageKit('Private sleeping furniture '+p.id,h.g);k.b(.73,.22,1.94,0x614936,h.x+.52,h.y+.24,h.F-1.63);k.b(.69,.12,1.88,0xc6b89f,h.x+.52,h.y+.41,h.F-1.63);k.b(.62,.12,.39,0xe0d3b5,h.x+.52,h.y+.53,h.F-2.31);k.finish();const pivot=new THREE.Group();pivot.position.set(h.x-.69,h.y,h.F-.12);h.g.add(pivot);const leaf=storageKit('Hinged door '+p.id,pivot);leaf.b(1.36,1.92,.09,0x79583d,.68,.96,0);for(const Y of [.30,1.62])leaf.b(1.28,.10,.12,0x553b2a,.68,Y,0);leaf.b(.075,.095,.10,0xa98950,1.18,.92,.07);leaf.finish();const d={x:h.x,z:h.F-.12,pivot,state:{angle:0,hold:0},owner:p.id};worldDoors.push(d);h.door=d;acts.push({x:d.x,z:d.z,r:1.85,t:()=>d.state.hold>0?'Tutup pintu '+p.name:'Buka pintu '+p.name,f:()=>worldDoorAction(d)});}
+
 function buildResidenceYard(n){
- const h=n.home,o=h.lot.zone,{x,z,w,d}=o,p=h.lot.plan,kit=storageKit('Profession compound '+p.id,h.g),b=kit.b,y=H(x,z),wood=0x614936,stone=0xc6b89f,soil=0x80634a,solids=[];
+ const h=n.home,p=h.lot.plan,wing=h.lot.wing,{x,z,w,d}=h.lot.zone,kit=storageKit('V7 profession fittings '+p.id,h.g),b=kit.b,C=estateColors,Y=wing.y,solids=[],side=-p.side;
  const solid=(X,Z,W,D)=>{const f={x:X,z:Z,w:W/2,d:D/2,angle:0};worldSolids.push(f);solids.push(f);};
- const slab=(X,Z,W,D,c=stone)=>districtSurface(kit,X,Z,W,D,c,y+.055);
- const table=(X,Z,W,D,Y=y)=>{b(W,.11,D,0x95724b,X,Y+.77,Z);for(const a of [-1,1])for(const k of [-1,1])b(.13,.72,.13,wood,X+a*(W/2-.16),Y+.36,Z+k*(D/2-.12));solid(X,Z,W,D);};
- const shelter=(X,Z,W,D,H=2.3)=>{const Y=slab(X,Z,W,D),gable=['titus','lucius','marcus'].includes(p.id),front=Y+H,back=front+(gable?0:.45);
- for(const a of [-1,1])for(const k of [-1,1]){const xx=X+a*(W/2-.16),zz=Z+k*(D/2-.16),top=k===1?front:back,hh=top-Y;b(.20,hh,.20,wood,xx,Y+hh/2,zz);solid(xx,zz,.2,.2);if(k===1)kit.rod([xx,top-.47,zz],[xx-a*.49,top-.05,zz],wood,.10,true);}
- b(W,.17,.20,wood,X,front-.075,Z+D/2-.16);b(W,back-Y,.18,0xd2bd94,X,(back+Y)/2,Z-D/2+.09);solid(X,Z-D/2+.09,W,.18);
- if(gable){districtRoof(kit,X,front,Z,W+.30,D+.25,.48,'x');districtGables(h.g,X,front,Z,W,D,.48,0xd2bd94);}else districtLeanRoof(kit,X,front,Z,W+.30,D+.25,.45);
-};
- // Open work yards; animal shelter remains a visual facility, not a fenced plot.
+ const table=(X,Z,W,D,base=Y)=>{b(W,.12,D,0x9f7950,X,base+.82,Z);for(const a of [-1,1])for(const k of [-1,1])b(.13,.76,.13,C.wood,X+a*(W/2-.16),base+.38,Z+k*(D/2-.13));solid(X,Z,W,D);};
+ const shelf=(X,Z,W)=>{for(const a of [-1,1])b(.12,1.80,.55,C.wood,X+a*(W/2-.06),Y+.90,Z);for(const a of [.38,.98,1.58])b(W,.08,.55,0x9c7953,X,Y+a,Z);solid(X,Z,W,.55);};
+ const jar=(X,Z,scale=.62)=>{kit.jar(X,Y,Z,scale,C.roof);solid(X,Z,.40,.40);};
+ const rz=wing.b+.47,tz=wing.f-.75,cz=wing.f+2.1;
+ shelf(x,rz,w-.85);
  if(p.id==='gaius'){
-  for(const a of [-2.35,0,2.35]){const X=x+a,Z=z+1.25;b(1.85,.10,4.1,soil,X,y+.025,Z);solid(X,Z,1.85,4.1);for(let j=0;j<7;j++)for(const k of [-.48,.48]){const XX=X+k,ZZ=Z-1.65+j*.55;if(a===-2.35){for(let q=0;q<3;q++)kit.mesh(propGeo.round,[0x596d42,0x87945e,0x708650][q],XX+Math.cos(q*2.1)*.075,y+.16,ZZ+Math.sin(q*2.1)*.075,.15,.075,.15,0,q,.32);}else{kit.mesh(propGeo.tube,0xa69b55,XX,y+.29,ZZ,.018,.54,.018);kit.mesh(propGeo.round,0xd0ae60,XX,y+.55,ZZ,.05,.14,.05);}}}
-  shelter(x,z-3.1,5.5,1.8,1.95);for(const a of [-1.6,0,1.6])kit.sack(x+a,y+.06,z-3.15,.62,0xbca77e);for(const a of [-1,1])kit.rod([x+a*2.1,y+.12,z-1.5],[x+a*2.1,y+1.65,z-1.5],wood,.11,true);b(4.35,.10,.10,wood,x,y+1.63,z-1.5);for(let i=0;i<6;i++)kit.mesh(propGeo.tube,0xc6a15a,x-1.7+i*.68,y+1.33,z-1.5,.12,.45,.12,0,0,.10);
+  for(const a of [-1.45,0,1.45])kit.sack(x+a,Y+.42,rz,.55,0xc6ad81);table(x-1.25,tz,2.2,.68);jar(x+1.8,tz,.72);
+  for(const a of [-1.85,.2,2.25]){const X=x+a,Z=wing.f+2.65;b(1.65,.12,2.55,0x80634a,X,H(X,Z)+.035,Z);solid(X,Z,1.65,2.55);for(let j=0;j<4;j++)for(const q of [-.42,.42]){const XX=X+q,ZZ=Z-.85+j*.53,yy=H(XX,ZZ)+.11;if(a<0){for(let t=0;t<3;t++)kit.mesh(propGeo.round,[0x597144,0x87945e,0x708650][t],XX+Math.cos(t*2.1)*.09,yy+.08,ZZ+Math.sin(t*2.1)*.09,.17,.08,.17,0,t,.38);}else{kit.mesh(propGeo.tube,0xa49b56,XX,yy+.25,ZZ,.019,.50,.019);kit.mesh(propGeo.round,0xd3ac5d,XX,yy+.49,ZZ,.052,.15,.052);}}}
+  for(let j=0;j<4;j++)kit.mesh(propGeo.tube,0xc5a35c,x-.9+j*.6,Y+1.65,rz+.28,.10,.42,.10,0,0,.14);
  }else if(p.id==='titus'){
-  shelter(x,z-1.65,7.1,4.9,2.75);table(x,z-2.3,4.3,.95);for(const a of [-1,1]){b(.15,.31,.15,wood,x+a*1.45,y+.155,z-1.30);b(.68,.08,.40,0xa17f54,x+a*1.45,y+.34,z-1.30);solid(x+a*1.45,z-1.30,.68,.40);}for(let j=0;j<4;j++)b(2.4,.10,.25,0xb58b57,x-.6,y+.89+j*.11,z-2.3);b(.55,.16,.28,0x85847b,x+1.45,y+.89,z-2.3);
-  for(const a of [-1,1]){const X=x+a*2.8;for(let j=0;j<4;j++)b(.35,.11,2.75,0xa67d4c,X,y+.15+j*.12,z+2.55);solid(X,z+2.55,.65,2.8);}table(x,z+1.25,2.8,.70);
+  for(let j=0;j<5;j++)b(2.5,.08,.30,0xb48b5b,x-.7,Y+.43+j*.095,rz);
+  table(x-1.30,tz,2.7,.86);b(.47,.14,.27,0x888a83,x-.65,Y+.95,tz);b(.15,.10,.60,C.wood,x-1.85,Y+.95,tz);
+  for(let j=0;j<3;j++){const X=x+.85+j*.54;kit.rod([X,Y+1.82,rz+.29],[X,Y+1.24,rz+.29],C.wood,.07,true);b(.24,.13,.12,0x777d76,X,Y+1.82,rz+.29);}
+  const X=x+1.9,Z=tz;b(1.26,.65,1.05,C.stone,X,Y+.325,Z);kit.mesh(new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),0xc7b59a,X,Y+.65,Z,.63,.64,.53);b(.39,.39,.045,C.shadow,X,Y+.87,Z+.52);solid(X,Z,1.26,1.05);
+  for(const a of [-1.75,1.75]){const X=x+a;for(let j=0;j<4;j++)b(1.95,.11,.65,0xa47b4c,X,H(X,cz)+.08+j*.12,cz);solid(X,cz,1.95,.65);}
  }else if(p.id==='livia'){
-  slab(x,z,7.5,7.6);for(const a of [-1,1])for(const k of [-1,1]){b(.20,2.25,.20,wood,x+a*2.4,y+1.13,z+k*2.2);solid(x+a*2.4,z+k*2.2,.2,.2);}for(const a of [-1,1])b(.20,.18,4.7,wood,x+a*2.4,y+2.29,z);for(let j=0;j<7;j++){b(5.1,.12,.13,wood,x,y+2.41,z-2.15+j*.72);if(j%2===0)kit.mesh(propGeo.round,0x72864d,x-1.7,y+2.45,z-2.15+j*.72,.83,.12,.35);}
-  table(x,z,2.2,.92);for(const a of [-1,1]){b(2.2,.14,.38,0xa17f54,x,y+.41,z+a*.85);solid(x,z+a*.85,2.2,.38);}for(const a of [-1,1]){const X=x+a*2.9;b(1.05,.26,2.9,stone,X,y+.13,z);solid(X,z,1.05,2.9);for(let j=0;j<4;j++)kit.mesh(propGeo.round,0x87945e,X,y+.39,z-.96+j*.64,.32,.27,.28);}
+  for(const a of [-1.5,0,1.5])kit.jar(x+a,Y+.42,rz,.53,C.roof);table(x-1.35,tz,1.8,.70);jar(x+1.5,tz,.8);
+  const Z=wing.f+2.38,yy=H(x,Z);for(const a of [-1,1])for(const t of [-1,1]){estatePost(kit,x+a*1.65,Z+t*.92,yy,2.20,false);solid(x+a*1.65,Z+t*.92,.32,.32);}for(const a of [-1,1])b(.15,.15,2.05,C.wood,x+a*1.65,yy+2.23,Z);
+  for(let j=0;j<6;j++){b(3.65,.12,.14,C.wood,x,yy+2.34,Z-1+j*.40);if(j%2===0)kit.mesh(propGeo.round,0x72874e,x-.95,yy+2.44,Z-1+j*.40,.78,.14,.30);}table(x,Z,1.75,.75,yy);for(const a of [-1,1]){b(1.75,.10,.30,0xa17f54,x,yy+.43,Z+a*.72);solid(x,Z+a*.72,1.75,.30);}
  }else if(p.id==='lucius'){
-  shelter(x,z+1.9,7.2,3.6,2.45);table(x,z+2.55,5.1,.78);for(const a of [-1,0,1]){kit.basket(x+a*1.55,y+.83,z+2.55,.69);}
-  for(const a of [-1,1])for(let j=0;j<3;j++){kit.crate(x+a*2.6,y,z-2.7+j*.75,.72,.57,.64);solid(x+a*2.6,z-2.7+j*.75,.72,.64);}for(let j=0;j<4;j++)kit.sack(x-1.1+j*.73,y,z-2.4,.69,0xc4ad82);
-  for(let j=0;j<7;j++)kit.mesh(propGeo.cube,j===0||j===6?0xa65b43: j%3===0?0xa65b43:0xd8c5a1,x-3.4+6.8*(j+.5)/7,y+2.30,z+4.10,6.8/7,.07,1.25,.28);
+  for(const a of [-2,-1,0,1,2])kit.jar(x+a,Y+.42,rz,.51,C.roof);
+  table(x,tz,w-.95,.83);for(const a of [-2,-.7,.7,2])kit.basket(x+a,Y+.89,tz,.64);
+  for(const a of [-1,1]){const X=x+a*(w/2-.62);kit.crate(X,Y,tz-1.05,.65,.62,.65);solid(X,tz-1.05,.65,.65);}
+  const awW=w+.20;for(let j=0;j<8;j++)kit.mesh(propGeo.cube,j%3===0?C.roof:0xddceb0,x-awW/2+awW*(j+.5)/8,Y+p.wingH-.09,wing.f+.55,awW/8,.065,1.15,.27);
+  for(const a of [-1.65,1.65]){kit.sack(x+a,H(x+a,cz),cz,.63,0xc4ad85);solid(x+a,cz,.47,.47);}
  }else if(p.id==='marcus'){
-  shelter(x,z-2.0,7.4,3.8,2.55);for(const a of [-2.5,0,2.5]){for(let j=0;j<3;j++)b(1.65,.22,1.04,0xb4a996,x+a,y+.11+j*.24,z-2.15);solid(x+a,z-2.15,1.65,1.04);}for(const a of [-2.5,0,2.5]){for(let j=0;j<5;j++)b(1.8,.12,.70,0xa68050,x+a,y+.10+j*.13,z+2.3);solid(x+a,z+2.3,1.8,.70);}table(x,z+.3,1.6,.85);
+  for(let j=0;j<3;j++)b(3.8,.13,.35,0xb48b5d,x,Y+.45+j*.16,rz);for(const a of [-1.65,1.65]){const X=x+a;for(let j=0;j<3;j++)b(1.48,.28,.86,0xb9ad98,X,Y+.14+j*.29,tz);solid(X,tz,1.48,.86);}
+  table(x,tz,1.25,.65);for(const a of [-1.75,1.75]){const X=x+a;for(let j=0;j<4;j++)b(1.90,.12,.68,0xa98050,X,H(X,cz)+.10+j*.13,cz);solid(X,cz,1.90,.68);}
  }else if(p.id==='dock'){
-  shelter(x,z-3,6.6,2.0,1.95);for(const a of [-2,0,2])kit.basket(x+a,y+.06,z-3,.68);for(const a of [-2.65,2.65]){b(.16,2.0,.16,wood,x+a,y+1,z-1.15);solid(x+a,z-1.15,.16,.16);}b(5.5,.13,.13,wood,x,y+2,z-1.15);
-  for(let j=0;j<10;j++){const X=x-2.25+j*.5;kit.rod([X,y+1.97,z-1.15],[X+.20,y+.72,z-.85],0xcbb68e,.025);}for(let j=0;j<4;j++)b(5.0,.025,.025,0xcbb68e,x,y+.85+j*.31,z-1.02);
-  table(x,z+1.85,3.3,1.0);for(let j=0;j<5;j++)kit.mesh(propGeo.round,0x829b9c,x-1.20+j*.60,y+.86,z+1.85,.13,.065,.27,0,.3,0);for(const a of [-2.9,2.9]){kit.basket(x+a,y,z+3.5,.75);solid(x+a,z+3.5,.6,.6);}
+  for(const a of [-1.45,0,1.45])kit.basket(x+a,Y+.42,rz,.55);table(x-1.2,tz,2.3,.80);for(let j=0;j<4;j++)kit.mesh(propGeo.round,0x81979b,x-1.95+j*.48,Y+.91,tz,.105,.06,.24,0,.3,0);jar(x+1.55,tz,.64);
+  const Z=wing.f+2.4,yy=H(x,Z);for(const a of [-1.8,1.8]){b(.14,1.82,.14,C.wood,x+a,yy+.91,Z);solid(x+a,Z,.14,.14);}b(3.65,.12,.12,C.wood,x,yy+1.82,Z);for(let j=0;j<8;j++){const X=x-1.55+j*.44;kit.rod([X,yy+1.76,Z],[X+.17,yy+.65,Z+.22],0xc5b08a,.022);}for(let j=0;j<3;j++)b(3.30,.022,.022,0xc5b08a,x,yy+.83+j*.36,Z+.12);
  }else if(p.id==='herder'){
-  shelter(x,z-2.7,6.6,2.8,2.15);b(2.6,.33,.65,0x896648,x,y+.17,z-2.2);solid(x,z-2.2,2.6,.65);for(let j=0;j<3;j++)b(1.05,.37,.7,0xc1a15d,x-2+j*1.05,y+.19,z-3.4);table(x,z+1.1,1.5,.65);
+  for(let j=0;j<3;j++)b(.95,.30,.42,0xc8a55b,x-1.2+j*1.2,Y+.58,rz);for(const a of [-1.7,1.7]){const X=x+a;b(1.65,.34,.62,C.wood,X,Y+.17,tz);b(1.50,.055,.46,0xbd9d58,X,Y+.36,tz);solid(X,tz,1.65,.62);}jar(x,tz,.69);table(x,cz,1.7,.64,H(x,cz));
  }else{
-  shelter(x,z-2.65,7.1,3.1,2.55);b(1.45,.82,1.35,0xb4a48b,x+2.2,y+.41,z-2.75);kit.mesh(new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),0xc6b89f,x+2.2,y+.82,z-2.75,.73,.64,.73);b(.47,.48,.06,0x443327,x+2.2,y+1.04,z-2.08);solid(x+2.2,z-2.75,1.45,1.35);table(x-1.15,z-2.5,2.9,.78);for(const a of [-1.8,1.8])for(const k of [0,2.5]){table(x+a,z+k,1.6,.77);kit.jar(x+a,y+.83,z+k,.39,0xa65b43);}
+  for(const a of [-1.6,0,1.6])kit.jar(x+a,Y+.42,rz,.56,C.roof);const X=x+side*1.8,Z=tz;b(1.55,.70,1.10,C.stone,X,Y+.35,Z);kit.mesh(new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),C.stone,X,Y+.70,Z,.77,.68,.55);b(.48,.45,.05,C.shadow,X,Y+.91,Z+.55);solid(X,Z,1.55,1.1);table(x-side*1.3,tz,2.0,.78);
+  for(const a of [-1.45,1.45]){const X=x+a,yy=H(X,cz);table(X,cz,1.5,.72,yy);kit.jar(X,yy+.89,cz,.33,C.roof);}
  }
- kit.finish();residenceYards.push({id:p.id,x,z,g:kit.g,solid:solids[0],solids});
- acts.push({x,z:z+4.6,r:2.0,t:p.future?'Kavling '+p.role:p.name+' · '+p.role,f:()=>{const st=livingState(),f=marketFinance();modal('A0'+(p.slot+1)+' · '+p.name,'<p>'+p.role+' · '+(p.future?'Disiapkan untuk profesi baru, belum dihuni.':'Properti pribadi warga.')+'</p><p>'+ (Object.hasOwn(f.cash,p.id)?'Kas NPC: '+f.cash[p.id]+' D':'')+'</p><p>Produksi dan perdagangan tetap mengikuti sistem desa; barang dekoratif tidak dapat diambil gratis.</p>');return '';}});
+ kit.finish();const actionZ=Math.min(h.lot.bounds[3]-.55,wing.f+1.0);residenceYards.push({id:p.id,x,z,g:kit.g,solid:solids[0],solids,actionZ});
+ acts.push({x,z:actionZ,r:2.0,t:p.future?'Kavling '+p.role:p.name+' · '+p.role,f:()=>{const f=marketFinance();modal('A0'+(p.slot+1)+' · '+p.name,'<p>'+p.role+' · '+(p.future?'Belum dihuni.':'Kompleks pribadi warga.')+'</p><p>'+(Object.hasOwn(f.cash,p.id)?'Kas NPC: '+f.cash[p.id]+' D':'')+'</p><p>Produksi mengikuti sistem desa. Barang visual tidak dapat diambil gratis.</p>');return '';}});
 }
+
 for(const n of villagePeople)buildResidenceYard(n);for(const [id,home] of Object.entries(districtExtraHomes))buildResidenceYard({id,home});
 
 // Half-turn complete compounds, including colliders, floors, doors and interaction anchors.
 for(const id of ['lucius','marcus']){
  const h=districtExtraHomes[id],b=h.lot,yard=residenceYards.find(o=>o.id===id),[l,r,n,f]=b.bounds,X=l+r,Z=n+f;
  const point=p=>[X-p[0],Z-p[1]],rect=a=>{const [l,r,n,f]=a;a.splice(0,4,X-r,X-l,Z-f,Z-n);};
- const oldDoor=[h.door.x,h.door.z],oldYard=[yard.x,yard.z+4.6];
+ const oldDoor=[h.door.x,h.door.z],oldYard=[yard.x,yard.actionZ];
  for(const a of acts){if((a.x===oldDoor[0]&&a.z===oldDoor[1])||(a.x===oldYard[0]&&a.z===oldYard[1])){[a.x,a.z]=point([a.x,a.z]);}}
  for(const a of b.homeBoxes)rect(a);rect(b.wingBounds);
  for(const a of b.homeFloors){[a.x,a.z]=point([a.x,a.z]);[a.l,a.r]=[X-a.r,X-a.l];[a.b,a.f]=[Z-a.f,Z-a.b];}
  for(const a of yard.solids){[a.x,a.z]=point([a.x,a.z]);}
  [h.x,h.z]=point([h.x,h.z]);[h.L,h.R]=[X-h.R,X-h.L];[h.B,h.F]=[Z-h.F,Z-h.B];
  h.entry=point(h.entry);h.rest=point(h.rest);h.threshold=point(h.threshold);[h.door.x,h.door.z]=point(oldDoor);
- [yard.x,yard.z]=point([yard.x,yard.z]);[b.zone.x,b.zone.z]=point([b.zone.x,b.zone.z]);b.gate=point(b.gate);b.front=-1;
+ [yard.x,yard.z]=point([yard.x,yard.z]);yard.actionZ=Z-yard.actionZ;[b.zone.x,b.zone.z]=point([b.zone.x,b.zone.z]);b.gate=point(b.gate);b.front=-1;
  b.g.rotation.y=Math.PI;b.g.position.set(X,0,Z);b.g.updateMatrixWorld(true);
 }
 const districtCommuters=['lucius','marcus','dock'].map(id=>{const g=buildTitus.registry.find(g=>g.userData.artisan.role===id),h=districtExtraHomes[id],p=g.getWorldPosition(new THREE.Vector3()),work=id==='dock'?npcRoute[0].slice():[p.x,p.z+3.15];return {id,g,home:h,work,origin:g.parent,position:g.position.clone(),rotation:g.rotation.clone(),x:p.x,z:p.z,phase:0,speed:0,route:[],retry:0,mode:'work',away:false,activity:'work'};});
@@ -1938,7 +1935,7 @@ RCQA.worldInteractionTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,p
  test('Architecture Forum central pedestrian axis remains physically clear',()=>Array.from({length:43},(_,i)=>59+i*.5).every(z=>[-45,-44,-43].every(x=>npcNavClear(x,z))));
  test('Architecture distinct merchant structures preserve interaction anchors',()=>merchantArchitecture.lucius.style==='timber-taberna-v4'&&merchantArchitecture.marcus.style==='stone-officina-v4'&&Object.values(merchantArchitecture).every(m=>m.g.children.length===1&&acts.some(a=>a.x===m.x&&a.z===m.z+2)));
  test('Architecture three residence identities and clear entry',()=>new Set(villagePeople.map(n=>n.home.style)).size===3&&villagePeople.every(n=>n.home.interior.children.length===1&&citizenClear(...n.home.entry)&&citizenClear(...n.home.threshold)));
- test('Architecture residential yards inside distinct private plots and registered collision',()=>residenceYards.length===8&&residenceYards.every(y=>{const b=residenceBlocks.find(o=>o.id===y.id).bounds;return y.solids.length>=4&&y.solids.every(f=>f.x-f.w>b[0]&&f.x+f.w<b[1]&&f.z-f.d>b[2]&&f.z+f.d<b[3]&&worldSolids.includes(f))&&acts.some(a=>Math.abs(a.x-y.x)<.001&&Math.abs(a.z-y.z-4.6*residenceBlocks.find(o=>o.id===y.id).front)<.001);}));
+ test('Architecture residential yards inside distinct private plots and registered collision',()=>residenceYards.length===8&&residenceYards.every(y=>{const b=residenceBlocks.find(o=>o.id===y.id).bounds;return y.solids.length>=4&&y.solids.every(f=>f.x-f.w>b[0]&&f.x+f.w<b[1]&&f.z-f.d>b[2]&&f.z+f.d<b[3]&&worldSolids.includes(f))&&acts.some(a=>Math.abs(a.x-y.x)<.001&&Math.abs(a.z-y.actionZ)<.001);}));
  test('Profession blocks have attached wings, no fences and clear home approach',()=>residenceBlocks.length===8&&residenceBlocks.every(b=>b.wingBounds.every(Number.isFinite)&&b.wingBounds[1]>b.wingBounds[0]&&b.wingBounds[3]>b.wingBounds[2]&&citizenClear(...b.gate)&&b.fences.length===0&&residenceBlocks.every(c=>c===b||b.bounds[1]<c.bounds[0]||b.bounds[0]>c.bounds[1]||b.bounds[3]<c.bounds[2]||b.bounds[2]>c.bounds[3])));
  test('District six existing citizens own unique residence anchors and two reserved lots',()=>districtCommuters.length===3&&districtCommuters.every(n=>n.home.door&&n.g&&citizenClear(...n.home.rest)&&citizenClear(...n.home.entry))&&districtLots.filter(p=>p.future).length===2&&residenceBlocks.every(b=>citizenClear(b.gate[0],b.gate[1]+1.45*b.front)));
  test('District open lots and winding lanes remain walkable',()=>districtLots.length===8&&new Set(residenceBlocks.map(b=>b.plan.style)).size===8&&residenceBlocks.filter(b=>b.front===-1).length===2&&districtRoads.every(pts=>pts.slice(1).every(([c,d],j)=>{const [a,b]=pts[j],N=Math.ceil(Math.hypot(c-a,d-b));return Array.from({length:N+1},(_,i)=>npcNavClear(a+(c-a)*i/N,b+(d-b)*i/N)).every(Boolean);}))&&rockSites.every(p=>!districtArea(...p,2)));
@@ -2140,7 +2137,7 @@ function villageEvolutionAdvance(state,workers){const s=villageState();if(state.
 const villageSites={},villageModels={},villageReserved=[];
 function villageFindSite(candidates,w,d){for(const [x,z] of candidates){let hi=-Infinity,lo=Infinity,ok=true;for(let a=-w/2-.24;a<=w/2+.25;a+=.25)for(let b=-d/2-.24;b<=d/2+.25;b+=.25){const X=x+a,Z=z+b,y=H(X,Z);hi=Math.max(hi,y);lo=Math.min(lo,y);if(protectedWalkway(X,Z,.15)||!npcNavClear(X,Z)||acts.some(p=>!p.plotArea&&Math.hypot(p.x-X,p.z-Z)<.65)||residenceBlocks.some(p=>X>p.bounds[0]-.4&&X<p.bounds[1]+.4&&Z>p.bounds[2]-.4&&Z<p.bounds[3]+.4)||villageReserved.some(p=>Math.abs(X-p.x)<p.w/2+.4&&Math.abs(Z-p.z)<p.d/2+.4))ok=false;}if(ok&&hi-lo<.75){const site={x,z,w,d,y:hi+.06,lo};villageReserved.push(site);return site;}}return null;}
 
-function villageAnnex(n,site){const h=n.home,o=h.lot.zone,groups=[new THREE.Group(),new THREE.Group(),new THREE.Group()];groups.forEach(g=>{h.g.add(g);g.visible=false;});const side=n.home.lot.plan.side,X=n.home.x+side*(n.home.L===undefined?2:Math.abs(n.home.x-n.home.L)-.85),Z=n.home.F+1.05,y=n.home.y;
+function villageAnnex(n,site){const h=n.home,o=h.lot.zone,groups=[new THREE.Group(),new THREE.Group(),new THREE.Group()];groups.forEach(g=>{h.g.add(g);g.visible=false;});const side=n.home.lot.plan.side,X=n.home.x+side*(Math.abs(n.home.x-n.home.L)-.85),Z=n.home.F+.48,y=n.home.y;
  const a=storageKit('Estate material storage '+n.id,groups[0]);a.crate(X,y,Z,.55,.43,.46);a.sack(X-side*.51,y,Z,.44,0xbca781);a.finish();
  const b=storageKit('Estate service improvement '+n.id,groups[1]);if(n.id==='gaius'){for(const k of [-.37,.37])b.jar(X+k,y,Z-.44,.47,0xa96846);}else if(n.id==='titus'){for(let j=0;j<3;j++)b.b(.82,.10,.28,0xb48b58,X,y+.52+j*.11,Z);}else{b.jar(X,y,Z-.43,.55,0xb36b47);b.basket(X-side*.50,y,Z-.40,.55);}b.finish();
  const c=storageKit('Estate finished upgrade '+n.id,groups[2]);if(n.id==='gaius'){for(let j=0;j<4;j++)c.mesh(propGeo.round,0xc5a35d,X-.36+j*.24,y+.52,Z,.11,.085,.11);}else if(n.id==='titus'){c.b(.45,.12,.29,0x969184,X,y+.94,Z);c.b(.33,.075,.08,0x79583d,X,y+1.03,Z);}else{c.jar(X-side*.51,y+.35,Z,.35,0xc28b5e);c.mesh(propGeo.round,0x7c9255,X,y+.55,Z,.17,.12,.17);}c.finish();return {groups,solid:null};}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.48.1-profession-blocks QA)</title>
+<title>Roman Civitas — Day 3 (v0.48.2-residential-district QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -135,14 +135,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvcontrols" aria-label="Kamera karakter"><div class="pvgroup"><button type="button" data-view="body" class="on">Badan</button><button type="button" data-view="face">Wajah</button><button type="button" data-view="outfit">Pakaian</button></div><div class="pvgroup"><button type="button" data-angle="0" class="on">Depan</button><button type="button" data-angle="90">Samping</button><button type="button" data-angle="180">Belakang</button><button id="pvspin" type="button" aria-pressed="false">Putar</button><button id="pvwalk" type="button" aria-pressed="false">Jalan</button></div><label class="pvzoom">Zoom <input id="pvzoom" type="range" min="0.85" max="1.55" step="0.05" value="1"></label></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.48.1-profession-blocks QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.48.2-residential-district QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.48.1-profession-blocks QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.48.2-residential-district QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -153,19 +153,20 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <script>
 (function(){
 const HX=-20,HZ=10;
+const districtArea=(x,z,pad=0)=>x>=-73-pad&&x<=-15+pad&&z>=94-pad&&z<=160+pad;
 const inForum=(x,z)=>x>=-57&&x<=-31&&z>=59&&z<=91;
 function roadDistance(x,z){const pts=[[-20,42],[-25,49],[-32,55],[-44,59],[-44,91]];let d=Infinity;for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[u,v]=pts[i],dx=u-a,dz=v-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));d=Math.min(d,Math.hypot(x-a-t*dx,z-b-t*dz))}return d}
 const inHousing=(x,z)=>x>=-145&&x<=-65&&z>=-25&&z<=55;
 const reserved=(x,z)=>roadDistance(x,z)<3||inForum(x,z)||inHousing(x,z)||roadDistance(x,z)<2.8||(x>=-46&&x<=8&&z>=-10&&z<=48)||(x>=65&&x<=135&&z>=-12&&z<=55)||Math.abs(x-riverX(z))<12||(Math.abs(x-(HX+4*Math.sin(z*.12)))<4&&z>HZ+6);
 let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
 const riverX=z=>34+12*Math.sin(z*.03);
-function H(x,z){
+function H(x,z,raw=false){
   let h=1.2*Math.sin(x*.045+1)*Math.cos(z*.04)+.6*Math.sin(x*.11)*Math.sin(z*.09);
   h+=Math.max(0,-z-70)*.18;
   const d=Math.abs(x-riverX(z));h-=4.2*Math.exp(-(d*d)/110)*(1-.5*Math.exp(-Math.pow((z-62)/7,2)));
   const dd=Math.hypot(x-HX,z-HZ),k=Math.min(1,Math.max(0,(dd-22)/18));h=h*k+.4*(1-k);{const q=Math.hypot(x-100,z-20),k2=Math.min(1,Math.max(0,(q-30)/22));h=h*k2+.3*(1-k2)}
   const blend=Math.max(0,1-Math.max(0,Math.abs(x+44)-13,Math.abs(z-70)-11)/5);h=h*(1-blend)+.25*blend;
-  const e=Math.max(Math.abs(x),Math.abs(z))-165;if(e>0)h-=e*.4;
+  if(!raw){const a=Math.max(0,Math.abs(x+44)-29,Math.abs(z-127)-33),k=Math.max(0,1-a/4);h=h*(1-k)+.38*k;}const e=Math.max(Math.abs(x),Math.abs(z))-165;if(e>0)h-=e*.4;
   return h;
 }
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xbfd8e8);scene.fog=new THREE.Fog(0xc5d8df,55,210);
@@ -630,8 +631,8 @@ trees(ef,{th:2,tr:.28,tc:0x6b5a45,kind:'olive',cc:0x8e9f6b,cy:3,sx:1.3,parent:zE
     dm.scale.set(1,.7+R()*.9,1);dm.position.set(x,h+.5,z);dm.rotation.set((R()-.5)*.25,R()*3,(R()-.5)*.25);dm.updateMatrix();rd.setMatrixAt(k,dm.matrix);cl.setHSL(.17+R()*.08,.45,.32+R()*.15);rd.setColorAt(k++,cl)}
   rd.count=k;rd.instanceColor.needsUpdate=true;scene.add(rd);
   const RK=140,rk=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:0xffffff}),RK);k=0;
-  for(let t=0;k<RK&&t<5000;t++){const x=-110+R()*230,z=-100+R()*250,h=H(x,z);if(reserved(x,z)||h<-1.2||h>5||Math.hypot(x-HX,z-HZ)<16)continue;
-    const inF=x>HX-22&&x<HX+22&&z>HZ+13&&z<HZ+42,sr=.25+R()*R()*1.1,s=inF?.0001:sr;dm.scale.set(s*1.3,s*.8,s);dm.position.set(x,h+s*.3,z);dm.rotation.set(R()*3,R()*3,R()*3);dm.updateMatrix();rk.setMatrixAt(k,dm.matrix);cl.setHSL(.1,.05,.38+R()*.2);rk.setColorAt(k++,cl);if(s>.7)circles.push([x,z,s*.9])}
+  for(let t=0;k<RK&&t<5000;t++){const x=-110+R()*230,z=-100+R()*250,h=H(x,z,true);if(reserved(x,z)||h<-1.2||h>5||Math.hypot(x-HX,z-HZ)<16)continue;
+    const inF=x>HX-22&&x<HX+22&&z>HZ+13&&z<HZ+42,sr=.25+R()*R()*1.1,s=inF||districtArea(x,z,1)?.0001:sr;dm.scale.set(s*1.3,s*.8,s);dm.position.set(x,h+s*.3,z);dm.rotation.set(R()*3,R()*3,R()*3);dm.updateMatrix();rk.setMatrixAt(k,dm.matrix);cl.setHSL(.1,.05,.38+R()*.2);rk.setColorAt(k++,cl);if(s>.7)circles.push([x,z,s*.9])}
   rk.count=k;rk.instanceColor.needsUpdate=true;rk.castShadow=true;scene.add(rk);dm.scale.set(1,1,1)}
 const zP=new THREE.Group();scene.add(zP);zones.push({g:zP,x:30,z:40,r:170});
 {const pl=[];for(let t=0;pl.length<45&&t<600;t++){const z=-70+R()*190,x=riverX(z)+(R()<.5?-1:1)*(7+R()*20);if(H(x,z)<-.3||Math.hypot(x-HX,z-HZ)<24)continue;pl.push({x,z,s:.8+R()*.7})}
@@ -1108,7 +1109,7 @@ box(.25,.35,4.5,0x795637,dx-3,H(dx-3,dz)+2.8,dz);
 labelAt('PORTUS FERTILIS · MANCING',dx-3,H(dx-3,dz)+3.4,dz);
 labelAt('SPOT MANCING',pierEnd-1,pierY+2.1,dz);
 for(const z of [54,62,70]){const x=HX+9;labelAt('PORTUS FERTILIS → TIMUR',x,H(x,z)+2.1,z)}
-const mapButton=document.createElement('button');mapButton.id='civitasMapButton';mapButton.setAttribute('aria-label','Peta');mapButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>';mapButton.style.cssText='position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 118px);width:46px;height:46px;z-index:12;background:#29281fdd;color:#e8d4a2;border:1px solid #a48d58;border-radius:10px;padding:10px';document.body.appendChild(mapButton);const mapCanvas=document.createElement('canvas');mapCanvas.width=320;mapCanvas.height=320;mapCanvas.style.cssText='position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 172px);width:min(76vw,320px);height:auto;z-index:13;border:2px solid #b69a61;border-radius:10px;display:none;pointer-events:none';document.body.appendChild(mapCanvas);const mapBase=document.createElement('canvas');mapBase.width=mapBase.height=320;const mg=mapBase.getContext('2d'),portMapContext=mapCanvas.getContext('2d'),mp=v=>(v+190)/380*320;for(let j=0;j<320;j+=2)for(let i=0;i<320;i+=2){const x=i/320*380-190,z=j/320*380-190,h=H(x,z);mg.fillStyle=h< -1.5?'#568eab':h<-.7?'#c5b58a':h>5?'#77866a':'#8eae64';mg.fillRect(i,j,2,2)}function mapDraw(){if(mapCanvas.style.display==='none')return;portMapContext.fillStyle='#8eae64';portMapContext.fillRect(0,0,320,320);portMapContext.drawImage(mapBase,0,0);portMapContext.font='11px sans-serif';for(const [x,z,label] of [[HX,HZ,'Rumah'],[-52,61.5,'Lucius'],[-36,61.5,'Marcus'],[-125,-5,'HR-001'],[-85,-5,'HR-002'],[-125,35,'HR-003'],[-85,35,'HR-004'],[100,20,'Lahan tani'],[dx,dz,'Mancing'],[4,24,'Lahan warga']]){portMapContext.fillStyle='#523a25';portMapContext.fillRect(mp(x)-3,mp(z)-3,6,6);portMapContext.fillStyle='#172217';portMapContext.fillText(label,mp(x)+5,mp(z)-5)}portMapContext.save();portMapContext.translate(mp(P.x),mp(P.z));portMapContext.rotate(-yaw);portMapContext.fillStyle='#fff';portMapContext.strokeStyle='#202020';portMapContext.beginPath();portMapContext.moveTo(0,-9);portMapContext.lineTo(6,6);portMapContext.lineTo(0,3);portMapContext.lineTo(-6,6);portMapContext.closePath();portMapContext.fill();portMapContext.stroke();portMapContext.restore();portMapContext.fillStyle='#172217';portMapContext.fillText('N ↑',8,15)}mapButton.onclick=()=>{mapCanvas.style.display=mapCanvas.style.display==='none'?'block':'none';mapDraw()};
+const mapButton=document.createElement('button');mapButton.id='civitasMapButton';mapButton.setAttribute('aria-label','Peta');mapButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>';mapButton.style.cssText='position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 118px);width:46px;height:46px;z-index:12;background:#29281fdd;color:#e8d4a2;border:1px solid #a48d58;border-radius:10px;padding:10px';document.body.appendChild(mapButton);const mapCanvas=document.createElement('canvas');mapCanvas.width=320;mapCanvas.height=320;mapCanvas.style.cssText='position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 172px);width:min(76vw,320px);height:auto;z-index:13;border:2px solid #b69a61;border-radius:10px;display:none;pointer-events:none';document.body.appendChild(mapCanvas);const mapBase=document.createElement('canvas');mapBase.width=mapBase.height=320;const mg=mapBase.getContext('2d'),portMapContext=mapCanvas.getContext('2d'),mp=v=>(v+190)/380*320;for(let j=0;j<320;j+=2)for(let i=0;i<320;i+=2){const x=i/320*380-190,z=j/320*380-190,h=H(x,z);mg.fillStyle=h< -1.5?'#568eab':h<-.7?'#c5b58a':h>5?'#77866a':'#8eae64';mg.fillRect(i,j,2,2)}function mapDraw(){if(mapCanvas.style.display==='none')return;portMapContext.fillStyle='#8eae64';portMapContext.fillRect(0,0,320,320);portMapContext.drawImage(mapBase,0,0);portMapContext.fillStyle='#c6b89f';for(const b of residenceBlocks){const [a,c,e,f]=b.bounds;portMapContext.fillRect(mp(a),mp(e),mp(c)-mp(a),mp(f)-mp(e));}portMapContext.font='11px sans-serif';for(const [x,z,label] of [[HX,HZ,'Rumah'],[-52,61.5,'Lucius'],[-36,61.5,'Marcus'],[-125,-5,'HR-001'],[-85,-5,'HR-002'],[-125,35,'HR-003'],[-85,35,'HR-004'],[100,20,'Lahan tani'],[dx,dz,'Mancing'],[4,24,'Lahan warga'],[-44,110,'Distrik NPC']]){portMapContext.fillStyle='#523a25';portMapContext.fillRect(mp(x)-3,mp(z)-3,6,6);portMapContext.fillStyle='#172217';portMapContext.fillText(label,mp(x)+5,mp(z)-5)}portMapContext.save();portMapContext.translate(mp(P.x),mp(P.z));portMapContext.rotate(-yaw);portMapContext.fillStyle='#fff';portMapContext.strokeStyle='#202020';portMapContext.beginPath();portMapContext.moveTo(0,-9);portMapContext.lineTo(6,6);portMapContext.lineTo(0,3);portMapContext.lineTo(-6,6);portMapContext.closePath();portMapContext.fill();portMapContext.stroke();portMapContext.restore();portMapContext.fillStyle='#172217';portMapContext.fillText('N ↑',8,15)}mapButton.onclick=()=>{mapCanvas.style.display=mapCanvas.style.display==='none'?'block':'none';mapDraw()};
 const rod=new THREE.Group();cam.add(rod);scene.add(cam);rod.position.set(.45,-.55,-.8);const pole=new THREE.Mesh(new THREE.CylinderGeometry(.014,.035,1.5,7),mat(0x79502d));pole.rotation.x=-.8;pole.position.set(0,.45,-.45);rod.add(pole);rod.visible=false;
 const floatBob=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),mat(0xe54b38));scene.add(floatBob);floatBob.visible=false;const fishingLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xe4e1ce}));scene.add(fishingLine);fishingLine.visible=false;
 const fishModel=new THREE.Group();const fishBody=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),mat(0x829b9c));fishBody.scale.set(1.7,.65,.55);fishModel.add(fishBody);const tail=new THREE.Mesh(new THREE.ConeGeometry(.16,.28,3),mat(0x627b80));tail.rotation.z=-Math.PI/2;tail.position.x=-.4;fishModel.add(tail);const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,6,5),mat(0x181818));eye.position.set(.23,.05,.11);fishModel.add(eye);fishModel.visible=false;rod.add(fishModel);fishModel.position.set(-.2,.3,-.5);
@@ -1181,7 +1182,7 @@ function storage(title='Peti pribadi'){modal(title,'<p>Simpan atau ambil barang,
 acts.push({x:px,z:pz+4,r:3,t:'Kelola properti pribadi',f:()=>{property();return ''}});
 const rockGeo=new THREE.DodecahedronGeometry(.65,0),rockMat=mat(0x89877d),rockMeshes=[],rockChunks=new Map(),rockDummy=new THREE.Object3D();
 function rockStock(i){const s=eco.rocks[i];if(s.l===0&&NOW()>=s.at+300000)s.l=3+i%4;return s}
-const rockSites=[];{let seed=81731;const rand=()=> (seed=seed*16807%2147483647)/2147483647;for(let t=0;rockSites.length<80&&t<30000;t++){const x=-150+rand()*300,z=-65+rand()*215;if(reserved(x,z)||H(x,z)<.05||H(x,z)>4||rockSites.some(p=>Math.hypot(p[0]-x,p[1]-z)<5))continue;rockSites.push([x,z])}}if(rockSites.length!==80)throw Error('Rock placement capacity');for(let i=0;i<80;i++){const [x,z]=rockSites[i],y=H(x,z);const key=Math.floor(x/32)+','+Math.floor(z/32);if(!rockChunks.has(key))rockChunks.set(key,{x:Math.floor(x/32)*32+16,z:Math.floor(z/32)*32+16,items:[]});const ch=rockChunks.get(key),o={x,z,y,i,ch,slot:ch.items.length,last:-1};ch.items.push(o);rockMeshes.push(o);acts.push({x,z,r:2.1,job:'bahan',t:()=>{const s=rockStock(i);return s.l?'Kumpulkan batu ('+s.l+' tersisa)':'Batu pulih '+fmt(s.at+300000-NOW())},ms:2200,ing:'Mengumpulkan batu',f:()=>{const s=rockStock(i);if(!s.l)return 'Belum pulih';if(!room('batu'))return 'Belum muat';give('batu',1);if(--s.l===0)s.at=NOW();return 'Mengambil batu'}})}
+const rockSites=[];{let seed=81731;const rand=()=> (seed=seed*16807%2147483647)/2147483647;for(let t=0;rockSites.length<80&&t<30000;t++){const x=-150+rand()*300,z=-65+rand()*215;if(reserved(x,z)||H(x,z,true)<.05||H(x,z,true)>4||rockSites.some(p=>Math.hypot(p[0]-x,p[1]-z)<5))continue;rockSites.push([x,z])}}if(rockSites.length!==80)throw Error('Rock placement capacity');for(let i=0;i<rockSites.length;i++){if(!districtArea(...rockSites[i],2))continue;let site=null;for(let z=58;z<=150&&!site;z+=3)for(let x=-146;x<=-82&&!site;x+=3){if(H(x,z)<.08||H(x,z)>4||reserved(x,z)||rockSites.some((p,j)=>j!==i&&Math.hypot(x-p[0],z-p[1])<5))continue;site=[x,z];}if(!site)throw Error('District rock relocation capacity');rockSites[i]=site;}for(let i=0;i<80;i++){const [x,z]=rockSites[i],y=H(x,z);const key=Math.floor(x/32)+','+Math.floor(z/32);if(!rockChunks.has(key))rockChunks.set(key,{x:Math.floor(x/32)*32+16,z:Math.floor(z/32)*32+16,items:[]});const ch=rockChunks.get(key),o={x,z,y,i,ch,slot:ch.items.length,last:-1};ch.items.push(o);rockMeshes.push(o);acts.push({x,z,r:2.1,job:'bahan',t:()=>{const s=rockStock(i);return s.l?'Kumpulkan batu ('+s.l+' tersisa)':'Batu pulih '+fmt(s.at+300000-NOW())},ms:2200,ing:'Mengumpulkan batu',f:()=>{const s=rockStock(i);if(!s.l)return 'Belum pulih';if(!room('batu'))return 'Belum muat';give('batu',1);if(--s.l===0)s.at=NOW();return 'Mengambil batu'}})}
 for(const ch of rockChunks.values()){ch.mesh=new THREE.InstancedMesh(rockGeo,rockMat,ch.items.length);ch.mesh.frustumCulled=false;scene.add(ch.mesh)}
 function refreshRocks(){for(const o of rockMeshes){const s=rockStock(o.i),v=s.l?.65+.35*s.l/(3+o.i%4):.18;if(o.last===v)continue;o.last=v;rockDummy.position.set(o.x,o.y+.25*v,o.z);rockDummy.rotation.set(0,o.i*2.4,0);rockDummy.scale.setScalar(v);rockDummy.updateMatrix();o.ch.mesh.setMatrixAt(o.slot,rockDummy.matrix);o.ch.mesh.instanceMatrix.needsUpdate=true}}
 refreshRocks();setInterval(refreshRocks,1000);
@@ -1222,59 +1223,52 @@ function citizenQuestState(){if(!legacy.citizenQuests||typeof legacy.citizenQues
 function citizenDeliver(id){const n=villagePeople.find(p=>p.id===id);if(!n||citizenQuestState()[id]===true||inv[n.item]<n.qty)return false;inv[n.item]-=n.qty;wal.d+=n.reward;citizenQuestState()[id]=true;return true}
 function citizenTalk(n){modal(n.name+' · '+n.role,'<p>Salve, warga! '+n.tip+'</p><p>Aktivitas: '+livingLabel(n.activity||n.mode)+'</p><p>'+(citizenQuestState()[n.id]===true?'Terima kasih atas bantuanmu.':'Aku membutuhkan '+n.qty+' '+NM[n.item]+'. Imbalan '+n.reward+' D.')+'</p>');btn('greet','Sapa '+n.name+' · relasi '+livingState().rep[n.id],()=>{livingGreet(n);citizenTalk(n)},!livingCanGreet(livingState(),n.id,NOW()));btn('living','Kehidupan desa',livingMenu);if(citizenQuestState()[n.id]!==true)btn('deliver','Serahkan barang',()=>{if(citizenDeliver(n.id))commit();citizenTalk(n)},inv[n.item]<n.qty)}
 // Living citizens: role-specific homes and a game-clock schedule. No quest or economy state mutations.
-const villageHomes=[[109,15],[-61,94],[-27,94]];
 
-const residenceBlocks=[];
-const residencePlans=[
- {style:'farm-longhouse-v5',w:4.6,back:2.0,h:2.22,rise:.62,wall:0xd2bd94,trim:0x846648,left:3.15,right:7.2,rear:3.25,front:5.8,zone:[4.7,1.1,3.5,5.3]},
- {style:'artisan-tall-officina-v5',w:3.8,back:2.7,h:2.85,rise:.91,wall:0xc4ae91,trim:0x654936,left:7.0,right:2.9,rear:3.85,front:4.8,zone:[-4.55,.35,3.45,5.2]},
- {style:'civic-courtyard-v5',w:5.3,back:1.85,h:2.48,rise:.67,wall:0xe1d1b2,trim:0x75654e,left:3.55,right:6.9,rear:3.15,front:5.9,zone:[4.65,1.1,3.4,5.0]}
+/* Residential District V6: replace independent residence placement with a connected cadastral grid. */
+const residenceBlocks=[],districtRoads=[[[ -44,91],[-44,159]],...([110.5,126.5,142.5,158.5].map(z=>[[-72,z],[-16,z]]))];
+const districtLots=[
+ {id:'gaius',name:'Gaius',role:'Petani',slot:0,w:5.7,d:4.6,h:2.35,rise:.58,side:-1,style:'rustic-farm-v6'},
+ {id:'titus',name:'Titus',role:'Pengrajin',slot:1,w:4.5,d:5.6,h:3.05,rise:.96,side:1,style:'timber-officina-v6'},
+ {id:'livia',name:'Livia',role:'Warga',slot:2,w:6.2,d:4.1,h:2.55,rise:.66,side:-1,style:'courtyard-domus-v6'},
+ {id:'lucius',name:'Lucius',role:'Pedagang pangan',slot:3,w:6.0,d:4.5,h:3.0,rise:.75,side:1,style:'taberna-domus-v6'},
+ {id:'marcus',name:'Marcus',role:'Pedagang material',slot:4,w:5.4,d:4.8,h:2.6,rise:.48,side:-1,style:'stone-warehouse-v6'},
+ {id:'dock',name:'Petugas dermaga',role:'Nelayan',slot:5,w:4.8,d:3.7,h:2.2,rise:.42,side:1,style:'fisher-casa-v6'},
+ {id:'herder',name:'Kavling peternak',role:'Peternak',slot:6,w:4.9,d:4.2,h:2.35,rise:.70,side:-1,style:'pastoral-casa-v6',future:true},
+ {id:'cook',name:'Kavling juru masak',role:'Juru masak',slot:7,w:5.1,d:4.8,h:2.65,rise:.78,side:1,style:'culina-domus-v6',future:true}
 ];
 function residenceTerrain(x,z,w,d){let hi=-Infinity,lo=Infinity;for(let a=-w/2;a<=w/2+.001;a+=w/Math.ceil(w/.45))for(let b=-d/2;b<=d/2+.001;b+=d/Math.ceil(d/.45)){const y=H(x+a,z+b);hi=Math.max(hi,y);lo=Math.min(lo,y);}return {hi,lo};}
-function residenceSite(bx,bz,p){
- const fits=(x,z)=>{const bounds=[x-p.left,x+p.right,z-p.rear,z+p.front];if(residenceBlocks.some(q=>bounds[0]<q.bounds[1]+1&&bounds[1]>q.bounds[0]-1&&bounds[2]<q.bounds[3]+1&&bounds[3]>q.bounds[2]-1))return false;
- for(let X=bounds[0]-.5;X<=bounds[1]+.55;X+=.7)for(let Z=bounds[2]-.5;Z<=bounds[3]+.55;Z+=.7){if(!citizenClear(X,Z)||protectedWalkway(X,Z,.15)||villagePeople.some(n=>Math.hypot(n.x-X,n.z-Z)<1.2)||acts.some(a=>!a.plotArea&&Math.hypot(a.x-X,a.z-Z)<.85))return false;}
- const t=residenceTerrain(x,z+(1.5-p.back)/2,p.w,p.back+1.5);return t.hi-t.lo<.65&&citizenClear(x,z+p.front+1.1);};
- for(let r=0;r<=32;r+=2)for(let a=-r;a<=r;a+=2)for(let b=-r;b<=r;b+=2){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;if(fits(bx+a,bz+b))return [bx+a,bz+b];}
- return null;
-}
-function residenceFence(kit,boxList,x1,z1,x2,z2,stone=false){const len=Math.hypot(x2-x1,z2-z1);if(len<.25)return;const n=Math.ceil(len/1.65),wood=0x684b35;for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n,z=z1+(z2-z1)*i/n,y=H(x,z);kit.b(.17,.94,.17,stone?0xb4a48c:wood,x,y+.45,z);kit.b(.23,.09,.23,stone?0xc9bca2:0x8c6a4b,x,y+.94,z);if(i===n)continue;const X=x1+(x2-x1)*(i+1)/n,Z=z1+(z2-z1)*(i+1)/n,Y=H(X,Z);for(const h of stone?[.24,.58]:[.31,.69])kit.rod([x,y+h,z],[X,Y+h,Z],stone?0xb3a38a:0x896648,stone?.20:.105,true);boxList.push([Math.min(x,X)-.11,Math.max(x,X)+.11,Math.min(z,Z)-.11,Math.max(z,Z)+.11]);}}
+function districtLotBounds(p){const row=Math.floor(p.slot/2),z=96+row*16;return p.slot%2?[ -41,-17,z,z+13]:[-71,-47,z,z+13];}
+function residenceFence(kit,boxList,x1,z1,x2,z2,stone=false){const len=Math.hypot(x2-x1,z2-z1),n=Math.ceil(len/2.35),wood=0x614936;if(n<1)return;for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n,z=z1+(z2-z1)*i/n,y=H(x,z);kit.b(.17,.85,.17,stone?0xb4a48c:wood,x,y+.425,z);if(i===n)continue;const X=x1+(x2-x1)*(i+1)/n,Z=z1+(z2-z1)*(i+1)/n,Y=H(X,Z);for(const h of stone?[.20,.52]:[.28,.64])kit.rod([x,y+h,z],[X,Y+h,Z],stone?0xc6b89f:0x896648,stone?.24:.105,true);boxList.push([Math.min(x,X)-.11,Math.max(x,X)+.11,Math.min(z,Z)-.11,Math.max(z,Z)+.11]);}}
+function districtSurface(kit,x,z,w,d,col=0xc6b89f,y=H(x,z)+.035){kit.b(w,.075,d,col,x,y-.0375,z);return y;}
+function districtSign(parent,x,z,label){const cv=document.createElement('canvas');cv.width=256;cv.height=64;const c=cv.getContext('2d');c.fillStyle='#614936';c.fillRect(0,0,256,64);c.fillStyle='#e4d5b3';c.font='bold 22px Georgia';c.textAlign='center';c.fillText(label,128,40);const m=new THREE.Mesh(new THREE.PlaneGeometry(2.65,.62),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.position.set(x,H(x,z)+1.26,z);parent.add(m);}
+function districtRoof(kit,x,y,z,w,d,rise,axis='x'){if(axis==='x')rebuildRoof(kit,x,y,z,w,d,rise,0xa65b43);else{const half=w/2,ang=Math.atan2(rise,half),len=Math.hypot(half,rise);for(const k of [-1,1]){kit.mesh(propGeo.cube,0xa65b43,x+k*half/2,y+rise/2,z,len,.14,d,0,0,-k*ang);kit.b(.12,.16,d,0x614936,x+k*half,y-.02,z);}kit.b(.20,.13,d,0x864e38,x,y+rise,z);}}
+function districtGables(g,x,y,z,w,d,rise,axis,wall){if(axis==='x'){rebuildGable(g,x,y,z,w,d,rise,wall);return;}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute([-w/2,0,0,w/2,0,0,0,rise,0],3));q.computeVertexNormals();for(const k of [-1,1]){const m=new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:wall,side:THREE.DoubleSide}));m.position.set(x,y,z+k*d/2);g.add(m);}}
 function citizenHome(n,i){
- const p=residencePlans[i],anchor=villageHomes[i],site=residenceSite(...anchor,p);if(!site)throw Error('No clear profession block '+n.id);
- const [x,z]=site,g=new THREE.Group();g.name='Profession block · '+n.name;scene.add(g);
- const W=p.w,D=p.back+1.5,Z=z+(1.5-p.back)/2,L=x-W/2,R=x+W/2,B=z-p.back,F=z+1.5,h=p.h,wall=p.wall,trim=p.trim;
- const t=residenceTerrain(x,Z,W,D),y=t.hi+.07;
- masonryBox(W,y-t.lo+.12,D,'plinth',0xb3a38b,x,(y+t.lo-.12)/2,Z,g,'residential');
- const shell=storageKit('Residence structure '+n.id,g),b=shell.b;
- b(W,h,.22,wall,x,y+h/2,B+.11);for(const X of [L+.11,R-.11])b(.22,h,D-.22,wall,X,y+h/2,Z+.11);
- const sw=(W-1.5)/2;for(const sign of [-1,1]){const X=x+sign*(.75+sw/2),window=Math.min(.72,sw-.42);b(sw,1.03,.24,wall,X,y+.515,F-.12);b(sw,h-1.68,.24,wall,X,y+(h+1.68)/2,F-.12);for(const a of [-1,1])b((sw-window)/2,.65,.24,wall,X+a*(sw+window)/4,y+1.355,F-.12);b(window+.10,.09,.29,trim,X,y+1.03,F-.09);b(window+.10,.09,.29,trim,X,y+1.68,F-.09);b(.065,.62,.14,trim,X,y+1.355,F-.04);}
- b(1.5,h-1.94,.24,wall,x,y+(h+1.94)/2,F-.12);b(1.56,.13,.26,trim,x,y+2,F-.08);for(const a of [-1,1])b(.11,1.94,.23,trim,x+a*.73,y+.97,F-.12);
- rebuildRoof(shell,x,y+h,Z,W+.42,D+.40,p.rise,0xa65b43);
- if(i===0){ // Broad low farmhouse, full-width shaded veranda.
-  const py=y+1.97;for(const a of [-1,1])b(.16,1.98,.16,trim,x+a*(W/2-.24),y+.99,F+1.0);shell.mesh(propGeo.cube,0xa65b43,x,py+.14,F+.53,W+.26,.12,1.36,.20);b(W+.2,.14,.16,trim,x,py-.02,F+1.08);
- }else if(i===1){ // Tall narrow house with attic vents and timber braces.
-  b(W,.15,.17,trim,x,y+2.26,F-.03);for(const a of [-.55,0,.55])b(.22,.31,.035,0x514534,x+a,y+2.57,F+.009);for(const a of [-1,1])shell.rod([x+a*(W/2-.22),y+2.28,F+.035],[x+a*.7,y+2.79,F+.035],trim,.09,true);
- }else{ // Wide civic dwelling with masonry portico and private side court.
-  for(const a of [-1,1]){const X=x+a*(W/2-.45);b(.34,.14,.36,0xb7a58b,X,y+.07,F+.85);b(.20,2.06,.22,0xd3c1a3,X,y+1.17,F+.85);b(.34,.13,.36,0xb7a58b,X,y+2.25,F+.85);}
-  shell.mesh(propGeo.cube,0xa65b43,x,y+2.46,F+.46,W+.16,.12,1.26,.20);b(W,.13,.18,0xb6a389,x,y+2.30,F+.85);
- }
- shell.finish();rebuildGable(g,x,y+h,Z,W,D,p.rise,wall);
- const interior=storageKit('Citizen home '+n.id,g);interior.b(.52,.10,1.16,trim,L+.51,y+.74,z-.58);for(const a of [-.42,.42])interior.b(.11,.69,.13,trim,L+.51,y+.345,z-.58+a);
- if(i===0){interior.sack(L+.51,y+.79,z-.8,.48,0xb7a07a);interior.jar(L+.51,y+.79,z-.35,.38,0xb16c47);}
- else if(i===1){interior.b(.42,.08,.48,0xa68256,L+.51,y+.83,z-.78);interior.b(.30,.04,.07,0x9b9c91,L+.51,y+.89,z-.35);}
- else{interior.jar(L+.51,y+.79,z-.78,.42,0xb46d51);interior.mesh(propGeo.tube,0xd2b88c,L+.51,y+.81,z-.31,.16,.045,.16);}interior.finish();
- boxes.push([L+.25,L+.78,z-1.16,z]);
- const walls=[[L,L+.24,B,F],[R-.24,R,B,F],[L,R,B,B+.24],[L,x-.75,F-.24,F],[x+.75,R,F-.24,F]];boxes.push(...walls);
- const floors={x,z,y,l:L,r:R,b:B,f:F};citizenHomeFloors.push(floors);
- const bounds=[x-p.left,x+p.right,z-p.rear,z+p.front],fences=[],yard=storageKit('Private boundaries '+n.id,g);
- const [a,c,e,f]=bounds;residenceFence(yard,fences,a,e,c,e,i===2);residenceFence(yard,fences,a,e,a,f,i===2);residenceFence(yard,fences,c,e,c,f,i===2);residenceFence(yard,fences,a,f,x-1.65,f,i===2);residenceFence(yard,fences,x+1.65,f,c,f,i===2);
- // Open 3.3m gate, no invisible barrier; walk strip follows terrain.
- for(let zz=F+.25;zz<=f+.15;zz+=.61)yard.b(1.34,.055,.55,0xb8a88d,x,H(x,zz)+.04,zz);
- if(i!==1)for(const sign of [-1,1]){const X=x+sign*(W/2-(i===0?.24:.45)),Z=F+(i===0?1.0:.85),r=i===0?.09:.17;boxes.push([X-r,X+r,Z-r,Z+r]);}const porchEnd=F+(i===1?.30:1.25),porchY=y-.035;yard.b(i===1?1.65:W-.08,.11,porchEnd-F,0xb9a78c,x,porchY-.055,(F+porchEnd)/2);citizenHomeFloors.push({x,z,y:porchY,l:x-(i===1?.825:W/2-.04),r:x+(i===1?.825:W/2-.04),b:F,f:porchEnd});
- yard.finish();boxes.push(...fences);
- const zone={x:x+p.zone[0],z:z+p.zone[1],w:p.zone[2],d:p.zone[3]};
- const lot={id:n.id,bounds,g,fences,zone,gate:[x,f],plan:p,porchEnd};residenceBlocks.push(lot);
- return {g,x,z,y,entry:[x,z+2.2],rest:[x,z+.4],walls,style:p.style,interior:interior.g,lot,L,R,B,F};
+ const p=districtLots[i],bounds=districtLotBounds(p),[a,c,e,f]=bounds,x=(a+c)/2+p.side*5.7,z=e+p.d/2+1.15,g=new THREE.Group();g.name='District · '+p.name;scene.add(g);
+ const W=p.w,D=p.d,B=z-D/2,F=z+D/2,L=x-W/2,R=x+W/2,h=p.h,y=H(x,z)+.12,doorZ=F-.12,wall=p.id==='marcus'?0xc6b89f:p.id==='livia'||p.id==='lucius'?0xe1d1b2:0xd2bd94,wood=0x614936;
+ const shell=storageKit('Residence structure '+p.id,g),b=shell.b;const axis=['titus','dock','cook'].includes(p.id)?'z':'x';
+ b(W,.17,D,0xb4a48b,x,y-.085,z);b(W,h,.24,wall,x,y+h/2,B+.12);
+ for(const X of [L+.12,R-.12])b(.24,h,D-.24,wall,X,y+h/2,z+.12);
+ const sw=(W-1.5)/2;for(const k of [-1,1]){const X=x+k*(.75+sw/2),ww=p.id==='marcus'?.48:p.id==='dock'?.54:.78;b(sw,1.03,.24,wall,X,y+.515,doorZ);b(sw,h-1.68,.24,wall,X,y+(h+1.68)/2,doorZ);for(const t of [-1,1])b((sw-ww)/2,.65,.24,wall,X+t*(sw+ww)/4,y+1.355,doorZ);b(ww+.12,.10,.30,wood,X,y+1.03,doorZ+.04);b(ww+.12,.10,.30,wood,X,y+1.68,doorZ+.04);b(.07,.64,.17,wood,X,y+1.355,doorZ+.07);}
+ b(1.5,h-1.94,.24,wall,x,y+(h+1.94)/2,doorZ);b(1.56,.12,.26,wood,x,y+2,doorZ+.04);for(const k of [-1,1])b(.12,1.94,.24,wood,x+k*.73,y+.97,doorZ+.02);
+ districtRoof(shell,x,y+h,z,W+.38,D+.38,p.rise,axis);
+ // Structural identities: verandah, tall gable, colonnade, loft, stone buttresses, utility lean-to.
+ const porch=p.id==='gaius'?1.45:p.id==='livia'||p.id==='lucius'?1.30:p.id==='herder'?1.10:.55;
+ if(['gaius','livia','lucius','herder'].includes(p.id)){const ph=p.id==='gaius'?1.96:2.10;for(const k of [-1,1]){const X=x+k*(W/2-.25),Z=F+porch-.14;b(p.id==='livia'?.30:.18,ph,.20,p.id==='livia'?0xc6b89f:wood,X,y+ph/2,Z);boxes.push([X-.15,X+.15,Z-.12,Z+.12]);}shell.mesh(propGeo.cube,0xa65b43,x,y+ph+.12,F+porch/2,W+.22,.12,porch+.18,.18);}
+ if(p.id==='titus'||p.id==='lucius'){for(const k of [-1,0,1])b(.27,.34,.055,0x574434,x+k*.61,y+h-.39,F+.025);b(W,.15,.17,wood,x,y+h-.77,F+.03);}
+ if(p.id==='marcus'){for(const k of [-1,1])b(.40,2.22,.34,0xb3a38a,x+k*(W/2-.15),y+1.11,F+.06);}
+ if(p.id==='dock'){shell.mesh(propGeo.cube,0xa65b43,x,y+2.02,F+.42,W*.7,.12,.94,.17);}
+ if(p.id==='cook'){b(.65,1.10,.65,0xb4a48b,x+W/2-.63,y+h+.40,z-.6);b(.79,.13,.79,0xa65b43,x+W/2-.63,y+h+.96,z-.6);}
+ shell.finish();districtGables(g,x,y+h,z,W,D,p.rise,axis,wall);
+ const interior=storageKit('Citizen home '+p.id,g);interior.b(.62,.12,1.35,wood,L+.52,y+.74,z-.50);for(const k of [-.48,.48])interior.b(.12,.68,.14,wood,L+.52,y+.34,z-.50+k);interior.jar(L+.52,y+.80,z-.65,.42,0xa65b43);interior.finish();
+ boxes.push([L+.21,L+.83,z-1.17,z+.17]);const walls=[[L,L+.24,B,F],[R-.24,R,B,F],[L,R,B,B+.24],[L,x-.75,F-.24,F],[x+.75,R,F-.24,F]];boxes.push(...walls);
+ citizenHomeFloors.push({x,z,y,l:L,r:R,b:B,f:F});const fence=[],k=storageKit('District boundaries '+p.id,g);
+ residenceFence(k,fence,a,e,c,e,p.id==='livia'||p.id==='marcus');residenceFence(k,fence,a,e,a,f);residenceFence(k,fence,c,e,c,f);residenceFence(k,fence,a,f,x-1.6,f);residenceFence(k,fence,x+1.6,f,c,f);
+ for(const q of [-1,1])k.b(.34,1.28,.34,0xc6b89f,x+q*1.60,H(x,f)+.64,f);
+ districtSurface(k,x,(F+f)/2,1.6,f-F,0xb9a78d);districtSurface(k,x,F+porch/2,W-.08,porch,0xc6b89f,y-.035);citizenHomeFloors.push({x,z,y:y-.035,l:L+.04,r:R-.04,b:F,f:F+porch});
+ const signX=x+p.side*2.25;k.b(.13,1.6,.13,wood,signX,H(signX,f)+.8,f-.28);k.finish();districtSign(g,signX,f-.24,'A0'+(p.slot+1)+' · '+p.name);boxes.push(...fence);
+ const X=(a+c)/2-p.side*5.45,Z=e+5.9,zone={x:X,z:Z,w:8.4,d:9.2};const lot={id:p.id,bounds,g,fences:fence,zone,gate:[x,f],plan:p,porchEnd:F+porch};residenceBlocks.push(lot);
+ const entry=[x,F+.82],rest=[x+.46,F-.74],threshold=[x,F-.73];return {g,x,z,y,entry,rest,threshold,walls,style:p.style,interior:interior.g,lot,L,R,B,F};
 }
 
 function citizenClear(x,z){
@@ -1615,7 +1609,7 @@ function citizenPose(n,moving,mode,dt){n.phase+=dt*(moving?8:2.2);const rig=n.g.
  const pose=titusGait(rig.gaitPhase,rig.gaitBlend,stride,rig.longDress?.075:.13);applyTitusGait(rig,pose);
  for(let i=0;i<2;i++){const wave=Math.cos((rig.gaitPhase+i*.5)*Math.PI*2),arm=moving?wave*rig.fit.swing:work?(i===1?-.54+Math.sin(n.phase*1.6)*.34:-.34):(i===0?-.08:.04);rig.arms[i].rotation.y*=1-blend;rig.elbows[i].rotation.y*=1-blend;rig.elbows[i].rotation.z*=1-blend;rig.arms[i].rotation.x+=(arm-rig.arms[i].rotation.x)*blend;rig.elbows[i].rotation.x+=((work?-.48: moving?-.12:(i===0?-.16:-.08))-rig.elbows[i].rotation.x)*blend;}rig.body.position.y=(rig.baseBodyY||0)+(moving?Math.abs(Math.sin(n.phase))*.008:Math.sin(n.phase)*.002);rig.body.rotation.z+=((moving?Math.cos(rig.gaitPhase*2*Math.PI)*rig.fit.sway:.014+Math.sin(n.phase*.25)*.006)-rig.body.rotation.z)*blend;rig.body.rotation.y+=((moving?Math.cos(rig.gaitPhase*2*Math.PI)*rig.fit.swing*.15:0)-rig.body.rotation.y)*blend;for(let j=0;j<2;j++){rig.arms[j].rotation.z+=(((j?1:-1)*(moving?.045:.075))-rig.arms[j].rotation.z)*blend;}rig.head.rotation.x=work?.06:Math.sin(n.phase*.4)*.014;rig.head.rotation.y+=( (moving||n.talking?0:Math.sin(n.phase*.36)*.075)-rig.head.rotation.y)*blend;livingPose(rig,n,moving,mode,dt);return;}for(let i=0;i<2;i++){const sign=i?1:-1,walk=moving?Math.sin(n.phase+i*Math.PI)*.38:0;n.legs[i].rotation.x+=(walk-n.legs[i].rotation.x)*Math.min(1,dt*9);let arm=-walk*.7;if(!moving&&mode==='work')arm=-.30+Math.sin(n.phase*1.5+i*.6)*.20;if(!moving&&mode==='rest')arm=-.11;n.arms[i].rotation.x+=(arm-n.arms[i].rotation.x)*Math.min(1,dt*8);}}
 for(const [i,n] of villagePeople.entries()){
- n.work=[n.x,n.z];n.home=citizenHome(n,i);n.rest=i===0?[92,24]:i===1?[-49,80]:[-42,80];n.mode='work';n.phase=0;n.route=[];n.retry=0;
+ n.home=citizenHome(n,i);n.work=i===0?[n.home.lot.zone.x-4.8,n.home.lot.zone.z]:i===1?[-48,89]:[-44,72];n.x=n.work[0];n.z=n.work[1];n.rest=[n.home.x-2.1,n.home.F+2.1];n.mode='work';n.phase=0;n.route=[];n.retry=0;
  n.g=buildTitus(n.id);n.g.position.set(n.x,H(n.x,n.z),n.z);scene.add(n.g);
  const meshes=n.g.children.filter(m=>m.isMesh);const pivot=(parts,x,y)=>{const g=new THREE.Group();g.position.set(x,y,0);n.g.add(g);for(const m of parts){m.position.x-=x;m.position.y-=y;g.add(m);}return g;};
  if(n.g.userData.artisan){n.legs=n.g.userData.artisan.legs;n.arms=n.g.userData.artisan.arms;}else{n.legs=[-1,1].map(k=>pivot(meshes.filter(m=>m.position.x*k>.05&&m.position.y<.7),k*.14,.65));n.arms=[-1,1].map(k=>pivot(meshes.filter(m=>m.position.x*k>.28&&m.position.y>.7&&m.position.y<1.4),k*.40,1.33));}
@@ -1623,10 +1617,10 @@ for(const [i,n] of villagePeople.entries()){
 }
 // Protect full road width, Forum customer lane and all citizen home entrances.
 function protectedWalkway(x,z,margin=0){
- if(roadDistance(x,z)<3.25+margin||founderPathDistance(x,z)<1.15+margin)return true;
+ if(roadDistance(x,z)<3.25+margin||founderPathDistance(x,z)<1.15+margin||districtRoads.some(pts=>{const [a,b]=pts[0],[c,d]=pts[1],X=c-a,Z=d-b,t=Math.max(0,Math.min(1,((x-a)*X+(z-b)*Z)/(X*X+Z*Z)));return Math.hypot(x-a-X*t,z-b-Z*t)<1.45+margin;}))return true;
  if(z>=63-margin&&z<=67+margin&&x>=-54-margin&&x<=-34+margin)return true;
  if(Math.abs(x-forumLayout.loading.x)<1.5+margin&&Math.abs(z-forumLayout.loading.z)<1.3+margin)return true;
- if(villagePeople.some(n=>n.home&&Math.abs(x-n.home.x)<.95+margin&&z>=n.home.z+1.15-margin&&z<=(n.home.lot?.gate[1]??n.home.z+4)+.7+margin))return true;
+ if(villagePeople.some(n=>n.home&&Math.abs(x-n.home.x)<.95+margin&&z>=n.home.F-.35-margin&&z<=(n.home.lot?.gate[1]??n.home.z+4)+.7+margin))return true;
  return false;
 }
 function livingRestSite(n){const [x,z]=n.rest;for(let r=0;r<=9;r++)for(const [dx,dz] of [[r,0],[-r,0],[0,r],[0,-r],[r,r],[-r,r],[r,-r],[-r,-r]])if(!protectedWalkway(x+dx,z+dz,.8)&&citizenClear(x+dx,z+dz)&&citizenClear(x+dx,z+dz+.5))return [x+dx,z+dz];return n.work.slice();}
@@ -1648,7 +1642,7 @@ function npcStep(n,tx,tz,dt,cap=1.5,owner=null,peersOverride=null){
  }
  n.speed=Math.max(0,n.speed-3*dt);n.g.rotation.y=navTurn(old,aim,dt);return 0;
 }
-for(const n of villagePeople){n.rest=livingRestSite(n);if(n.id!=='livia'&&!protectedWalkway(...n.rest,.8)){const [x,z]=n.rest,y=H(x,z),g=new THREE.Group();g.position.set(x,y,z);scene.add(g);const seatKit=storageKit('Private bench V4 '+n.id,g);seatKit.b(.86,.08,.45,0xa98359,0,.275,0);for(const a of [-.31,.31])seatKit.b(.16,.24,.36,0xb0a18c,a,.12,0);seatKit.finish();n.bench=g;}const h=n.home,bed=new THREE.Group();bed.position.set(h.x+.46,h.y,h.z-.12);h.g.add(bed);box(.68,.14,1.94,0x765333,0,.31,0,bed);for(const x of [-.26,.26])for(const z of [-.80,.80])box(.10,.25,.10,0x624930,x,.125,z,bed);box(.64,.09,1.90,0xc0aa80,0,.425,0,bed);box(.57,.085,.37,0xb3a08a,0,.51,-.73,bed);n.home.rest=[h.x+.46,h.z+.77];n.home.threshold=[h.x,h.z+.65];n.home.bed=bed;}
+for(const n of villagePeople){n.rest=livingRestSite(n);if(n.id!=='livia'&&!protectedWalkway(...n.rest,.8)){const [x,z]=n.rest,y=H(x,z),g=new THREE.Group();g.position.set(x,y,z);scene.add(g);const seatKit=storageKit('Private bench V4 '+n.id,g);seatKit.b(.86,.08,.45,0xa98359,0,.275,0);for(const a of [-.31,.31])seatKit.b(.16,.24,.36,0xb0a18c,a,.12,0);seatKit.finish();n.bench=g;}const h=n.home,bed=new THREE.Group();bed.position.set(h.x+.46,h.y,h.F-1.63);h.g.add(bed);box(.68,.14,1.94,0x765333,0,.31,0,bed);for(const x of [-.26,.26])for(const z of [-.80,.80])box(.10,.25,.10,0x624930,x,.125,z,bed);box(.64,.09,1.90,0xc0aa80,0,.425,0,bed);box(.57,.085,.37,0xb3a08a,0,.51,-.73,bed);n.home.rest=[h.x+.46,h.F-.74];n.home.threshold=[h.x,h.F-.73];n.home.bed=bed;}
 const socialSites={};const pair=villagePeople.filter(n=>n.id!=='gaius');let meeting=null;for(let r=0;r<=6&&!meeting;r++)for(const [dx,dz] of [[0,0],[r,0],[-r,0],[0,r],[0,-r]]){const x=-46+dx,z=81+dz;if(!meeting&&citizenClear(x-.7,z)&&citizenClear(x+.7,z))meeting=[x,z];}for(const n of villagePeople){socialSites[n.id]=n.id==='gaius'||!meeting?n.rest:[meeting[0]+(n.id==='titus'?-.7:.7),meeting[1]];}
 // World Interaction: reversible physical doors, public seating and meals.
 const worldDoors=[],worldFacilities=[],worldStations=[],worldSolids=villagePeople.filter(n=>n.bench).map(n=>({x:n.rest[0],z:n.rest[1],w:.43,d:.225,angle:0,owner:n.id}));let worldSeat=null;
@@ -1677,51 +1671,61 @@ function worldStation(n){const [x,z]=n.work,site=worldSite(x,z,[[0,.78],[.78,0],
  const station={x:X,z:Z,g,role:k};worldStations.push(station);n.station=station;
 }
 function worldInit(){
- for(const n of villagePeople){const h=n.home,pivot=new THREE.Group();pivot.position.set(h.x-.69,h.y,h.z+1.38);h.g.add(pivot);const leaf=storageKit('Hinged door '+n.id,pivot);leaf.b(1.36,1.92,.09,0x79583d,.68,.96,0);for(const Y of [.30,1.62])leaf.b(1.28,.10,.12,0x553b2a,.68,Y,0);leaf.b(.075,.095,.10,0xa98950,1.18,.92,.07);leaf.finish();const d={x:h.x,z:h.z+1.38,pivot,state:{angle:0,hold:0},owner:n.id};worldDoors.push(d);h.door=d;acts.push({x:d.x,z:d.z,r:1.85,t:()=>d.state.hold>0?'Tutup pintu '+n.name:'Buka pintu '+n.name,f:()=>worldDoorAction(d)});
+ for(const n of villagePeople){const h=n.home,pivot=new THREE.Group();pivot.position.set(h.x-.69,h.y,h.F-.12);h.g.add(pivot);const leaf=storageKit('Hinged door '+n.id,pivot);leaf.b(1.36,1.92,.09,0x79583d,.68,.96,0);for(const Y of [.30,1.62])leaf.b(1.28,.10,.12,0x553b2a,.68,Y,0);leaf.b(.075,.095,.10,0xa98950,1.18,.92,.07);leaf.finish();const d={x:h.x,z:h.F-.12,pivot,state:{angle:0,hold:0},owner:n.id};worldDoors.push(d);h.door=d;acts.push({x:d.x,z:d.z,r:1.85,t:()=>d.state.hold>0?'Tutup pintu '+n.name:'Buka pintu '+n.name,f:()=>worldDoorAction(d)});
  // Public seating at a clear site separated from the NPC's private rest bench.
  const [x,z]=n.rest,site=worldSite(x,z,[[2,0],[-2,0],[0,2],[0,-2],[2,2],[-2,2],[3,0],[-3,0],[3,2],[-3,2],[0,3],[0,-3],[4,0],[-4,0],[5,0],[-5,0],[6,0],[-6,0],[4,3],[-4,3],[4,-3],[-4,-3],[7,0],[-7,0]],true);if(site){const [X,Z]=site,y=H(X,Z),g=new THREE.Group();g.position.set(X,y,Z);scene.add(g);const kit=storageKit('Public rest '+n.id,g);kit.b(.95,.09,.46,0xb18a60,0,.40,0);for(const a of [-.36,.36]){kit.b(.16,.36,.38,0xb0a18c,a,.18,0);kit.b(.09,.35,.10,0x795b3d,a,.59,-.19);}kit.b(.95,.14,.085,0xa07a53,0,.71,-.19);kit.b(.95,.075,.55,0xa48159,0,.73,.82);for(const a of [-.36,.36])kit.b(.15,.69,.44,0xb0a18c,a,.345,.82);kit.finish();const f={id:n.id,x:X,z:Z,g};worldFacilities.push(f);worldSolids.push({x:X,z:Z,w:.475,d:.23,angle:0},{x:X,z:Z+.82,w:.475,d:.275,angle:0});acts.push({x:X,z:Z,r:1.65,t:'Duduk di bangku umum',f:()=>worldSeatStart(f)?'Duduk · tekan E atau bergerak untuk berdiri':'Bangku belum dapat digunakan'});acts.push({x:X,z:Z+.82,r:1.7,t:'Gunakan meja umum',f:()=>{worldMeal(f);return ''}});}
  worldStation(n);
  }
 }
 worldInit();
-const residenceYards=[];
 
+const residenceYards=[],districtExtraHomes={};
+for(let i=3;i<districtLots.length;i++){const p=districtLots[i];districtExtraHomes[p.id]=citizenHome(p,i);const h=districtExtraHomes[p.id],k=storageKit('Private sleeping furniture '+p.id,h.g);k.b(.73,.22,1.94,0x614936,h.x+.52,h.y+.24,h.F-1.63);k.b(.69,.12,1.88,0xc6b89f,h.x+.52,h.y+.41,h.F-1.63);k.b(.62,.12,.39,0xe0d3b5,h.x+.52,h.y+.53,h.F-2.31);k.b(1.36,1.92,.10,0x79583d,h.x,h.y+.96,h.F-.12);k.finish();}
 function buildResidenceYard(n){
- const h=n.home,o=h.lot.zone,{x,z,w,d}=o,kit=storageKit('Residence profession yard · '+n.id,h.g),b=kit.b,soil=0x80634a,wood=0x614936,stone=0xc6b89f;
- const ground=(X,Z)=>H(X,Z), y=ground(x,z),solids=[];const solidAt=(X,Z,W,D)=>{const f={x:X,z:Z,w:W/2,d:D/2,angle:0};worldSolids.push(f);solids.push(f);return f;};
- // Each yard has one primary work surface and profession-specific secondary zones.
- const slab=(X,Z,W,D)=>{const t=residenceTerrain(X,Z,W,D),Y=t.hi+.06;b(W,Y-t.lo+.08,D,stone,X,(Y+t.lo-.08)/2,Z);citizenHomeFloors.push({x:X,z:Z,y:Y,l:X-W/2,r:X+W/2,b:Z-D/2,f:Z+D/2});return Y;};
- if(n.id==='gaius'){
-  for(const a of [-.86,.86])for(const dz of [-1.1,.65]){const X=x+a,Z=z+dz,Y=ground(X,Z);b(1.38,.10,1.50,soil,X,Y+.035,Z);solidAt(X,Z,1.38,1.50);for(let i=0;i<4;i++)for(const j of [-.38,.38]){const A=X-.48+i*.32,B=Z+j,C=ground(A,B)+.10;if(a<0){for(let q=0;q<3;q++)kit.mesh(propGeo.round,[0x728b49,0x87945e,0x596d42][q],A+Math.cos(q*2.1)*.065,C+.06,B+Math.sin(q*2.1)*.065,.12,.06,.12,0,q,.32);}else{kit.mesh(propGeo.tube,0x8f8a4f,A,C+.19,B,.016,.38,.016);kit.mesh(propGeo.round,0xc5a65d,A,C+.42,B,.043,.12,.043);}}}
-  const Z=z-2.0,Y=ground(x,Z);for(const a of [-1.1,1.1])b(.12,1.4,.12,wood,x+a,Y+.7,Z);b(2.35,.11,.10,wood,x,Y+1.4,Z);solidAt(x,Z,2.35,.14);for(let i=0;i<5;i++){const X=x-.8+i*.4;for(let j=0;j<3;j++)kit.mesh(propGeo.tube,0xbe9c55,X+(j-1)*.05,Y+1.13,Z,.027,.39,.027,0,0,(j-1)*.13);}
- }else if(n.id==='titus'){
-  const Z=z-.8,Y=slab(x,Z,w,2.9),top=Y+2.42;
-  b(w,2.70,.16,0xc1ad91,x,Y+1.35,Z-1.37);solidAt(x,Z-1.37,w,.16);for(const a of [-1,1]){b(.20,2.20,.20,wood,x+a*(w/2-.14),Y+1.10,Z+1.28);b(.18,2.70,.18,wood,x+a*(w/2-.14),Y+1.35,Z-1.28);solidAt(x+a*(w/2-.14),Z+1.28,.20,.20);}kit.mesh(propGeo.cube,0xa65b43,x,top+.03,Z,w+.24,.13,3.2,.19);
-  b(2.7,.13,.69,0x956e47,x,Y+.86,Z-.48);solidAt(x,Z-.48,2.7,.69);for(const a of [-1,1])b(.15,.79,.55,wood,x+a*1.03,Y+.395,Z-.48);for(let i=0;i<4;i++)b(1.45,.08,.20,0xb48d58,x-.40,Y+.97+i*.085,Z-.48);b(.42,.12,.24,0x797b73,x+.85,Y+.98,Z-.40);
-  for(const a of [-.86,.86]){b(.18,1.02,.16,wood,x+a,Y+.51,Z-1.14);for(let i=0;i<3;i++)b(.72,.06,.11,0xb39566,x+a,Y+.40+i*.26,Z-1.12);}
-  const zz=z+1.66,yy=ground(x,zz);solidAt(x,zz,2.2,.35);for(let j=0;j<4;j++)b(2.2,.11,.35,0xa67d4c,x,yy+.14+j*.12,zz);
+ const h=n.home,o=h.lot.zone,{x,z,w,d}=o,p=h.lot.plan,kit=storageKit('Profession compound '+p.id,h.g),b=kit.b,y=H(x,z),wood=0x614936,stone=0xc6b89f,soil=0x80634a,solids=[];
+ const solid=(X,Z,W,D)=>{const f={x:X,z:Z,w:W/2,d:D/2,angle:0};worldSolids.push(f);solids.push(f);};
+ const slab=(X,Z,W,D,c=stone)=>districtSurface(kit,X,Z,W,D,c,y+.055);
+ const table=(X,Z,W,D,Y=y)=>{b(W,.11,D,0x95724b,X,Y+.77,Z);for(const a of [-1,1])for(const k of [-1,1])b(.13,.72,.13,wood,X+a*(W/2-.16),Y+.36,Z+k*(D/2-.12));solid(X,Z,W,D);};
+ const shelter=(X,Z,W,D,H=2.3)=>{slab(X,Z,W,D);for(const a of [-1,1])for(const k of [-1,1]){const xx=X+a*(W/2-.16),zz=Z+k*(D/2-.16),hh=H-k*.24;b(.20,hh,.20,wood,xx,y+.055+hh/2,zz);solid(xx,zz,.2,.2);}b(W,H+.20,.18,0xd2bd94,X,y+(H+.20)/2,Z-D/2+.09);solid(X,Z-D/2+.09,W,.18);kit.mesh(propGeo.cube,0xa65b43,X,y+H+.08,Z,W+.30,.14,D+.25,.14);};
+ const fence=(A,B,C,D)=>{const cols=[];residenceFence(kit,cols,A,B,C,D);boxes.push(...cols);};
+ if(p.id==='gaius'){
+  for(const a of [-2.35,0,2.35]){const X=x+a,Z=z+1.25;b(1.85,.10,4.1,soil,X,y+.025,Z);solid(X,Z,1.85,4.1);for(let j=0;j<7;j++)for(const k of [-.48,.48]){const XX=X+k,ZZ=Z-1.65+j*.55;if(a===-2.35){for(let q=0;q<3;q++)kit.mesh(propGeo.round,[0x596d42,0x87945e,0x708650][q],XX+Math.cos(q*2.1)*.075,y+.16,ZZ+Math.sin(q*2.1)*.075,.15,.075,.15,0,q,.32);}else{kit.mesh(propGeo.tube,0xa69b55,XX,y+.29,ZZ,.018,.54,.018);kit.mesh(propGeo.round,0xd0ae60,XX,y+.55,ZZ,.05,.14,.05);}}}
+  shelter(x,z-3.1,5.5,1.8,1.95);for(const a of [-1.6,0,1.6])kit.sack(x+a,y+.06,z-3.15,.62,0xbca77e);for(const a of [-1,1])kit.rod([x+a*2.1,y+.12,z-1.5],[x+a*2.1,y+1.65,z-1.5],wood,.11,true);b(4.35,.10,.10,wood,x,y+1.63,z-1.5);for(let i=0;i<6;i++)kit.mesh(propGeo.tube,0xc6a15a,x-1.7+i*.68,y+1.33,z-1.5,.12,.45,.12,0,0,.10);
+ }else if(p.id==='titus'){
+  shelter(x,z-1.65,7.1,4.9,2.75);table(x,z-2.3,4.3,.95);for(let j=0;j<4;j++)b(2.4,.10,.25,0xb58b57,x-.6,y+.89+j*.11,z-2.3);b(.55,.16,.28,0x85847b,x+1.45,y+.89,z-2.3);
+  for(const a of [-1,1]){const X=x+a*2.8;for(let j=0;j<4;j++)b(.35,.11,2.75,0xa67d4c,X,y+.15+j*.12,z+2.55);solid(X,z+2.55,.65,2.8);}table(x,z+1.25,2.8,.70);
+ }else if(p.id==='livia'){
+  slab(x,z,7.5,7.6);for(const a of [-1,1])for(const k of [-1,1]){b(.20,2.25,.20,wood,x+a*2.4,y+1.13,z+k*2.2);solid(x+a*2.4,z+k*2.2,.2,.2);}for(const a of [-1,1])b(.20,.18,4.7,wood,x+a*2.4,y+2.29,z);for(let j=0;j<7;j++){b(5.1,.12,.13,wood,x,y+2.41,z-2.15+j*.72);if(j%2===0)kit.mesh(propGeo.round,0x72864d,x-1.7,y+2.45,z-2.15+j*.72,.83,.12,.35);}
+  table(x,z,2.2,.92);for(const a of [-1,1]){b(2.2,.14,.38,0xa17f54,x,y+.41,z+a*.85);solid(x,z+a*.85,2.2,.38);}for(const a of [-1,1]){const X=x+a*2.9;b(1.05,.26,2.9,stone,X,y+.13,z);solid(X,z,1.05,2.9);for(let j=0;j<4;j++)kit.mesh(propGeo.round,0x87945e,X,y+.39,z-.96+j*.64,.32,.27,.28);}
+ }else if(p.id==='lucius'){
+  shelter(x,z+1.9,7.2,3.6,2.45);table(x,z+2.55,5.1,.78);for(const a of [-1,0,1]){kit.basket(x+a*1.55,y+.83,z+2.55,.69);}
+  for(const a of [-1,1])for(let j=0;j<3;j++){kit.crate(x+a*2.6,y,z-2.7+j*.75,.72,.57,.64);solid(x+a*2.6,z-2.7+j*.75,.72,.64);}for(let j=0;j<4;j++)kit.sack(x-1.1+j*.73,y,z-2.4,.69,0xc4ad82);
+  kit.mesh(propGeo.cube,0xc9b58f,x,y+2.30,z+4.10,6.8,.07,1.25,.28);
+ }else if(p.id==='marcus'){
+  shelter(x,z-2.0,7.4,3.8,2.55);for(const a of [-2.5,0,2.5]){for(let j=0;j<3;j++)b(1.65,.22,1.04,0xb4a996,x+a,y+.11+j*.24,z-2.15);solid(x+a,z-2.15,1.65,1.04);}for(const a of [-2.5,0,2.5]){for(let j=0;j<5;j++)b(1.8,.12,.70,0xa68050,x+a,y+.10+j*.13,z+2.3);solid(x+a,z+2.3,1.8,.70);}table(x,z+.3,1.6,.85);
+ }else if(p.id==='dock'){
+  shelter(x,z-3,6.6,2.0,1.95);for(const a of [-2,0,2])kit.basket(x+a,y+.06,z-3,.68);for(const a of [-2.65,2.65]){b(.16,2.0,.16,wood,x+a,y+1,z-1.15);solid(x+a,z-1.15,.16,.16);}b(5.5,.13,.13,wood,x,y+2,z-1.15);
+  for(let j=0;j<10;j++){const X=x-2.25+j*.5;kit.rod([X,y+1.97,z-1.15],[X+.20,y+.72,z-.85],0xcbb68e,.025);}for(let j=0;j<4;j++)b(5.0,.025,.025,0xcbb68e,x,y+.85+j*.31,z-1.02);
+  table(x,z+1.85,3.3,1.0);for(let j=0;j<5;j++)kit.mesh(propGeo.round,0x829b9c,x-1.20+j*.60,y+.86,z+1.85,.13,.065,.27,0,.3,0);for(const a of [-2.9,2.9]){kit.basket(x+a,y,z+3.5,.75);solid(x+a,z+3.5,.6,.6);}
+ }else if(p.id==='herder'){
+  shelter(x,z-2.7,6.6,2.8,2.15);fence(x-3.45,z-.9,x-3.45,z+3.8);fence(x+3.45,z-.9,x+3.45,z+3.8);fence(x-3.45,z+3.8,x-1.1,z+3.8);fence(x+1.1,z+3.8,x+3.45,z+3.8);b(2.6,.33,.65,0x896648,x,y+.17,z-2.2);solid(x,z-2.2,2.6,.65);for(let j=0;j<3;j++)b(1.05,.37,.7,0xc1a15d,x-2+j*1.05,y+.19,z-3.4);table(x,z+1.1,1.5,.65);
  }else{
-  const Z=z-.60,Y=slab(x,Z,w,3.25);
-  for(const a of [-1,1])for(const dz of [-1.35,1.35]){b(.18,2.13,.18,wood,x+a*(w/2-.2),Y+1.065,Z+dz);solidAt(x+a*(w/2-.2),Z+dz,.18,.18);}
-  for(const a of [-1,1])b(.20,.16,3.05,wood,x+a*(w/2-.2),Y+2.12,Z);
-  for(let i=0;i<6;i++){const zz=Z-1.38+i*.55;b(w+.14,.12,.13,wood,x,Y+2.21,zz);if(i%2===0)kit.mesh(new THREE.DodecahedronGeometry(1,0),0x70824e,x-.5,Y+2.24,zz,.7,.14,.29);}
-  b(1.5,.09,.75,0x95724b,x,Y+.74,Z);solidAt(x,Z,1.5,.75);for(const a of [-.54,.54])b(.14,.69,.58,wood,x+a,Y+.345,Z);for(const a of [-.72,.72]){b(1.45,.09,.28,0xa17f54,x,Y+.40,Z+a);solidAt(x,Z+a,1.45,.28);for(const k of [-.52,.52])b(.12,.36,.22,wood,x+k,Y+.18,Z+a);}
-  kit.jar(x-.42,Y+.79,Z,.41,0xb56c48);kit.mesh(propGeo.tube,0xd3b78d,x+.33,Y+.81,Z,.18,.04,.18);
-  const zz=z+1.73,yy=ground(x,zz);for(const a of [-.75,.75]){b(1.2,.22,.72,0xb3a38b,x+a,yy+.11,zz);solidAt(x+a,zz,1.2,.72);for(let j=0;j<3;j++)kit.mesh(propGeo.round,0x718750,x+a-.36+j*.36,yy+.32,zz,.23,.20,.23);}
+  shelter(x,z-2.65,7.1,3.1,2.55);b(1.45,.82,1.35,0xb4a48b,x+2.2,y+.41,z-2.75);kit.mesh(new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),0xc6b89f,x+2.2,y+.82,z-2.75,.73,.64,.73);b(.47,.48,.06,0x443327,x+2.2,y+1.04,z-2.08);solid(x+2.2,z-2.75,1.45,1.35);table(x-1.15,z-2.5,2.9,.78);for(const a of [-1.8,1.8])for(const k of [0,2.5]){table(x+a,z+k,1.6,.77);kit.jar(x+a,y+.83,z+k,.39,0xa65b43);}
  }
- kit.finish();residenceYards.push({id:n.id,x,z,g:kit.g,solid:solids[0],solids});
- const title={gaius:'Lahan tani Gaius',titus:'Officina pribadi Titus',livia:'Peristyle Livia'}[n.id];acts.push({x,z,r:Math.max(w,d)/2+1.1,t:title,f:()=>{const state=livingState(),stock=n.id==='gaius'?['gandum','sayur']:n.id==='titus'?['papan']:[];modal(title,'<p>Blok pribadi · '+n.role+' · '+livingLabel(n.activity||n.mode)+'</p>'+stock.map(k=>'<p>Gudang bersama · '+NM[k]+': '+state.stock[k]+'/40</p>').join('')+'<p>Produksi tetap mengikuti jadwal kerja yang sudah ada.</p>');return ''}});
+ kit.finish();residenceYards.push({id:p.id,x,z,g:kit.g,solid:solids[0],solids});
+ acts.push({x,z:z+4.6,r:2.0,t:p.future?'Kavling '+p.role:p.name+' · '+p.role,f:()=>{const st=livingState(),f=marketFinance();modal('A0'+(p.slot+1)+' · '+p.name,'<p>'+p.role+' · '+(p.future?'Disiapkan untuk profesi baru, belum dihuni.':'Properti pribadi warga.')+'</p><p>'+ (Object.hasOwn(f.cash,p.id)?'Kas NPC: '+f.cash[p.id]+' D':'')+'</p><p>Produksi dan perdagangan tetap mengikuti sistem desa; barang dekoratif tidak dapat diambil gratis.</p>');return '';}});
 }
+for(const n of villagePeople)buildResidenceYard(n);for(const [id,home] of Object.entries(districtExtraHomes))buildResidenceYard({id,home});
+const districtRoadGroup=new THREE.Group();scene.add(districtRoadGroup);for(const pts of districtRoads){const m=new THREE.Mesh(villageRoadGeometry(pts,2.9,.055),new THREE.MeshLambertMaterial({color:0xbcae93,side:THREE.DoubleSide}));m.receiveShadow=true;districtRoadGroup.add(m);}
+districtSign(districtRoadGroup,-44,94,'VICVS · RESIDENTIA');
+{const m=new THREE.Matrix4(),v=new THREE.Vector3(),zero=new THREE.Vector3(0,0,0);for(const mesh of [gr,fw,fst]){for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,m);v.setFromMatrixPosition(m);if(districtArea(v.x,v.z)){m.scale(zero);mesh.setMatrixAt(i,m);}}mesh.instanceMatrix.needsUpdate=true;}}
 
-for(const n of villagePeople)buildResidenceYard(n);
-// Clear only decorative grass and flowers from private properties, not harvestable resources.
-{const m=new THREE.Matrix4(),v=new THREE.Vector3(),zero=new THREE.Vector3(0,0,0);for(const mesh of [gr,fw,fst]){for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,m);v.setFromMatrixPosition(m);if(residenceBlocks.some(o=>v.x>o.bounds[0]&&v.x<o.bounds[1]&&v.z>o.bounds[2]&&v.z<o.bounds[3])){m.scale(zero);mesh.setMatrixAt(i,m);}}mesh.instanceMatrix.needsUpdate=true;}}
 // Perimeter lanterns and a compact cargo-side service fixture, no additional dynamic point lights.
 const forumLamps=storageKit('Forum · civic lamps',scene),forumLampSites=[];
 for(const [x,z] of [[-55,70],[-33,70],[-55,78],[-33,78]]){if(protectedWalkway(x,z,.5)||!npcNavClear(x,z))continue;const y=H(x,z);forumLamps.b(.44,.20,.44,0xa99a83,x,y+.10,z);forumLamps.b(.13,1.75,.13,0x76573d,x,y+1.075,z);forumLamps.b(.31,.10,.31,0x72523a,x,y+1.99,z);for(const a of [-.12,.12])for(const b of [-.12,.12])forumLamps.b(.045,.35,.045,0x72523a,x+a,y+2.19,z+b);forumLamps.b(.34,.10,.34,0x72523a,x,y+2.40,z);forumLamps.b(.15,.075,.15,0x93754a,x,y+2.487,z);worldSolids.push({x,z,w:.22,d:.22,angle:0});forumLampSites.push([x,z,y]);}
 forumLamps.finish();forumLayout.batches.push(forumLamps.g);
 const forumGlow=new THREE.InstancedMesh(new THREE.BoxGeometry(.17,.22,.17),new THREE.MeshBasicMaterial({color:0xf4c67d}),forumLampSites.length),forumGlowTmp=new THREE.Object3D();forumLampSites.forEach(([x,z,y],i)=>{forumGlowTmp.position.set(x,y+2.19,z);forumGlowTmp.updateMatrix();forumGlow.setMatrixAt(i,forumGlowTmp.matrix);});scene.add(forumGlow);
-function worldTick(dt){worldDoorTick(dt);forumGlow.visible=citizenPhase(T)==='home';for(const f of worldFacilities)f.g.visible=worldNear(P.x,P.z,f,65);for(const f of worldStations)f.g.visible=worldNear(P.x,P.z,f,65);}
+function worldTick(dt){worldDoorTick(dt);for(const b of residenceBlocks)b.g.visible=Math.hypot(P.x-(b.bounds[0]+b.bounds[1])/2,P.z-(b.bounds[2]+b.bounds[3])/2)<(qCur==='lo'?58:88);forumGlow.visible=citizenPhase(T)==='home';for(const f of worldFacilities)f.g.visible=worldNear(P.x,P.z,f,65);for(const f of worldStations)f.g.visible=worldNear(P.x,P.z,f,65);}
 
 let livingElapsed=0;
 function livingEconomyTick(dt){if(uiOpen()||RCQA.visualPaused)return;marketTick(dt);livingElapsed+=dt;if(livingElapsed<18)return;livingElapsed-=18;const workers=villagePeople.filter(n=>n.activity==='work'&&Math.hypot(n.x-n.work[0],n.z-n.work[1])<1.6).map(n=>n.id);if(citizenPhase(T)==='work'){workers.push('lucius','marcus');if(npcState.activity==='work')workers.push('dock');}if(!workers.length)return;const {state,effects}=livingAdvance(livingState(),workers);legacy.civitas=livingRef=state;marketSharedServices(workers);marketPayLabor(state,workers);villageEvolutionAdvance(state,workers);marketSchedule(state,effects);saveP();}
@@ -1812,7 +1816,7 @@ function marketTick(dt){
 }
 marketRefreshDisplays();
 
-function citizenScheduleRoute(n,mode,goal){const h=n.home,start=[n.x,n.z],inside=n.x>h.L&&n.x<h.R&&n.z>h.B&&n.z<h.F,atEntry=Math.hypot(n.x-h.entry[0],n.z-h.entry[1])<.15; if(mode==='home'){if(inside&&n.z<h.z+.9)return [h.rest];const clear=(x,z)=>npcNavClear(x,z,n.id),path=atEntry?[]:citizenRoute(start,h.entry,clear),end=path[path.length-1]||start;if(Math.hypot(end[0]-h.entry[0],end[1]-h.entry[1])<.15)path.push(h.threshold,h.rest);return path;}if(inside)return [h.threshold,h.entry,...citizenRoute(h.entry,goal,(x,z)=>npcNavClear(x,z,n.id))];return citizenRoute(start,goal,(x,z)=>npcNavClear(x,z,n.id));}
+function citizenScheduleRoute(n,mode,goal){const h=n.home,start=[n.x,n.z],inside=n.x>h.L&&n.x<h.R&&n.z>h.B&&n.z<h.F,atEntry=Math.hypot(n.x-h.entry[0],n.z-h.entry[1])<.15; if(mode==='home'){if(inside&&n.z<h.F-.55)return [h.rest];const clear=(x,z)=>npcNavClear(x,z,n.id),path=atEntry?[]:citizenRoute(start,h.entry,clear),end=path[path.length-1]||start;if(Math.hypot(end[0]-h.entry[0],end[1]-h.entry[1])<.15)path.push(h.threshold,h.rest);return path;}if(inside)return [h.threshold,h.entry,...citizenRoute(h.entry,goal,(x,z)=>npcNavClear(x,z,n.id))];return citizenRoute(start,goal,(x,z)=>npcNavClear(x,z,n.id));}
 function citizenCanTalk(n,mode,dist){return mode!=='home'&&dist<2.2&&(n.greetPending||n.greetUntil>T);}
 function citizenDoorReady(n,x,z){const d=n.home?.door;return !d||d.state.angle>=.85||Math.abs(x-d.x)>.75||Math.abs(z-d.z)>.39;}
 function villagePeopleTick(dt){const mode=citizenPhase(T);for(const n of villagePeople){let moving=false;n.travelStep=0;const dist=Math.hypot(P.x-n.x,P.z-n.z),goal=mode==='home'?n.home.rest:mode==='rest'?n.rest:mode==='social'?socialSites[n.id]:n.work;
@@ -1852,12 +1856,13 @@ RCQA.worldInteractionTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,p
  test('Protected Forum and home approaches',()=>protectedWalkway(-44,75)&&protectedWalkway(-44,58.5)&&villagePeople.every(n=>protectedWalkway(...n.home.entry))&&worldFacilities.every(f=>!protectedWalkway(f.x,f.z,1.35))&&worldStations.every(f=>!protectedWalkway(f.x,f.z,.8)));
  test('Navigation avoids public furniture',()=>worldFacilities.every(f=>!npcNavClear(f.x,f.z)));
  test('Rebuild V4 structural batches finite and merchant signs aligned',()=>Object.values(merchantArchitecture).every(m=>m.g.children.length===1&&m.g.children[0].geometry.attributes.position.array.every(Number.isFinite))&&marketSigns.every(m=>m.position.z>62.9&&m.position.z<63.3));
- test('Rebuild V5 profession-specific residential shells',()=>villagePeople.every(n=>n.home.style.endsWith('-v5')&&n.home.g.children.some(g=>g.name==='Residence structure '+n.id)&&n.home.g.children.every(g=>!g.isInstancedMesh)));
+ test('Rebuild V5 profession-specific residential shells',()=>villagePeople.every(n=>n.home.style.endsWith('-v6')&&n.home.g.children.some(g=>g.name==='Residence structure '+n.id)&&n.home.g.children.every(g=>!g.isInstancedMesh)));
  test('Architecture Forum central pedestrian axis remains physically clear',()=>Array.from({length:43},(_,i)=>59+i*.5).every(z=>[-45,-44,-43].every(x=>npcNavClear(x,z))));
  test('Architecture distinct merchant structures preserve interaction anchors',()=>merchantArchitecture.lucius.style==='timber-taberna-v4'&&merchantArchitecture.marcus.style==='stone-officina-v4'&&Object.values(merchantArchitecture).every(m=>m.g.children.length===1&&acts.some(a=>a.x===m.x&&a.z===m.z+2)));
  test('Architecture three residence identities and clear entry',()=>new Set(villagePeople.map(n=>n.home.style)).size===3&&villagePeople.every(n=>n.home.interior.children.length===1&&citizenClear(...n.home.entry)&&citizenClear(...n.home.threshold)));
- test('Architecture residential yards inside distinct private plots and registered collision',()=>residenceYards.length===3&&residenceYards.every(y=>{const b=residenceBlocks.find(o=>o.id===y.id).bounds;return y.solids.length>=4&&y.solids.every(f=>f.x-f.w>b[0]&&f.x+f.w<b[1]&&f.z-f.d>b[2]&&f.z+f.d<b[3]&&worldSolids.includes(f))&&acts.some(a=>a.x===y.x&&a.z===y.z);}));
- test('Profession blocks have separate footprint, open gate and home approach',()=>residenceBlocks.length===3&&residenceBlocks.every(b=>citizenClear(...b.gate)&&b.fences.every(f=>boxes.includes(f))&&residenceBlocks.every(c=>c===b||b.bounds[1]<c.bounds[0]||b.bounds[0]>c.bounds[1]||b.bounds[3]<c.bounds[2]||b.bounds[2]>c.bounds[3])));
+ test('Architecture residential yards inside distinct private plots and registered collision',()=>residenceYards.length===8&&residenceYards.every(y=>{const b=residenceBlocks.find(o=>o.id===y.id).bounds;return y.solids.length>=4&&y.solids.every(f=>f.x-f.w>b[0]&&f.x+f.w<b[1]&&f.z-f.d>b[2]&&f.z+f.d<b[3]&&worldSolids.includes(f))&&acts.some(a=>a.x===y.x&&a.z===y.z+4.6);}));
+ test('Profession blocks have separate footprint, open gate and home approach',()=>residenceBlocks.length===8&&residenceBlocks.every(b=>citizenClear(...b.gate)&&b.fences.every(f=>boxes.includes(f))&&residenceBlocks.every(c=>c===b||b.bounds[1]<c.bounds[0]||b.bounds[0]>c.bounds[1]||b.bounds[3]<c.bounds[2]||b.bounds[2]>c.bounds[3])));
+ test('District cadastral grid and common spine are walkable',()=>districtLots.length===8&&new Set(residenceBlocks.map(b=>b.plan.style)).size===8&&districtRoads.every(pts=>{const [a,b]=pts[0],[c,d]=pts[1],N=Math.ceil(Math.hypot(c-a,d-b));return Array.from({length:N+1},(_,i)=>npcNavClear(a+(c-a)*i/N,b+(d-b)*i/N)).every(Boolean);})&&rockSites.every(p=>!districtArea(...p,2)));
  test('Architecture cargo and lamps avoid blocking pedestrian corridors',()=>npcNavClear(forumLayout.loading.x,forumLayout.loading.z)&&forumLampSites.every(([x,z])=>!protectedWalkway(x,z,.5))&&forumLayout.batches.every(g=>g.children.length===1));
  test('World props remain attached to hands and reused',()=>buildTitus.registry.every(g=>{const r=g.userData.artisan,a=livingTool(g),b=livingTool(g);return a===b&&a.parent===r.elbows[1]&&a.children.length>0;}));
  return out;};
@@ -2119,7 +2124,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  'olive-grove':[olives[0].x+5,H(olives[0].x,olives[0].z)+2.2,olives[0].z+6,olives[0].x,H(olives[0].x,olives[0].z)+2.2,olives[0].z],
  'pine-forest':[-88,H(-88,-55)+3,-55,-93,H(-93,-63)+4,-63],
  'resource-tree':[TR[0].x+5,TR[0].y+2.4,TR[0].z+5,TR[0].x,TR[0].y+2.3,TR[0].z]};
- const villageShots={};for(const id of VE_IDS){const n=villagePeople.find(n=>n.id===id),site=villageSites[id],road=villageRoads[id];let x,z,y;if(n){x=site?.x??n.home.x;z=site?.z??n.home.z;y=site?.y??n.home.y;}else if(site){x=site.x;z=site.z;y=site.y;}else if(road){x=(road[0][0]+road.at(-1)[0])/2;z=(road[0][1]+road.at(-1)[1])/2;y=H(x,z);}else{x=-44;z=70;y=H(x,z);}if(n){const b=n.home.lot.bounds;x=(b[0]+b[1])/2;z=(b[2]+b[3])/2;y=n.home.y;}const name='village-'+id;detailShots[name]=[x+(n?10:4.8),y+(n?8:road?5.5:3.0),z+(n?12:5.7),x,y+(road?.2:1.2),z];villageShots[name]=id;}
+ detailShots['district-overview']=[-44,32,163,-44,.7,126];for(const b of residenceBlocks){const [a,c,e,f]=b.bounds;detailShots['district-'+b.id]=[(a+c)/2+11,9,f+9,(a+c)/2,1.1,(e+f)/2];}const villageShots={};for(const id of VE_IDS){const n=villagePeople.find(n=>n.id===id),site=villageSites[id],road=villageRoads[id];let x,z,y;if(n){x=site?.x??n.home.x;z=site?.z??n.home.z;y=site?.y??n.home.y;}else if(site){x=site.x;z=site.z;y=site.y;}else if(road){x=(road[0][0]+road.at(-1)[0])/2;z=(road[0][1]+road.at(-1)[1])/2;y=H(x,z);}else{x=-44;z=70;y=H(x,z);}if(n){const b=n.home.lot.bounds;x=(b[0]+b[1])/2;z=(b[2]+b[3])/2;y=n.home.y;}const name='village-'+id;detailShots[name]=[x+(n?10:4.8),y+(n?8:road?5.5:3.0),z+(n?12:5.7),x,y+(road?.2:1.2),z];villageShots[name]=id;}
  const housingShots={};for(let i=0;i<4;i++){const p=housingPlots[i],name=['house-casa','house-officina','house-domus','house-villa'][i];detailShots[name]=[p.x+13,p.floor+8,p.z+17,p.x,p.floor+1.6,p.z-2];housingShots[name]={p,role:i,level:i};}
  {const p=housingPlots[0];detailShots['house-interior']=[p.x+1.7,p.floor+1.8,p.z-6.7,p.x,p.floor+1.1,p.z-12];housingShots['house-interior']={p,role:0,level:3,furnished:true};detailShots['house-porch']=[p.x+2.2,p.floor+1.9,p.z-1.4,p.x+3.4,p.floor+1.5,p.z-5.35];housingShots['house-porch']={p,role:2,level:3};}
  {const p=housingPlots[0],x=p.x,z=p.z-10,y=p.floor;
@@ -2213,7 +2218,7 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  if(ve){villageState().levels[ve]=3;villageSync();P.set(...a.slice(0,3));}if(hs){legacy.homestead=hs.p.id;legacy.hrStage=3;legacy.homeRole=hs.role;legacy.homeLevel=hs.level;legacy.li={owned:{},placed:{},items:{},fuel:0,lamp:false};if(hs.furnished){for(const k of Object.keys(LI)){legacy.li.owned[k]=true;legacy.li.placed[k]=true;}legacy.li.lamp=night;}if(hs.pen){legacy.hl={kambing:{fed:0,tick:NOW(),stock:0}};for(const pet of animals)if(pet.privatePen?.id===hs.p.id&&pet.privatePen.k==='kambing'){pet.g.position.set(pet.x,H(pet.x,pet.z),pet.z);pet.g.visible=true;}}if(hs.fence)legacy.lf=hs.p.id;if(hs.legacyHouse)legacy.stage=4;if(hs.warehouse)legacy.hw={id:hs.p.id,items:{}};syncProperty();P.set(...a.slice(0,3));}
  if(subject){const q=new THREE.Vector3(subject.x,subject.y,subject.z);if(subject.world&&subject.g.parent)subject.g.parent.worldToLocal(q);subject.g.position.copy(q);subject.g.rotation.x=0;subject.g.rotation.y=subject.angle;subject.g.visible=true;P.set(...a.slice(0,3));}
  qSel='hi';if(qCur!=='hi')applyQ('hi');T=DAYLEN*(night?.75:.2);sky(T);glow.visible=fire;inl.intensity=fire?.9:0;
- cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);cullResources(cam);marketRefreshDisplays(cam.position);
+ cam.position.set(...a.slice(0,3));cam.lookAt(...a.slice(3));cam.updateMatrixWorld(true);cullResources(cam);marketRefreshDisplays(cam.position);for(const b of residenceBlocks)b.g.visible=Math.hypot(cam.position.x-(b.bounds[0]+b.bounds[1])/2,cam.position.z-(b.bounds[2]+b.bounds[3])/2)<88;
  ren.shadowMap.needsUpdate=true;ren.render(scene,cam);
  const stats={name,night,fire,calls:ren.info.render.calls,triangles:ren.info.render.triangles,geometries:ren.info.memory.geometries};
  return {stats,png:ren.domElement.toDataURL('image/png')};

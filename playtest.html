@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.47.1-nav QA)</title>
+<title>Roman Civitas — Day 3 (v0.47.2-market QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -135,14 +135,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvcontrols" aria-label="Kamera karakter"><div class="pvgroup"><button type="button" data-view="body" class="on">Badan</button><button type="button" data-view="face">Wajah</button><button type="button" data-view="outfit">Pakaian</button></div><div class="pvgroup"><button type="button" data-angle="0" class="on">Depan</button><button type="button" data-angle="90">Samping</button><button type="button" data-angle="180">Belakang</button><button id="pvspin" type="button" aria-pressed="false">Putar</button><button id="pvwalk" type="button" aria-pressed="false">Jalan</button></div><label class="pvzoom">Zoom <input id="pvzoom" type="range" min="0.85" max="1.55" step="0.05" value="1"></label></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.47.1-nav QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="daystatus">Pagi</span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.47.2-market QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.47.1-nav QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.47.2-market QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -1512,11 +1512,11 @@ function npcStep(n,tx,tz,dt,cap=1.5,owner=null){
  const peers=villagePeople.filter(p=>p!==n&&p.id!==owner&&p.activity!=='sleep');
  if(n!==npcState)peers.push({x:citizenNPC.position.x,z:citizenNPC.position.z});
  if(marketCourierActor&&n.g!==marketCourierActor)peers.push({x:marketCourierActor.position.x,z:marketCourierActor.position.z});
- for(const offset of [0,.42,-.42,.85,-.85]){
+ for(const offset of [0,.42,-.42,.85,-.85,1.25,-1.25]){
   const angle=aim+offset,x=n.x+Math.sin(angle)*step,z=n.z+Math.cos(angle)*step;
   if(!npcNavClear(x,z,owner)||!citizenDoorReady(n,x,z))continue;
   if(peers.some(p=>{const before=Math.hypot(p.x-n.x,p.z-n.z),after=Math.hypot(p.x-x,p.z-z);return after<.72&&after<before-.001;}))continue;
-  n.g.rotation.y=navTurn(old,angle,dt);n.x=x;n.z=z;return step;
+  n.g.rotation.y=navTurn(old,angle,dt);const delta=Math.abs(Math.atan2(Math.sin(angle-old),Math.cos(angle-old)));if(delta>.85){n.speed=Math.max(0,n.speed-3*dt);return 0;}n.x=x;n.z=z;return step;
  }
  n.speed=Math.max(0,n.speed-3*dt);n.g.rotation.y=navTurn(old,aim,dt);return 0;
 }
@@ -1612,16 +1612,39 @@ const marketRoutes={};
 function marketRoute(merchant){if(marketRoutes[merchant])return marketRoutes[merchant];const x=merchant==='lucius'?-52:-36;for(const start of [[-44,65],[-44,67],[-44,69]])for(const goal of [[x,64.6],[x,65.3],[x,66]]){if(!citizenClear(...start)||!citizenClear(...goal))continue;const route=citizenRoute(start,goal,(x,z)=>npcNavClear(x,z)),end=route.at(-1);if(!end||Math.hypot(end[0]-goal[0],end[1]-goal[1])>.15)continue;const pts=[start,...route],lengths=[0];let valid=true;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);lengths.push(lengths[i-1]+d);for(let j=0;j<=Math.ceil(d/.25);j++){const t=j/Math.max(1,Math.ceil(d/.25));if(!npcNavClear(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))valid=false;}}if(valid&&lengths.at(-1)>.1)return marketRoutes[merchant]={pts,lengths,total:lengths.at(-1)};}return null;}
 let marketCourierActor=null,marketCargo=null,marketVisualClock=0,marketWalker=null;
 function marketActor(job,progress,carrying,returning=false,waiting=false,dt=.016){
- const route=marketRoute(job?.merchant||'lucius')||marketRoute('marcus');if(!route)return;
- if(!marketCourierActor){marketCourierActor=buildAvatar({...DEF,g:0,ts:0,tc:2});scene.add(marketCourierActor);const kit=storageKit('Market cargo',marketCourierActor);kit.b(.43,.35,.34,0x987047,0,1.02,.37);kit.b(.46,.065,.36,0x674b31,0,.88,.37);kit.finish();marketCargo=kit.g;const start=route.pts[0];marketWalker={g:marketCourierActor,x:start[0],z:start[1],speed:0,phase:0,travelStep:0,work:start,route:[],goal:null,retry:0};}
- const n=marketWalker,goal=job&&!returning?route.pts.at(-1):route.pts[0],changed=!n.goal||Math.hypot(n.goal[0]-goal[0],n.goal[1]-goal[1])>.1;
+ const merchant=job?.merchant||marketWalker?.merchant||'lucius',route=marketRoute(merchant);if(!route)return false;
+ if(!marketCourierActor){marketCourierActor=buildAvatar({...DEF,g:0,ts:0,tc:2});scene.add(marketCourierActor);const kit=storageKit('Market cargo',marketCourierActor);kit.b(.43,.35,.34,0x987047,0,1.02,.37);kit.b(.46,.065,.36,0x674b31,0,.88,.37);kit.finish();marketCargo=kit.g;const start=route.pts[0],saved=marketPoseNormalize(legacy.marketWalkerPose),pos=saved?[saved.x,saved.z]:start;marketWalker={g:marketCourierActor,x:pos[0],z:pos[1],speed:0,phase:0,travelStep:0,work:start,route:[],goal:null,retry:0,merchant};if(saved)marketCourierActor.rotation.y=saved.yaw;}
+ const n=marketWalker;n.merchant=merchant;const goal=job&&!returning?route.pts.at(-1):route.pts[0],changed=!n.goal||Math.hypot(n.goal[0]-goal[0],n.goal[1]-goal[1])>.1;
  n.retry-=dt;if(changed||!n.route.length&&Math.hypot(n.x-goal[0],n.z-goal[1])>.12&&n.retry<=0){n.goal=goal;n.route=citizenRoute([n.x,n.z],goal,(x,z)=>npcNavClear(x,z));n.retry=1.5;}
  let moved=0;if(n.route.length){const target=n.route[0];if(Math.hypot(n.x-target[0],n.z-target[1])<.08)n.route.shift();else moved=npcStep(n,target[0],target[1],dt,1.9);}
  if(!moved){n.speed=Math.max(0,n.speed-3*dt);if((n.blocked=(n.blocked||0)+dt)>1.5){n.route=[];n.retry=.7;n.blocked=0;}}else n.blocked=0;
- n.travelStep=moved;marketCourierActor.position.set(n.x,gY(n.x,n.z),n.z);marketCourierActor.visible=true;marketCargo.visible=!!job&&carrying;
+ n.travelStep=moved;legacy.marketWalkerPose={x:n.x,z:n.z,yaw:n.g.rotation.y};marketCourierActor.position.set(n.x,gY(n.x,n.z),n.z);marketCourierActor.visible=true;marketCargo.visible=!!job&&carrying;
  if(Math.hypot(P.x-n.x,P.z-n.z)<85){citizenPose(n,moved>0,moved?'walk':'idle',dt);if(marketCargo.visible){const rig=marketCourierActor.userData.artisan;for(let j=0;j<2;j++)worldHandIK(rig,j,new THREE.Vector3(j?.16:-.16,.12,.34),1);}}
+ return Math.hypot(n.x-goal[0],n.z-goal[1])<=.14;
 }
-function marketTick(dt){let d=marketDelivery(),v=marketVisit();if(!d&&legacy.marketDelivery)delete legacy.marketDelivery;if(!v&&legacy.marketVisit)delete legacy.marketVisit;if(d){d.left=Math.max(0,d.left-dt);legacy.marketDelivery=d;if(!d.left){marketArrival();legacy.marketReturn={merchant:d.merchant,left:6};saveP();d=null;}}else if(v){v.left=Math.max(0,v.left-dt);legacy.marketVisit=v;if(v.left<=7&&!v.settled){marketSettleVisit();v=marketVisit();saveP();}if(v.left===0){delete legacy.marketVisit;v=null;saveP();}}const back=legacy.marketReturn;if(d)marketActor(d,1-d.left/12,true,false,false,dt);else if(v){const p=v.left>=9?(16-v.left)/7:v.left>7?1:v.left/7;marketActor(v,p,v.success,v.left<=7,v.left<9&&v.left>7,dt);}else if(back&&['lucius','marcus'].includes(back.merchant)&&Number.isFinite(back.left)&&back.left>0&&back.left<=6){back.left=Math.max(0,back.left-dt);marketActor(back,back.left/6,false,true,false,dt);if(!back.left){delete legacy.marketReturn;saveP();}}else{delete legacy.marketReturn;marketActor(null,0,false,false,false,dt);}marketVisualClock+=dt;if(marketVisualClock>=.6){marketVisualClock=0;marketRefreshDisplays();}}
+function marketAdvanceClock(left,floor,dt,arrived){return arrived?Math.max(0,left-dt):Math.max(floor,left-dt);}
+function marketCanComplete(left,arrived){return arrived&&left<=0;}
+function marketPoseNormalize(p){return p&&[p.x,p.z,p.yaw].every(Number.isFinite)&&p.x>=-57&&p.x<=-31&&p.z>=59&&p.z<=91&&npcNavClear(p.x,p.z)?{x:p.x,z:p.z,yaw:Math.atan2(Math.sin(p.yaw),Math.cos(p.yaw))}:null;}
+function marketTick(dt){
+ let d=marketDelivery(),v=marketVisit();
+ if(!d&&legacy.marketDelivery)delete legacy.marketDelivery;if(!v&&legacy.marketVisit)delete legacy.marketVisit;
+ if(d){
+  const arrived=marketActor(d,0,true,false,false,dt);
+  d.left=marketAdvanceClock(d.left,0,dt,arrived);legacy.marketDelivery=d;
+  if(marketCanComplete(d.left,arrived)){marketArrival();legacy.marketReturn={merchant:d.merchant,left:6};saveP();}
+ }else if(v){
+  const arrived=marketActor(v,0,v.settled&&v.success,v.settled,false,dt);
+  if(!v.settled){v.left=marketAdvanceClock(v.left,9,dt,arrived);legacy.marketVisit=v;if(arrived&&v.left<=7){marketSettleVisit();saveP();}}
+  else{v.left=marketAdvanceClock(v.left,0,dt,arrived);legacy.marketVisit=v;if(marketCanComplete(v.left,arrived)){delete legacy.marketVisit;saveP();}}
+ }else{
+  const back=legacy.marketReturn;
+  if(back&&['lucius','marcus'].includes(back.merchant)&&Number.isFinite(back.left)&&back.left>0&&back.left<=6){
+   const arrived=marketActor(back,0,false,true,false,dt);back.left=marketAdvanceClock(back.left,.001,dt,arrived);
+   if(marketCanComplete(back.left,arrived)){delete legacy.marketReturn;saveP();}
+  }else{delete legacy.marketReturn;marketActor(null,0,false,false,false,dt);}
+ }
+ marketVisualClock+=dt;if(marketVisualClock>=.6){marketVisualClock=0;marketRefreshDisplays();}
+}
 marketRefreshDisplays();
 
 function citizenScheduleRoute(n,mode,goal){const h=n.home,start=[n.x,n.z],inside=Math.abs(n.x-h.x)<1.8&&Math.abs(n.z-h.z)<1.5,atEntry=Math.hypot(n.x-h.entry[0],n.z-h.entry[1])<.15; if(mode==='home'){if(inside&&n.z<h.z+.9)return [h.rest];const clear=(x,z)=>npcNavClear(x,z,n.id),path=atEntry?[]:citizenRoute(start,h.entry,clear),end=path[path.length-1]||start;if(Math.hypot(end[0]-h.entry[0],end[1]-h.entry[1])<.15)path.push(h.threshold,h.rest);return path;}if(inside)return [h.threshold,h.entry,...citizenRoute(h.entry,goal,(x,z)=>npcNavClear(x,z,n.id))];return citizenRoute(start,goal,(x,z)=>npcNavClear(x,z,n.id));}
@@ -1681,6 +1704,9 @@ RCQA.livingTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,pass:!!f()}
  test('Living economy shipments conserve goods',()=>{const x=livingAdvance(livingBlank(),['gaius','lucius','titus','marcus']);const e=x.effects.find(e=>e.k==='papan');const before=x.state.stock.papan;return !!e&&livingAccept(x.state,e,e.qty)&&x.state.stock.papan===before-e.qty&&!livingAccept(x.state,e,e.qty)});
  test('Marketplace stock display follows quantity',()=>marketVisibleUnits(0,60,3)===0&&marketVisibleUnits(60,60,3)===3&&marketVisibleUnits(25,60,3)===2);
  test('Marketplace saved shipment validates',()=>!marketDeliveryNormalize({k:'bad',qty:1,left:2,merchant:'lucius'})&&!!marketDeliveryNormalize({k:'papan',qty:2,left:4,merchant:'marcus'}));
+ test('Market transaction clock waits for actual arrival',()=>marketAdvanceClock(1,0,2,false)===0&&!marketCanComplete(0,false)&&marketCanComplete(0,true));
+ test('Market visit has service dwell and cannot leave before arrival',()=>marketAdvanceClock(10,9,3,false)===9&&marketAdvanceClock(9,9,2,true)===7&&marketAdvanceClock(.01,.001,.05,false)===.001);
+ test('Market walker save pose rejects invalid positions and preserves valid route',()=>{const r=marketRoute('lucius');if(!r)return false;const [x,z]=r.pts[0],p=marketPoseNormalize({x,z,yaw:1});return !!p&&p.x===x&&p.z===z&&Math.abs(p.yaw-1)<1e-8&&!marketPoseNormalize({x:Infinity,z,yaw:1})&&!marketPoseNormalize({x:0,z:0,yaw:0});});
  test('Marketplace last-mile routes clear',()=>['lucius','marcus'].every(k=>{const r=marketRoute(k);return r&&r.pts.every(p=>citizenClear(...p));}));
  test('Marketplace arrival conserves stock and cannot repeat',()=>{const old=JSON.stringify({legacy,inv,eco,d:wal.d});try{legacy.civitas=livingBlank();legacy.civitas.stock.papan=4;legacy.merchantStock={papan:{q:10,at:NOW()}};delete legacy.marketDelivery;delete legacy.marketVisit;delete legacy.marketReturn;delete legacy.marketFinance;if(!marketDispatch({k:'papan',qty:2,merchant:'marcus'})||marketArrival()!==0||livingState().stock.papan!==4)return false;legacy.marketDelivery.left=0;return marketArrival()===2&&marketArrival()===0&&livingState().stock.papan===2&&materialStock('papan').q===12&&JSON.stringify(inv)===JSON.stringify(JSON.parse(old).inv)&&wal.d===JSON.parse(old).d;}finally{const o=JSON.parse(old);for(const [target,source] of [[legacy,o.legacy],[inv,o.inv],[eco,o.eco]]){for(const k of Object.keys(target))delete target[k];Object.assign(target,source);}wal.d=o.d;livingRef=null;}});
  test('Market finance migration preserves fixed total',()=>{const f=marketFinanceNormalize({cash:{gaius:-8}});return Object.values(f.cash).reduce((a,b)=>a+b,0)===marketCashTotal&&f.cash.gaius===180;});

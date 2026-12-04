@@ -22,7 +22,7 @@ await page.locator('#rn').fill('QA Citizen');await page.locator('#rgo').click();
 creatorResults.push({name:'Creator saves and reopens outfit without changing citizen ID',pass:!!saved?.id&&saved.version===4&&saved.id===savedAgain.id&&reopened.appearance.ts===7&&reopened.appearance.tc===9&&reopened.appearance.ac===3&&JSON.stringify(saved.appearance)===JSON.stringify(savedAgain.appearance)});
 await page.locator('#go').click();
 report.results=await page.evaluate(()=>RCQA.run());
-report.results.push(...creatorResults,...await page.evaluate(()=>RCQA.creatorTest()));
+report.results.push(...creatorResults,...await page.evaluate(()=>RCQA.creatorTest()),...await page.evaluate(()=>RCQA.npcFitTest()));
 report.results.push(...await page.evaluate(()=>RCQA.walkTest()));
 report.results.push(...await page.evaluate(()=>RCQA.activityTest()));
 report.results.push(...await page.evaluate(()=>RCQA.navigationTest()));
@@ -62,5 +62,5 @@ if(page)try{await page.screenshot({path:'qa-screen.png',timeout:10000})}catch(e)
 fs.writeFileSync('qa-report.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
 if(browser)await browser.close();
-if(report.fatal||report.errors.length||report.results.length!==242||report.results.some(r=>!r.pass))process.exitCode=1;
+if(report.fatal||report.errors.length||report.results.length!==244||report.results.some(r=>!r.pass))process.exitCode=1;
 }})().catch(e=>{console.error(e);process.exitCode=1});

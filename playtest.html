@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Roman Civitas — Day 3 (v0.45.2-fit QA)</title>
+<title>Roman Civitas — Day 3 (v0.45.3-heritage-fit QA)</title>
 <style>
 :root{--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62);--gold:#d9b86a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1a16;--fg:#f4ecd8;--card:rgba(20,18,12,.62)}}
@@ -122,14 +122,14 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <div id="pvcontrols" aria-label="Kamera karakter"><div class="pvgroup"><button type="button" data-view="body" class="on">Badan</button><button type="button" data-view="face">Wajah</button><button type="button" data-view="outfit">Pakaian</button></div><div class="pvgroup"><button type="button" data-angle="0" class="on">Depan</button><button type="button" data-angle="90">Samping</button><button type="button" data-angle="180">Belakang</button><button id="pvspin" type="button" aria-pressed="false">Putar</button><button id="pvwalk" type="button" aria-pressed="false">Jalan</button></div><label class="pvzoom">Zoom <input id="pvzoom" type="range" min="0.85" max="1.55" step="0.05" value="1"></label></div><div id="tabs"></div><div id="opts"></div>
 <label>Nama karakter<input id="rn" maxlength="16" placeholder="mis. Marcus" autocomplete="off"></label><div id="rerr"></div><button id="rgo">Jadi Warga</button>
 <small>Identitas tersimpan di perangkat ini saja. Akun online dan Civitas ID resmi menyusul saat database siap.</small></div></div>
-<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.45.2-fit QA</span></div>
+<div id="hud"><span id="hcz"></span><span id="fps">-- fps</span><span id="hint" style="display:none"></span><span> · v0.45.3-heritage-fit QA</span></div>
 <div class="stk" id="stk"><i id="knob"></i></div>
 <div id="shop"><div class="sbox"><h2>Lucius · Pedagang</h2><div id="sw"></div><div id="sl"></div><button id="sx">Tutup</button></div></div>
 <div id="bag"><div class="sbox"><h2><svg class="rc-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg> Tas Warga</h2><div id="bl"></div><button id="bx">Tutup</button></div></div>
 <button id="bagb" aria-label="Tas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/></svg></button><button id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="runb">Lari</button><div id="inv"></div><div id="prompt"></div><button id="act">E</button>
 <div id="intro"><div class="tag">HYBRID VIRTUAL CIVILIZATION</div><h1>ROMAN CIVITAS</h1><div class="sub">Insula Fertilis · Day 3 — From Labor to Legacy</div><div class="rule"></div>
 <p>Peradaban Romawi fiktif yang tumbuh dari satu pulau subur. Jelajahi hari pertamanya: rumah bata tanah, ladang, mata air, dan kebun zaitun.</p>
-<div class="chips"><span>Prototype v0.45.2-fit QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
+<div class="chips"><span>Prototype v0.45.3-heritage-fit QA</span><span>Terbuka sejak Day 1</span><span>Tanpa izin menetap</span></div>
 <p id="who"></p><button id="go">Masuk Dunia</button><a id="chg" href="#">Ubah avatar &amp; identitas</a>
 <details><summary>Kualitas grafis</summary><p style="margin:8px 0 6px;font-size:12px;opacity:.75">Otomatis menurunkan kualitas sendiri bila HP terasa berat. Pilih Hemat jika masih patah-patah.</p><div class="cps" id="qsel"><button data-q="auto">Otomatis</button><button data-q="hi">Tinggi</button><button data-q="mid">Sedang</button><button data-q="lo">Hemat</button></div></details>
 <details><summary>Kontrol</summary><ul><li>HP: geser layar kiri untuk berjalan (jauh = lari), layar kanan untuk melihat, tombol E untuk interaksi, tombol Lari untuk lari terus, tombol ☰ untuk kembali ke menu.</li><li>Laptop: WASD jalan, Shift lari, mouse melihat, E interaksi.</li></ul></details>
@@ -1175,15 +1175,25 @@ function buildTitus(role='titus',appearance=null){
  };
  const custom=role==='custom',app=custom?sanitizeAvatar(appearance):null;
  // Independent adult body measurements in rig units; no global female scale squeezing hips.
- const fit=custom?(app.g?{shoulder:.222,shoulderY:.465,chest:.243,waist:.173,hip:.286,hipJoint:.151,neck:.084,headY:.615,arm:.85,thigh:1.04,calf:.88,foot:.88,height:.955,stride:.94,swing:.185,sway:.023}:{shoulder:.277,shoulderY:.485,chest:.295,waist:.234,hip:.263,hipJoint:.135,neck:.102,headY:.630,arm:1.08,thigh:1.10,calf:1.07,foot:1.03,height:1.03,stride:1.15,swing:.27,sway:.010}):null;
+ const maleFit={shoulder:.277,shoulderY:.485,chest:.295,waist:.234,hip:.263,hipJoint:.135,neck:.102,headY:.630,arm:1.08,thigh:1.10,calf:1.07,foot:1.03,height:1.03,stride:1.15,swing:.27,sway:.010};
+ const femaleFit={shoulder:.222,shoulderY:.465,chest:.243,waist:.173,hip:.286,hipJoint:.151,neck:.084,headY:.615,arm:.85,thigh:1.04,calf:.88,foot:.88,height:.955,stride:.94,swing:.185,sway:.023};
+ const npcFits={
+ titus:{shoulder:.292,chest:.309,waist:.238,hip:.274,hipJoint:.142,arm:1.13,thigh:1.12,calf:1.04,height:1,stride:1.12,swing:.25},
+ lucius:{shoulder:.268,chest:.284,waist:.265,hip:.289,hipJoint:.146,arm:1.02,thigh:1.08,calf:1.01,height:.94,stride:.98,swing:.20,chestDepth:1.17},
+ marcus:{shoulder:.305,chest:.324,waist:.259,hip:.286,hipJoint:.151,arm:1.14,thigh:1.15,calf:1.10,height:1.03,stride:1.08,swing:.25,chestDepth:1.09},
+ gaius:{shoulder:.244,chest:.262,waist:.207,hip:.249,hipJoint:.131,arm:.92,thigh:1.01,calf:.95,height:.99,stride:1.09,swing:.24},
+ livia:{shoulder:.222,chest:.241,waist:.176,hip:.287,hipJoint:.151,arm:.85,thigh:1.04,calf:.88,height:.93,stride:.92,swing:.18},
+ dock:{shoulder:.266,chest:.287,waist:.228,hip:.262,hipJoint:.139,arm:1.02,thigh:1.05,calf:1,height:1.01,stride:1.09,swing:.24}
+ };
+ const fit=custom?{...(app.g?femaleFit:maleFit)}:{...(role==='livia'?femaleFit:maleFit),...(npcFits[role]||npcFits.titus)};
  const profile=custom?{width:1,depth:1,height:fit.height,head:app.g?.96:1.02,jaw:app.g?.84:1.04,limb:fit.arm,hair:['short','crop','curl','long','bun','bald'][app.hs],beard:app.bd===2,skin:new THREE.Color(SKN[app.sk]).getHex(),hc:new THREE.Color(HCOL[app.hc]).getHex(),cloth:new THREE.Color(TCOL[app.tc]).getHex(),trim:new THREE.Color(ACCENT[app.ac]).getHex()}:profiles[role]||profiles.titus;
  const g=new THREE.Group();g.name='Heritage-'+role;
  const C={skin:profile.skin,hair:profile.hc,beard:role==='titus'?0x503a2b:profile.hc,cloth:profile.cloth,hem:profile.trim,apron:profile.trim,belt:0x50382a,sole:0x4b3427};
- const isTitus=role==='titus',female=role==='livia'||(custom&&app.g===1),merchant=role==='lucius'||role==='marcus',outfit=custom?WARDROBE[app.ts]:null,longDress=custom?outfit.hem<=-.30:female;
+ const isTitus=role==='titus',female=role==='livia'||(custom&&app.g===1),merchant=role==='lucius'||role==='marcus',outfit=WARDROBE[custom?app.ts:({titus:4,lucius:6,marcus:1,gaius:5,livia:3,dock:10}[role]??0)],longDress=outfit.hem<=-.30;
  const bones=[],bone=(parent,name,x,y,z)=>{const b=new THREE.Bone();b.name=name;b.position.set(x,y,z);parent.add(b);bones.push(b);return b;};
- const root=bone(g,'Root',0,0,0),body=bone(root,'Torso',0,.86,0),head=bone(body,'Head',0,custom?fit.headY:.66,0);
+ const root=bone(g,'Root',0,0,0),body=bone(root,'Torso',0,.86,0),head=bone(body,'Head',0,fit.headY,0);
  const arms=[],elbows=[],legs=[],knees=[],ankles=[];
- for(const k of [-1,1]){const a=bone(body,'Shoulder '+k,k*(custom?fit.shoulder:.254*profile.width),custom?fit.shoulderY:.49,0),e=bone(a,'Elbow '+k,k*.047*profile.limb,-.285,.015);arms.push(a);elbows.push(e);const l=bone(root,'Hip '+k,k*(custom?fit.hipJoint:.142*(female?.96:profile.width)),.82,0),n=bone(l,'Knee '+k,k*.012*profile.limb,-.414,0),f=bone(n,'Ankle '+k,0,-.344,0);legs.push(l);knees.push(n);ankles.push(f);}
+ for(const k of [-1,1]){const a=bone(body,'Shoulder '+k,k*fit.shoulder,fit.shoulderY,0),e=bone(a,'Elbow '+k,k*.047*fit.arm,-.285,.015);arms.push(a);elbows.push(e);const l=bone(root,'Hip '+k,k*fit.hipJoint,.82,0),n=bone(l,'Knee '+k,k*.012*fit.thigh,-.414,0),f=bone(n,'Ankle '+k,0,-.344,0);legs.push(l);knees.push(n);ankles.push(f);}
  g.updateMatrixWorld(true);
  const P=[],N=[],COL=[],SI=[],SW=[],color=new THREE.Color();
  // Ring topology is consistently outward-wound, with closed ends.
@@ -1200,18 +1210,17 @@ function buildTitus(role='titus',appearance=null){
    else{SI.push(bones.indexOf(b),w?bones.indexOf(w[0]):0,0,0);SW.push(w?1-w[1]:1,w?w[1]:0,0,0);}}
   if(src!==geo)src.dispose();geo.dispose();}
  const shape=(b,rows,c,n=12,adjust=null,weight=null)=>{
- const q=rings(rows,n,adjust);if(b===body)q.scale(profile.width,1,profile.depth);else if(b!==head){const scale=custom?(legs.includes(b)?fit.thigh:knees.includes(b)?fit.calf:ankles.includes(b)?fit.foot:fit.arm):profile.limb;q.scale(scale,1,scale);}add(q,b,c,weight);
+ const q=rings(rows,n,adjust);if(b!==body&&b!==head){const scale=legs.includes(b)?fit.thigh:knees.includes(b)?fit.calf:ankles.includes(b)?fit.foot:fit.arm;q.scale(scale,1,scale);}add(q,b,c,weight);
  };
  function box(b,w,h,d,c,x,y,z,rx=0,ry=0,rz=0){const q=new THREE.BoxGeometry(w,h,d);q.rotateX(rx);q.rotateY(ry);q.rotateZ(rz);q.translate(x,y,z);add(q,b,c);}
- const dressWeight=(y,x,z)=>{const t=Math.max(0,Math.min(.88,(-y+.035)/.43)),right=Math.max(0,Math.min(1,.5+x/.26));return [[body,1-t],[legs[0],t*(1-right)],[legs[1],t*right]];};
  let dressStart=P.length/3,dressEnd=dressStart;
- if(custom){
+ {
  // Wardrobe v2: fitted torso, calibrated garment cross sections and real thickness.
  const kind=outfit.detail,hem=outfit.hem+(female?-.035:0),wide=hem<=-.30;
  const waistY=.135,hipY=-.025,shoulderY=fit.shoulderY;
  // Unscaled body envelope. Chest depth and pelvic depth are independent.
- const torso=female?[[waistY,fit.waist,.124],[.235,.211,.151],[.325,fit.chest,.174,.014],[.405,.246,.157,.006],[shoulderY,.247,.129],[.52,.197,.105],[.557,fit.neck,.078]]:
- [[waistY,fit.waist,.146],[.235,.255,.165],[.34,fit.chest,.183,.006],[.425,.305,.170],[shoulderY,.294,.139],[.535,.207,.112],[.567,fit.neck,.091]];
+ const dep=fit.chestDepth||1,torso=female?[[waistY,fit.waist,.124],[.235,(fit.waist+fit.chest)*.51,.151],[.325,fit.chest,.174,.014],[.405,fit.chest+.003,.157,.006],[shoulderY,fit.shoulder+.025,.129],[.52,fit.shoulder*.89,.105],[.557,fit.neck,.078]]:
+ [[waistY,fit.waist,.146*dep],[.235,(fit.waist+fit.chest)*.5,.165*dep],[.34,fit.chest,.183*dep,.006],[.425,fit.chest+.01,.170*dep],[shoulderY,fit.shoulder+.017,.139*dep],[.535,fit.shoulder*.75,.112],[.567,fit.neck,.091]];
  const hemW=fit.hip+(wide?.103:kind==='farmer'||kind==='fisher'?.022:.044);
  const hemD=wide?.32:kind==='merchant'||kind==='traveler'?.225:.203;
  const fabric=[[hem,hemW,hemD],[hem+.030,hemW-.004,hemD-.006],[(hem+hipY)/2,fit.hip+(wide?.055:.014),wide?.255:.187],[hipY,fit.hip,.165],[.055,fit.waist+.025,.145],...torso].sort((a,b)=>a[0]-b[0]).filter((v,i,a)=>!i||v[0]-a[i-1][0]>.008);
@@ -1220,14 +1229,14 @@ function buildTitus(role='titus',appearance=null){
  const folds=(y,a)=>{const t=Math.max(0,Math.min(1,(.13-y)/(.13-hem)));return 1+t*(wide?.052:.028)*Math.cos(a*6+.22*Math.sin(y*8));};
  const fold=(p,a)=>[p[0]*folds(p[1],a),p[1],p[2]*folds(p[1],a)];
  // Use the actual mesh surface as the fitting source, not a second approximated ellipse.
- const cloth=rings(fabric,24,fold),probe=new THREE.Mesh(cloth,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));probe.updateMatrixWorld(true);const cast=new THREE.Raycaster();
+ const cloth=rings(fabric,custom?24:16,fold),probe=new THREE.Mesh(cloth,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));probe.updateMatrixWorld(true);const cast=new THREE.Raycaster();
  const top=fabric[fabric.length-1][0],fitQA={shoulder:fit.shoulder,chest:fit.chest,waist:fit.waist,hip:fit.hip,thigh:fit.thigh,arm:fit.arm,neck:fit.headY-top,hem,anchorSamples:0,anchorMisses:0,minClearance:1};
  function garmentSurface(y,a,lift=.017){const yy=Math.max(hem+.0008,Math.min(top-.0008,y)),dir=new THREE.Vector3(Math.sin(a),0,Math.cos(a));cast.set(dir.clone().multiplyScalar(2).setY(yy),dir.clone().negate());const hit=cast.intersectObject(probe,false)[0];fitQA.anchorSamples++;if(!hit){fitQA.anchorMisses++;return [dir.x*(fit.hip+lift),y,dir.z*(.17+lift)];}const pt=hit.point.clone().addScaledVector(dir,lift);pt.y=y;fitQA.minClearance=Math.min(fitQA.minClearance,lift);return pt.toArray();}
  add(cloth.clone(),body,C.cloth,garmentWeight);dressEnd=P.length/3;
  // Tessellated drape: follow exact fitted base at each sampled point. Build a true
  // rim at the edges; do not duplicate coincident front/back triangles.
  function drape(rows,col,steps=10,pleat=.010,lift=.024){
-  const dense=[];for(let k=0;k<rows.length-1;k++){const a=rows[k],b=rows[k+1],n=Math.max(1,Math.ceil((b[0]-a[0])/.056));for(let j=0;j<n;j++){const t=j/n;dense.push(a.map((v,i)=>v+(b[i]-v)*t));}}dense.push(rows[rows.length-1]);
+  if(!custom)steps=Math.max(3,Math.round(steps*.60));const dense=[];for(let k=0;k<rows.length-1;k++){const a=rows[k],b=rows[k+1],n=Math.max(1,Math.ceil((b[0]-a[0])/(custom?.056:.12)));for(let j=0;j<n;j++){const t=j/n;dense.push(a.map((v,i)=>v+(b[i]-v)*t));}}dense.push(rows[rows.length-1]);
   const p=[],f=[],stride=steps+1;for(const [y,center,half] of dense)for(let j=0;j<=steps;j++){const u=j/steps*2-1,a=center+u*half;
    p.push(garmentSurface(y,a,lift+pleat*(.5+.5*Math.cos(u*3*Math.PI+y*4))));}
   for(let i=0;i<dense.length-1;i++)for(let j=0;j<steps;j++){const a=i*stride+j,b=a+1,c=b+stride,d=a+stride;f.push([a,b,c],[a,c,d]);}
@@ -1246,8 +1255,8 @@ function buildTitus(role='titus',appearance=null){
  if(kind==='belt'){belt();band(hem+.035,.025,C.hem);}
  if(kind==='cape'){cape();belt();}
  if(kind==='stola'){band(hem+.025,.025,C.hem);band(waistY,.047,C.hem);drape([[hem+.045,0,.77],[-.13,.12,.72],[.135,.34,.51],[shoulderY-.015,.65,.25]],new THREE.Color(C.cloth).multiplyScalar(.83).getHex(),10,.018,.027);brooch();}
- if(kind==='apron'){drape([[hem+.016,0,1.04],[.015,0,1.06],[.23,0,.89],[.42,0,.72]],0x75513b,10,.006,.025);
-  for(const k of [-1,1]){drape([[.36,k*.58,.11],[shoulderY-.015,k*.72,.13],[top-.009,k*.85,.12]],0x75513b,4,.002,.027);drape([[.16,k*2.48,.11],[.39,k*2.49,.12],[top-.009,k*2.27,.12]],0x75513b,4,.002,.027);}
+ if(kind==='apron'){drape([[hem+.016,0,1.04],[.015,0,1.06],[.23,0,.89],[.42,0,.72]],isTitus?C.apron:0x75513b,10,.006,.025);
+  for(const k of [-1,1]){drape([[.36,k*.58,.11],[shoulderY-.015,k*.72,.13],[top-.009,k*.85,.12]],isTitus?C.apron:0x75513b,4,.002,.027);drape([[.16,k*2.48,.11],[.39,k*2.49,.12],[top-.009,k*2.27,.12]],isTitus?C.apron:0x75513b,4,.002,.027);}
   belt();pouch();}
  if(kind==='farmer'){belt(0x8a704e);drape([[.23,-.34,.17],[.38,-.54,.24],[top-.012,-.86,.27]],C.hem,7,.008,.022);pouch(-1);}
  if(kind==='merchant'){drape([[hem+.035,-.49,.28],[.02,-.35,.28],[.24,.17,.29],[top-.013,.78,.24]],C.hem,8,.015,.027);belt();pouch();brooch();}
@@ -1261,32 +1270,6 @@ function buildTitus(role='titus',appearance=null){
  // Neck continues directly into jaw, shoulder slope comes from body-specific top ring.
  shape(body,[[top-.012,fit.neck,.085],[top+.022,fit.neck*.90,.078],[fit.headY+.018,fit.neck*.92,.080]],C.skin,14);
 
- }else{
- // Solid torso and skirt, broad but not spherical shoulders; short integrated neckline.
- shape(body,female?[[-.115,.30,.16],[-.02,.27,.15],[.13,.195,.13],[.29,.255,.178],[.43,.28,.168],[.50,.255,.14],[.565,.17,.11],[.58,.103,.088]]:[[-.115,.25,.16],[-.02,.237,.153],[.13,.225,.153],[.29,.265,.177],[.43,.30,.171],[.50,.284,.148],[.565,.189,.118],[.58,.109,.088]],C.cloth,16);
- // Rebuild long stola as one articulated garment, with a continuous hem and three-bone cloth weights.
- dressStart=P.length/3;
- if(longDress){const fabric=[[-.40,.405,.315],[-.35,.397,.30],[-.25,.361,.265],[-.13,.323,.221],[.015,.26,.165],[.14,.23,.147]];
-  shape(body,fabric,C.cloth,20,(p,a,j)=>[p[0]*(1+.026*Math.cos(a*5)),p[1]+(j===0?.008*Math.sin(a*4):0),p[2]*(1+.025*Math.cos(a*5))],dressWeight);
-  shape(body,[[-.40,.408,.319],[-.378,.403,.313]],C.hem,20,null,dressWeight);
- }else shape(body,merchant?[[-.24,.30,.19],[-.115,.29,.174],[.015,.253,.151],[.14,.23,.147]]:[[-.16,.279,.173],[-.115,.29,.174],[.015,.253,.151],[.14,.23,.147]],C.cloth,16,(p,a,j)=>[p[0]*(1+.027*Math.cos(a*5)),p[1]+(j===0?.014*Math.sin(a*4):0),p[2]*(1+.035*Math.cos(a*5))]);
- dressEnd=P.length/3;
- shape(body,[[.56,.110,.096],[.61,.091,.080],[.665,.095,.084]],C.skin,12);
- // Leather apron is a coherent draped shell, not a flat rectangular breastplate.
- if(isTitus){const ar=[[-.135,.255,.184],[-.06,.259,.18],[.10,.225,.162],[.23,.218,.18],[.39,.241,.191],[.46,.218,.175]],av=[],af=[];
- for(const [y,w,d] of ar)for(let i=0;i<=8;i++){const u=(i-4)/4;av.push([w*u,y+(y<0?.009*Math.sin(i*1.4):0),d*Math.sqrt(1-.73*u*u)+.005*Math.cos(i*2.1+y*3)]);}
- for(let j=0;j<ar.length-1;j++)for(let i=0;i<8;i++){const a=j*9+i;af.push([a,a+1,a+10],[a,a+10,a+9]);}add(patch(av,af),body,C.apron);
- for(const k of [-1,1]){const pts=[],fs=[],path=[[.44,.188,.160],[.51,.191,.128],[.566,.170,.073],[.575,.155,-.006],[.54,.166,-.093],[.46,.194,-.139],[.29,.204,-.139],[.13,.198,-.12]];
-  for(const [y,x,z] of path)pts.push([k*x-.026,y,z],[k*x+.026,y,z]);for(let j=0;j<path.length-1;j++){const a=j*2;fs.push([a,a+1,a+3],[a,a+3,a+2],[a,a+3,a+1],[a,a+2,a+3]);}add(patch(pts,fs),body,C.apron);}
- }else{
- if(merchant||(!custom&&female)||role==='dock'){const v=[],f=[];for(let j=0;j<7;j++){const t=j/6,y=.52-.64*t,x=(.18-.35*t)*profile.width,z=(.153+.026*Math.sin(t*Math.PI))*profile.depth;v.push([x-.052,y,z],[x+.052,y,z]);if(j){const k=j*2;f.push([k-2,k,k+1],[k-2,k+1,k-1]);}}add(patch(v,f),body,C.hem);}
- if(merchant){box(body,.14,.17,.085,C.belt,.235*profile.width,.005,.13*profile.depth);box(body,.15,.038,.10,C.hem,.235*profile.width,.085,.13*profile.depth);}
- if(role==='gaius')box(body,.13,.13,.075,0x806645,-.22*profile.width,.01,.12*profile.depth);
-
- }
- if(true)shape(body,[[.075,.248,.166],[.132,.245,.164]],C.belt,16);
- if(true){box(body,.075,.048,.026,0xb18a4e,.025,.105,.169*profile.depth);box(body,.047,.026,.029,C.belt,.025,.105,.175*profile.depth);}
- 
  }
  // A single continuous scalp/face surface. Hair is the upper region of the same
  // topology, not a second shell. Beard boundary is an actual edge loop.
@@ -1399,31 +1382,30 @@ function buildTitus(role='titus',appearance=null){
  const headQA={rows,segments:hs,faces:tris.length,faceSamples,hairFaces:regions.filter(r=>r==='hair').length,faceMisses,sharedHairBoundary:hs,headMeshes:1,curlCount:curls.length,maxHairVolume:curls.length?Math.max(...curls.map(v=>v.relief)):0,rootedCurls:curls.filter(v=>v.rootDepth<0&&v.tipDepth<0).length,minRowGap:Math.min(...Array.from({length:rows-1},(_,j)=>Array.from({length:hs},(_,i)=>sv[(j+1)*hs+i][1]-sv[j*hs+i][1])).flat())};
  // Continuous skin across elbow and knee joints via two-bone weights.
  for(let i=0;i<2;i++){const k=i?1:-1,a=arms[i],e=elbows[i],l=legs[i],n=knees[i],blend=(joint,y0,span)=>y=>[joint,Math.max(0,Math.min(1,(y0-y)/span+.5))];
-  if(custom){const style=outfit.sleeve,covered=style==='long'?-.49:style==='none'||(style==='one'&&i===1)?.02:-.18;
+  {const style=outfit.sleeve,covered=style==='long'?-.49:style==='none'||(style==='one'&&i===1)?.02:-.18;
    const ar=[[-.548,.041,.040,.037,k*.047],[-.49,.048,.047,.030,k*.047],[-.415,.068,.063,.025,k*.048],[-.352,.072,.065,.019,k*.047],[-.285,.066,.063,.015,k*.047],[-.218,.081,.075,.004,k*.033],[-.18,.083,.078,0,k*.027],[-.115,.091,.088,0,k*.014],[-.046,.095,.093,0,0],[.018,.080,.075,0,-k*.018]];
    const rows=ar.map(row=>{const [y,w,d,...rest]=row;return [y,w+(y>covered?.009:0),d+(y>covered?.009:0),...rest];});
-   shape(a,rows,(x,y,z)=>y>covered?C.cloth:C.skin,12,null,blend(e,-.285,.105));
+   shape(a,rows,(x,y,z)=>y>covered?C.cloth:C.skin,custom?12:10,null,blend(e,-.285,.105));
    if(outfit.detail==='guard')shape(e,[[-.23,.061,.058,.015],[-.16,.072,.067,.012],[-.11,.080,.075,.008]],0x765039,10);
    if(style==='long'&&outfit.detail==='formal')shape(e,[[-.20,.060,.054],[-.175,.063,.057]],C.hem,10);
-  }else{shape(a,[[-.19,.081,.080,0,k*.026],[-.125,.100,.092,0,k*.017],[-.052,.107,.099,0,k*.002],[.015,.088,.085,0,-k*.018]],C.cloth,12);
-  shape(a,[[-.548,.041,.040,.037,k*.047],[-.49,.048,.047,.030,k*.047],[-.415,.068,.063,.025,k*.048],[-.352,.072,.065,.019,k*.047],[-.285,.066,.063,.015,k*.047],[-.218,.081,.075,.004,k*.033],[-.165,.083,.078,0,k*.027]],C.skin,12,null,blend(e,-.285,.105));}
+  }
   // Compact relaxed palms with unified fingers, rather than long spikes.
   shape(e,[[-.365,.041,.025,.055],[-.337,.052,.032,.048],[-.295,.053,.033,.029],[-.254,.041,.038,.020]],C.skin,10);
-  for(let j=0;j<4;j++){const q=rings([[-.388+(j===0||j===3?.008:0),.010,.012,.064],[-.365,.012,.014,.055],[-.344,.013,.014,.047]],6);q.translate((j-1.5)*.023,0,0);q.scale(profile.limb,1,profile.limb);add(q,e,C.skin);}
-  const thumb=rings([[-.352,.010,.013,.055],[-.326,.017,.018,.043],[-.292,.018,.018,.026]],8);thumb.translate(-k*.045,0,0);thumb.scale(profile.limb,1,profile.limb);add(thumb,e,C.skin);
+  for(let j=0;j<4;j++){const q=rings([[-.388+(j===0||j===3?.008:0),.010,.012,.064],[-.365,.012,.014,.055],[-.344,.013,.014,.047]],6);q.translate((j-1.5)*.023,0,0);q.scale(fit.arm,1,fit.arm);add(q,e,C.skin);}
+  const thumb=rings([[-.352,.010,.013,.055],[-.326,.017,.018,.043],[-.292,.018,.018,.026]],8);thumb.translate(-k*.045,0,0);thumb.scale(fit.arm,1,fit.arm);add(thumb,e,C.skin);
   const legRows=[[-.744,.046,.046,.004,k*.012],[-.688,.053,.052,-.004,k*.012],[-.61,.071,.068,-.015,k*.012],[-.52,.077,.075,-.014,k*.012],[-.42,.068,.069,.006,k*.012],[-.34,.08,.078,.004,k*.006],[-.22,.101,.092,0,0],[-.08,.116,.103,0,0],[.015,.121,.106,0,0]];
-  if(custom){const q=rings(legRows.map(row=>{const [y,w,d,z,x]=row,t=Math.max(0,Math.min(1,(y+.51)/.21)),scale=fit.calf+(fit.thigh-fit.calf)*t;return [y,w*scale,d*scale*(female?1.035:1),z,x*fit.arm];}),12);add(q,l,C.skin,blend(n,-.414,.13));}else shape(l,legRows,C.skin,12,null,blend(n,-.414,.13));
+  {const q=rings(legRows.map(row=>{const [y,w,d,z,x]=row,t=Math.max(0,Math.min(1,(y+.51)/.21)),scale=fit.calf+(fit.thigh-fit.calf)*t;return [y,w*scale,d*scale*(female?1.035:1),z,x*fit.thigh];}),custom?12:10);add(q,l,C.skin,blend(n,-.414,.13));}
   const foot=ankles[i],footShape=(rows,c)=>shape(foot,rows.map(row=>[row[0]+.344,...row.slice(1)]),c,12);
   footShape([[-.406,.078,.13,.047],[-.375,.080,.132,.046]],C.sole);
   footShape([[-.375,.072,.122,.048],[-.335,.067,.112,.041],[-.309,.047,.062,.008]],C.skin);
-  const fs=custom?fit.foot:1;box(foot,.139*fs,.025,.045*fs,C.belt,0,.009,.102*fs);box(foot,.115*fs,.026,.052*fs,C.belt,0,.021,.033*fs);box(foot,.027*fs,.027,.140*fs,C.belt,0,.018,.069*fs);shape(n,[[-.302,.059,.058],[-.265,.06,.059]],C.belt,10);
+  const fs=fit.foot;box(foot,.139*fs,.025,.045*fs,C.belt,0,.009,.102*fs);box(foot,.115*fs,.026,.052*fs,C.belt,0,.021,.033*fs);box(foot,.027*fs,.027,.140*fs,C.belt,0,.018,.069*fs);shape(n,[[-.302,.059,.058],[-.265,.06,.059]],C.belt,10);
  }
  const geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geom.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));geom.setAttribute('color',new THREE.Float32BufferAttribute(COL,3));geom.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(SI,4));geom.setAttribute('skinWeight',new THREE.Float32BufferAttribute(SW,4));geom.computeBoundingBox();geom.computeBoundingSphere();
  const mesh=new THREE.SkinnedMesh(geom,new THREE.MeshLambertMaterial({vertexColors:true,skinning:true}));mesh.name=role+' continuous skin';g.add(mesh);mesh.bind(new THREE.Skeleton(bones));mesh.normalizeSkinWeights();mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=true;geom.boundingSphere.radius+=.45;
  const hammer=new THREE.Group();hammer.position.set(0,-.345,.045);elbows[1].add(hammer);
  const hg=mergeGeo([[new THREE.BoxGeometry(.029,.20,.029),0x815939,q=>{q.rotateX(Math.PI/2);q.translate(0,0,.06)}],[new THREE.BoxGeometry(.115,.065,.065),0x777064,q=>q.translate(0,0,.16)]]);
  const hm=new THREE.Mesh(hg,new THREE.MeshLambertMaterial({vertexColors:true}));hammer.add(hm);hammer.visible=false;
- g.userData.artisan={root,arms,elbows,legs,knees,ankles,head,body,hammer,mesh,baseBodyY:.86,gaitPhase:0,gaitBlend:0,headQA,role,profile,fit,longDress,dressStart,dressEnd};g.scale.setScalar(profile.height);if(!custom)(buildTitus.registry||(buildTitus.registry=[])).push(g);else{g.userData.appearance=app;g.userData.wardrobe=outfit.detail;}return g;
+ g.userData.artisan={root,arms,elbows,legs,knees,ankles,head,body,hammer,mesh,baseBodyY:.86,gaitPhase:0,gaitBlend:0,headQA,role,profile,fit,longDress,dressStart,dressEnd};g.scale.setScalar(fit.height);g.userData.wardrobe=outfit.detail;if(!custom)(buildTitus.registry||(buildTitus.registry=[])).push(g);else{g.userData.appearance=app;g.userData.wardrobe=outfit.detail;}return g;
 }
 // Distance-driven gait: stance foot sweeps back at world travel speed, swing foot lifts.
 // Two-bone analytical IK with ankle counter-rotation keeps the sole parallel to the ground.
@@ -1445,9 +1427,9 @@ function applyTitusGait(rig,pose){rig.root.position.y=-pose.drop;for(let i=0;i<2
 function livingTool(g){const r=g.userData.artisan;if(r.role==='titus')return r.hammer;if(r.tool)return r.tool;const tool=new THREE.Group();r.elbows[1].add(tool);tool.position.set(0,-.34,.04);const k=r.role,add=(geo,c,x,y,z,rx=0)=>{const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);m.rotation.x=rx;tool.add(m);};if(k==='gaius'){add(new THREE.CylinderGeometry(.018,.018,.72,6),0x88623e,0,-.23,.04);add(new THREE.BoxGeometry(.20,.08,.045),0x706e62,0,-.57,.04);}else if(k==='marcus')add(new THREE.BoxGeometry(.30,.17,.20),0xaaa18e,-.10,0,.10);else if(k==='lucius'||k==='livia')add(new THREE.CylinderGeometry(.10,.073,.13,8),0xa77948,0,-.03,.08);else if(k==='dock')add(new THREE.CylinderGeometry(.025,.019,.43,6),0x94724a,0,-.14,.04,1.2);tool.visible=false;r.tool=tool;return tool;}
 function livingPose(r,n,moving,mode,dt){const k=r.role,blend=Math.min(1,dt*8),wave=Math.sin(n.phase*1.6),work=mode==='work'&&!moving&&!n.talking,tool=livingTool(n.g);tool.visible=work&&Math.hypot(n.x-n.work[0],n.z-n.work[1])<1.6;if(mode==='eat'&&!moving&&!n.talking&&!r.meal){const m=new THREE.Mesh(new THREE.CylinderGeometry(.083,.057,.063,8),new THREE.MeshLambertMaterial({color:0xa67647}));m.position.set(0,-.34,.075);r.elbows[1].add(m);r.meal=m;}if(r.meal)r.meal.visible=mode==='eat'&&!moving&&!n.talking;if(moving){r.body.rotation.x*=1-blend;r.head.rotation.z*=1-blend;return;}const act=n.talking?'talk':mode,targets=act==='work'?(k==='gaius'?[-.75+.35*wave,-.55+.35*wave,-.42,-.65,.20]:k==='marcus'?[-.72,-.72,-.68,-.68,.10]:k==='lucius'?[-.32,-.65+.15*wave,-.28,-.70,.03]:k==='dock'?[-.24,-.60,-.32,-.55,.04]:k==='livia'?[-.55,-.55,-.65,-.65,.04]:[-.38,-.55+.37*wave,-.45,-.65,.09]):act==='talk'||act==='social'?[-.12,-.35-.13*wave,-.20,-.75-.15*wave,0]:act==='eat'?[-.30,-.85-.13*wave,-.40,-1.0,.04]:[-.05,.03,-.13,-.08,0];for(let i=0;i<2;i++){r.arms[i].rotation.x+=(targets[i]-r.arms[i].rotation.x)*blend;r.elbows[i].rotation.x+=(targets[i+2]-r.elbows[i].rotation.x)*blend;}r.body.rotation.x+=(targets[4]-r.body.rotation.x)*blend;r.head.rotation.z+=((act==='talk'||act==='social'?.045*wave:0)-r.head.rotation.z)*blend;if((act==='sit'||act==='eat')&&n.seated){r.root.position.y=-.414;for(let i=0;i<2;i++){r.legs[i].rotation.x=-Math.PI/2;r.knees[i].rotation.x=Math.PI/2;r.ankles[i].rotation.x=0;}}if(act==='sleep'){r.body.rotation.set(0,0,0);r.head.rotation.set(0,0,0);r.root.position.y=0;for(let i=0;i<2;i++){r.arms[i].rotation.set(-.06,0,i?.06:-.06);r.elbows[i].rotation.x=-.09;r.legs[i].rotation.x=r.knees[i].rotation.x=r.ankles[i].rotation.x=0;}}}
 function merchantHeritageTick(dt){for(const g of buildTitus.registry||[]){const r=g.userData.artisan;if(r.role!=='lucius'&&r.role!=='marcus')continue;const p=g.getWorldPosition(new THREE.Vector3());if(Math.hypot(P.x-p.x,P.z-p.z)>45)continue;const n=r.idle||(r.idle={g,phase:0,travelStep:0,work:[p.x,p.z],x:p.x,z:p.z});n.talking=Math.hypot(P.x-p.x,P.z-p.z)<3;n.activity=n.talking?'talk':citizenPhase(T)==='work'?'work':'idle';citizenPose(n,false,n.activity,dt);}}
-function citizenPose(n,moving,mode,dt){n.phase+=dt*(moving?8:2.2);const rig=n.g.userData.artisan;if(rig){const work=!moving&&mode==='work'&&!n.talking;rig.hammer.visible=rig.role==='titus'&&work&&Math.hypot(n.x-n.work[0],n.z-n.work[1])<1.5;const blend=Math.min(1,dt*9);rig.gaitBlend+=( (moving?1:0)-rig.gaitBlend)*Math.min(1,dt*7);if(!moving&&rig.gaitBlend<.01){rig.gaitBlend=0;rig.gaitPhase=0;}const stride=rig.longDress?.76:1.12;if(moving)rig.gaitPhase=(rig.gaitPhase+(n.travelStep||0)/(stride*(rig.profile?.height||1)))%1;
- const pose=titusGait(rig.gaitPhase,rig.gaitBlend,stride,rig.longDress?.085:.145);applyTitusGait(rig,pose);
- for(let i=0;i<2;i++){const wave=Math.cos((rig.gaitPhase+i*.5)*Math.PI*2),arm=moving?wave*.25:work?(i===1?-.54+Math.sin(n.phase*1.6)*.34:-.34):(i===0?-.08:.04);rig.arms[i].rotation.x+=(arm-rig.arms[i].rotation.x)*blend;rig.elbows[i].rotation.x+=((work?-.48: moving?-.12:(i===0?-.16:-.08))-rig.elbows[i].rotation.x)*blend;}rig.body.position.y=(rig.baseBodyY||0)+(moving?Math.abs(Math.sin(n.phase))*.008:Math.sin(n.phase)*.002);rig.body.rotation.z+=((moving?0:.014+Math.sin(n.phase*.25)*.006)-rig.body.rotation.z)*blend;for(let j=0;j<2;j++){rig.arms[j].rotation.z+=(((j?1:-1)*(moving?.045:.075))-rig.arms[j].rotation.z)*blend;}rig.head.rotation.x=work?.06:Math.sin(n.phase*.4)*.014;rig.head.rotation.y+=( (moving||n.talking?0:Math.sin(n.phase*.36)*.075)-rig.head.rotation.y)*blend;livingPose(rig,n,moving,mode,dt);return;}for(let i=0;i<2;i++){const sign=i?1:-1,walk=moving?Math.sin(n.phase+i*Math.PI)*.38:0;n.legs[i].rotation.x+=(walk-n.legs[i].rotation.x)*Math.min(1,dt*9);let arm=-walk*.7;if(!moving&&mode==='work')arm=-.30+Math.sin(n.phase*1.5+i*.6)*.20;if(!moving&&mode==='rest')arm=-.11;n.arms[i].rotation.x+=(arm-n.arms[i].rotation.x)*Math.min(1,dt*8);}}
+function citizenPose(n,moving,mode,dt){n.phase+=dt*(moving?8:2.2);const rig=n.g.userData.artisan;if(rig){const work=!moving&&mode==='work'&&!n.talking;rig.hammer.visible=rig.role==='titus'&&work&&Math.hypot(n.x-n.work[0],n.z-n.work[1])<1.5;const blend=Math.min(1,dt*9);rig.gaitBlend+=( (moving?1:0)-rig.gaitBlend)*Math.min(1,dt*7);if(!moving&&rig.gaitBlend<.01){rig.gaitBlend=0;rig.gaitPhase=0;}const stride=rig.longDress?.72:rig.fit.stride;if(moving)rig.gaitPhase=(rig.gaitPhase+(n.travelStep||0)/(stride*(rig.profile?.height||1)))%1;
+ const pose=titusGait(rig.gaitPhase,rig.gaitBlend,stride,rig.longDress?.075:.13);applyTitusGait(rig,pose);
+ for(let i=0;i<2;i++){const wave=Math.cos((rig.gaitPhase+i*.5)*Math.PI*2),arm=moving?wave*rig.fit.swing:work?(i===1?-.54+Math.sin(n.phase*1.6)*.34:-.34):(i===0?-.08:.04);rig.arms[i].rotation.x+=(arm-rig.arms[i].rotation.x)*blend;rig.elbows[i].rotation.x+=((work?-.48: moving?-.12:(i===0?-.16:-.08))-rig.elbows[i].rotation.x)*blend;}rig.body.position.y=(rig.baseBodyY||0)+(moving?Math.abs(Math.sin(n.phase))*.008:Math.sin(n.phase)*.002);rig.body.rotation.z+=((moving?Math.cos(rig.gaitPhase*2*Math.PI)*rig.fit.sway:.014+Math.sin(n.phase*.25)*.006)-rig.body.rotation.z)*blend;rig.body.rotation.y+=((moving?Math.cos(rig.gaitPhase*2*Math.PI)*rig.fit.swing*.15:0)-rig.body.rotation.y)*blend;for(let j=0;j<2;j++){rig.arms[j].rotation.z+=(((j?1:-1)*(moving?.045:.075))-rig.arms[j].rotation.z)*blend;}rig.head.rotation.x=work?.06:Math.sin(n.phase*.4)*.014;rig.head.rotation.y+=( (moving||n.talking?0:Math.sin(n.phase*.36)*.075)-rig.head.rotation.y)*blend;livingPose(rig,n,moving,mode,dt);return;}for(let i=0;i<2;i++){const sign=i?1:-1,walk=moving?Math.sin(n.phase+i*Math.PI)*.38:0;n.legs[i].rotation.x+=(walk-n.legs[i].rotation.x)*Math.min(1,dt*9);let arm=-walk*.7;if(!moving&&mode==='work')arm=-.30+Math.sin(n.phase*1.5+i*.6)*.20;if(!moving&&mode==='rest')arm=-.11;n.arms[i].rotation.x+=(arm-n.arms[i].rotation.x)*Math.min(1,dt*8);}}
 for(const [i,n] of villagePeople.entries()){
  n.work=[n.x,n.z];n.home=citizenHome(n,i);n.rest=i===0?[92,24]:i===1?[-49,80]:[-42,80];n.mode='work';n.phase=0;n.route=[];n.retry=0;
  n.g=buildTitus(n.id);n.g.position.set(n.x,H(n.x,n.z),n.z);scene.add(n.g);
@@ -1479,6 +1461,7 @@ RCQA.creatorGallery=()=>{if(!pvR||!pvA)throw Error('Creator stage not initialize
  pages.push({name:'creator-'+(g?'female':'male')+'-'+(page+1)+'.png',data:c.toDataURL('image/png').split(',')[1]});}
  }finally{pvA=old.a;pvS.add(pvA);pvRot=old.angle;pvW=old.w;pvH=old.h;pvWalk=old.walk;pvSpin=old.spin;pvR.setSize(pvW,pvH,false);pvFrame(old.view,old.zoom);pvDirty=true;pvDraw();}
  return pages;};
+RCQA.npcFitTest=()=>{const all=buildTitus.registry;return [{name:'Six NPCs share surface-fitted wardrobe and distinct proportions',pass:all.length===6&&new Set(all.map(g=>g.userData.wardrobe)).size===6&&new Set(all.map(g=>g.userData.artisan.fit.shoulder)).size===6&&all.every(g=>g.userData.fitQA.anchorMisses===0&&g.userData.fitQA.anchorSamples>20&&g.userData.fitQA.minClearance>=.012)},{name:'NPC fitted cloth has continuous thigh weighting and valid role rig',pass:all.every(g=>{const r=g.userData.artisan,w=r.mesh.geometry.attributes.skinWeight;let n=0;for(let i=r.dressStart;i<r.dressEnd;i++)if(w.getY(i)>0||w.getZ(i)>0)n++;return n>30&&r.mesh.skeleton.bones.length===13&&r.fit.stride>0&&r.fit.swing>0;})}]};
 RCQA.creatorTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,pass:!!f()})}catch(e){out.push({name,pass:false,error:String(e)})}};
  test('Creator face framing magnifies face at mobile aspect ratios',()=>[320/390,393/375,430/390,1.4].every(a=>{const f=creatorFrame('face',1,a),b=creatorFrame('body',1,a),o=creatorFrame('outfit',1,a);return b.h/f.h>3&&f.center===1.67&&o.h<b.h&&creatorFrame('face',1,a,1.5).h<f.h}));
  test('Creator preserves legacy outfits and validates new palette',()=>{for(let ts=0;ts<4;ts++){const a=sanitizeAvatar({ts,tc:7,sk:3});if(a.ts!==ts||a.tc!==7||a.sk!==3||a.ac!==DEF.ac)return false;}const a=sanitizeAvatar({ts:11,tc:11,ac:5}),bad=sanitizeAvatar({ts:12,tc:12,ac:6});return a.ts===11&&a.tc===11&&a.ac===5&&bad.ts===DEF.ts&&bad.tc===DEF.tc&&bad.ac===DEF.ac});
@@ -1694,6 +1677,6 @@ if(new URLSearchParams(location.search).get('visualQA')==='1'){
  };
  RCQA.inspectGeometry=()=>{const issues=[];let meshes=0;scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh)return;meshes++;const a=o.geometry?.attributes?.position?.array;if(!a||!a.every(Number.isFinite))issues.push({type:'invalid-vertices',id:o.id});if(!o.matrixWorld.elements.every(Number.isFinite))issues.push({type:'invalid-transform',id:o.id});if(o.isInstancedMesh&&!o.instanceMatrix.array.every(Number.isFinite))issues.push({type:'invalid-instance',id:o.id})});return {meshes,issues}};
 }
-const qaButton=document.createElement('button');qaButton.id='qaButton';qaButton.textContent='QA';qaButton.style.cssText='position:fixed;left:12px;bottom:110px;z-index:90;padding:10px;background:#243447;color:white;border:1px solid #b99b64;border-radius:8px';document.body.appendChild(qaButton);qaButton.onclick=()=>{const results=[...RCQA.run(),...RCQA.walkTest(),...RCQA.activityTest(),...RCQA.navigationTest(),...RCQA.resourceTest(),...RCQA.homesteadTest(),...RCQA.livestockTest(),...RCQA.warehouseTest(),...RCQA.landscapeTest(),...RCQA.interiorTest(),...RCQA.economyTest(),...RCQA.survivalTest(),...RCQA.foodTest(),...RCQA.comfortTest(),...RCQA.stabilityTest(),...RCQA.woodTest(),...RCQA.stoneTest(),...RCQA.workshopTest(),...RCQA.productionTest(),...RCQA.industryTest(),...RCQA.industryStabilityTest(),...RCQA.visualTest(),...RCQA.environmentTest(),...RCQA.rebuildTest(),...RCQA.villageTest(),...RCQA.citizenTest(),...RCQA.livingTest(),...RCQA.creatorTest(),...RCQA.heritageTest(),...RCQA.cleanTerrainTest(),...RCQA.lightRemasterTest(),...RCQA.architectureTest()];modal('Automated QA',results.map(r=>'<p>'+ (r.pass?'PASS':'FAIL')+' · '+r.name+'</p>').join(''));for(const p of housingPlots)btn('go'+p.id,'Teleport '+p.id,()=>{RCQA.go(p.id);closeLegacy()})};requestAnimationFrame(loop);
+const qaButton=document.createElement('button');qaButton.id='qaButton';qaButton.textContent='QA';qaButton.style.cssText='position:fixed;left:12px;bottom:110px;z-index:90;padding:10px;background:#243447;color:white;border:1px solid #b99b64;border-radius:8px';document.body.appendChild(qaButton);qaButton.onclick=()=>{const results=[...RCQA.run(),...RCQA.walkTest(),...RCQA.activityTest(),...RCQA.navigationTest(),...RCQA.resourceTest(),...RCQA.homesteadTest(),...RCQA.livestockTest(),...RCQA.warehouseTest(),...RCQA.landscapeTest(),...RCQA.interiorTest(),...RCQA.economyTest(),...RCQA.survivalTest(),...RCQA.foodTest(),...RCQA.comfortTest(),...RCQA.stabilityTest(),...RCQA.woodTest(),...RCQA.stoneTest(),...RCQA.workshopTest(),...RCQA.productionTest(),...RCQA.industryTest(),...RCQA.industryStabilityTest(),...RCQA.visualTest(),...RCQA.environmentTest(),...RCQA.rebuildTest(),...RCQA.villageTest(),...RCQA.citizenTest(),...RCQA.livingTest(),...RCQA.creatorTest(),...RCQA.npcFitTest(),...RCQA.heritageTest(),...RCQA.cleanTerrainTest(),...RCQA.lightRemasterTest(),...RCQA.architectureTest()];modal('Automated QA',results.map(r=>'<p>'+ (r.pass?'PASS':'FAIL')+' · '+r.name+'</p>').join(''));for(const p of housingPlots)btn('go'+p.id,'Teleport '+p.id,()=>{RCQA.go(p.id);closeLegacy()})};requestAnimationFrame(loop);
 })();
 </script></body></html>

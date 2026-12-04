@@ -1,0 +1,348 @@
+{
+  "schema": 5,
+  "commit": "55693bca0a4ec0b46e8427818a311e2c22018675",
+  "baseline": {
+    "branch": "qa-golden-v3",
+    "evidenceCommit": "ebc453a1024c6a78c8584ef3907d1f91c6feaee8",
+    "sourceCommit": "18484a87c732739d3f86ae416f9bd4e568e9cc51",
+    "status": "PROVISIONAL_TECHNICAL_REFERENCE_NOT_ART_APPROVED"
+  },
+  "technicalPass": true,
+  "status": "REVIEW",
+  "errors": [],
+  "warnings": [
+    "Visual change requires review: founder-front-day",
+    "Visual change requires review: founder-front-night",
+    "Visual change requires review: founder-side-day",
+    "Visual change requires review: founder-side-night",
+    "Visual change requires review: door-close-day",
+    "Visual change requires review: door-close-night",
+    "Visual change requires review: interior-wide-day",
+    "Visual change requires review: interior-wide-night",
+    "Visual change requires review: fireplace-day",
+    "Visual change requires review: fireplace-night",
+    "Visual change requires review: roof-interior-night",
+    "Visual change requires review: furniture-day",
+    "Visual change requires review: furniture-night",
+    "Visual change requires review: chimney-exterior-day",
+    "Visual change requires review: rear-wall-day",
+    "Visual change requires review: rear-wall-night"
+  ],
+  "comparisons": [
+    {
+      "shot": "founder-front-day",
+      "drawCallDelta": -207,
+      "triangleDelta": -38285,
+      "changedRatio": 0.3677326388888889,
+      "meanDelta": 15.312503472221875,
+      "review": true
+    },
+    {
+      "shot": "founder-front-night",
+      "drawCallDelta": -207,
+      "triangleDelta": -38285,
+      "changedRatio": 0.3181041666666667,
+      "meanDelta": 11.847239583329268,
+      "review": true
+    },
+    {
+      "shot": "founder-side-day",
+      "drawCallDelta": -76,
+      "triangleDelta": -17817,
+      "changedRatio": 0.12052430555555556,
+      "meanDelta": 9.809493055554533,
+      "review": true
+    },
+    {
+      "shot": "founder-side-night",
+      "drawCallDelta": -76,
+      "triangleDelta": -17817,
+      "changedRatio": 0.10897222222222222,
+      "meanDelta": 7.006313657411634,
+      "review": true
+    },
+    {
+      "shot": "door-close-day",
+      "drawCallDelta": -249,
+      "triangleDelta": -48869,
+      "changedRatio": 0.3219548611111111,
+      "meanDelta": 16.998247685180136,
+      "review": true
+    },
+    {
+      "shot": "door-close-night",
+      "drawCallDelta": -249,
+      "triangleDelta": -48869,
+      "changedRatio": 0.3092326388888889,
+      "meanDelta": 15.32624768518255,
+      "review": true
+    },
+    {
+      "shot": "interior-wide-day",
+      "drawCallDelta": -75,
+      "triangleDelta": -36145,
+      "changedRatio": 0.0688923611111111,
+      "meanDelta": 6.746850694444041,
+      "review": true
+    },
+    {
+      "shot": "interior-wide-night",
+      "drawCallDelta": -75,
+      "triangleDelta": -36145,
+      "changedRatio": 0.06785763888888889,
+      "meanDelta": 6.6635497685186005,
+      "review": true
+    },
+    {
+      "shot": "fireplace-day",
+      "drawCallDelta": -74,
+      "triangleDelta": -36097,
+      "changedRatio": 0.100125,
+      "meanDelta": 8.690001157407758,
+      "review": true
+    },
+    {
+      "shot": "fireplace-night",
+      "drawCallDelta": -74,
+      "triangleDelta": -35887,
+      "changedRatio": 0.11592708333333333,
+      "meanDelta": 11.393528935184346,
+      "review": true
+    },
+    {
+      "shot": "roof-interior-day",
+      "drawCallDelta": -74,
+      "triangleDelta": -36133,
+      "changedRatio": 0.04574305555555556,
+      "meanDelta": 4.9950532407405,
+      "review": false
+    },
+    {
+      "shot": "roof-interior-night",
+      "drawCallDelta": -74,
+      "triangleDelta": -36133,
+      "changedRatio": 0.058326388888888886,
+      "meanDelta": 5.574372685184782,
+      "review": true
+    },
+    {
+      "shot": "furniture-day",
+      "drawCallDelta": -74,
+      "triangleDelta": -36097,
+      "changedRatio": 0.10094444444444445,
+      "meanDelta": 9.616657407407637,
+      "review": true
+    },
+    {
+      "shot": "furniture-night",
+      "drawCallDelta": -74,
+      "triangleDelta": -36097,
+      "changedRatio": 0.09464583333333333,
+      "meanDelta": 8.823927083333125,
+      "review": true
+    },
+    {
+      "shot": "chimney-exterior-day",
+      "drawCallDelta": -161,
+      "triangleDelta": 3457,
+      "changedRatio": 0.09100347222222223,
+      "meanDelta": 6.15873726851934,
+      "review": true
+    },
+    {
+      "shot": "chimney-exterior-night",
+      "drawCallDelta": -161,
+      "triangleDelta": 3457,
+      "changedRatio": 0.056114583333333336,
+      "meanDelta": 4.082612268519236,
+      "review": false
+    },
+    {
+      "shot": "rear-wall-day",
+      "drawCallDelta": -191,
+      "triangleDelta": -49277,
+      "changedRatio": 0.10694791666666667,
+      "meanDelta": 7.748464120370873,
+      "review": true
+    },
+    {
+      "shot": "rear-wall-night",
+      "drawCallDelta": -191,
+      "triangleDelta": -49277,
+      "changedRatio": 0.09734722222222222,
+      "meanDelta": 7.274504629630683,
+      "review": true
+    }
+  ],
+  "gameplay": {
+    "passed": 318,
+    "total": 318,
+    "performance": {
+      "samples": 90,
+      "meanFrameMs": 131.4766666666667,
+      "p95FrameMs": 283.2999999999993,
+      "viewport": [
+        393,
+        873
+      ],
+      "hud": "8 fps · Pagi · lo · 516 DC"
+    }
+  },
+  "stress": [
+    {
+      "name": "Synthetic identity created",
+      "pass": true
+    },
+    {
+      "name": "Separate context cannot see identity or progress",
+      "pass": true,
+      "details": {
+        "freshStorage": true,
+        "secondIdentityAbsent": true,
+        "secondDefaultProgress": true,
+        "firstMarkerRetained": true,
+        "secondSawFirstMarker": false
+      }
+    },
+    {
+      "name": "Repeated isolated gameplay batch 1",
+      "pass": true,
+      "details": {
+        "total": 20,
+        "failed": []
+      }
+    },
+    {
+      "name": "Repeated isolated gameplay batch 2",
+      "pass": true,
+      "details": {
+        "total": 20,
+        "failed": []
+      }
+    },
+    {
+      "name": "Repeated isolated gameplay batch 3",
+      "pass": true,
+      "details": {
+        "total": 20,
+        "failed": []
+      }
+    },
+    {
+      "name": "Patrol reaches HR-001",
+      "pass": true
+    },
+    {
+      "name": "Patrol reaches HR-002",
+      "pass": true
+    },
+    {
+      "name": "Patrol reaches HR-003",
+      "pass": true
+    },
+    {
+      "name": "Patrol reaches HR-004",
+      "pass": true
+    },
+    {
+      "name": "Patrol captures complete",
+      "pass": true
+    },
+    {
+      "name": "Synthetic identity survives reload",
+      "pass": true
+    },
+    {
+      "name": "No page errors in stress run",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "androidPhysical": "NOT_RUN",
+  "aestheticReview": "PENDING_CHATGPT",
+  "releaseApproved": false,
+  "sourcePolicy": "READ_ONLY",
+  "knownBugs": [
+    {
+      "id": "RC-VIS-001",
+      "issue": "Disconnected or oversized fireplace chimney",
+      "check": "architectureDiagnostics: named parts, joins, opening, roof and rafter clearance",
+      "coverage": "AUTOMATED"
+    },
+    {
+      "id": "RC-VIS-002",
+      "issue": "Floating furniture and poor scale",
+      "check": "architectureDiagnostics: tabletop height and leg support",
+      "coverage": "PARTIAL"
+    },
+    {
+      "id": "RC-VIS-003",
+      "issue": "Floating vegetation/rocks",
+      "check": "browser landscape/environment/terrain tests; visually inspect any new scene",
+      "coverage": "PARTIAL"
+    },
+    {
+      "id": "RC-VIS-004",
+      "issue": "Clipping, z-fighting, duplicate trim",
+      "check": "exact duplicate preview + visual comparison; no general intersection guarantee",
+      "coverage": "PARTIAL"
+    },
+    {
+      "id": "RC-VIS-005",
+      "issue": "Dark night interior, excessive patterns",
+      "check": "day/night screenshots and ChatGPT review; no automatic aesthetic approval",
+      "coverage": "VISION_REVIEW"
+    },
+    {
+      "id": "RC-PERF-001",
+      "issue": "Android lag",
+      "check": "per-shot draw calls and triangles vs baseline, browser frame timing; physical Android separate",
+      "coverage": "PARTIAL"
+    },
+    {
+      "id": "RC-SAVE-001",
+      "issue": "Save contamination",
+      "check": "isolated ephemeral browser contexts, identity reload and source immutability",
+      "coverage": "AUTOMATED"
+    },
+    {
+      "id": "RC-QA-002",
+      "issue": "Stale or incomplete evidence and unintended QA source writes",
+      "check": "Evidence manifest, explicit file allowlist, matching source SHA, tracked-file integrity and read-only test token",
+      "coverage": "AUTOMATED"
+    }
+  ],
+  "patrol": [
+    {
+      "label": "spawn",
+      "file": "patrol-spawn.jpg.b64",
+      "bytes": 20731,
+      "hud": "5 fps · Pagi · hi · 518 DC"
+    },
+    {
+      "label": "hr-001",
+      "file": "patrol-hr-001.jpg.b64",
+      "bytes": 19273,
+      "hud": "18 fps · Pagi · lo · 62 DC"
+    },
+    {
+      "label": "hr-002",
+      "file": "patrol-hr-002.jpg.b64",
+      "bytes": 24290,
+      "hud": "15 fps · Pagi · lo · 64 DC"
+    },
+    {
+      "label": "hr-003",
+      "file": "patrol-hr-003.jpg.b64",
+      "bytes": 19149,
+      "hud": "13 fps · Pagi · lo · 78 DC"
+    },
+    {
+      "label": "hr-004",
+      "file": "patrol-hr-004.jpg.b64",
+      "bytes": 22800,
+      "hud": "13 fps · Pagi · lo · 82 DC"
+    }
+  ],
+  "performanceScope": "Software Chromium timing only; Android physical NOT_RUN"
+}

@@ -1,0 +1,2966 @@
+{
+  "schema": 3,
+  "commit": "55693bca0a4ec0b46e8427818a311e2c22018675",
+  "shots": [
+    {
+      "name": "founder-front",
+      "night": false,
+      "fire": false,
+      "calls": 257,
+      "triangles": 164854,
+      "geometries": 428,
+      "phase": "before",
+      "file": "before-founder-front-day.png",
+      "bytes": 192988,
+      "contrast": 241.33333333333334,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "founder-front",
+      "night": true,
+      "fire": false,
+      "calls": 257,
+      "triangles": 164854,
+      "geometries": 428,
+      "phase": "before",
+      "file": "before-founder-front-night.png",
+      "bytes": 199695,
+      "contrast": 241.33333333333334,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "founder-side",
+      "night": false,
+      "fire": false,
+      "calls": 246,
+      "triangles": 170145,
+      "geometries": 451,
+      "phase": "before",
+      "file": "before-founder-side-day.png",
+      "bytes": 138604,
+      "contrast": 241.33333333333334,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "founder-side",
+      "night": true,
+      "fire": false,
+      "calls": 246,
+      "triangles": 170145,
+      "geometries": 451,
+      "phase": "before",
+      "file": "before-founder-side-night.png",
+      "bytes": 128227,
+      "contrast": 242.33333333333334,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "door-close",
+      "night": false,
+      "fire": false,
+      "calls": 194,
+      "triangles": 156900,
+      "geometries": 451,
+      "phase": "before",
+      "file": "before-door-close-day.png",
+      "bytes": 104050,
+      "contrast": 235.66666666666669,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "door-close",
+      "night": true,
+      "fire": false,
+      "calls": 194,
+      "triangles": 156900,
+      "geometries": 451,
+      "phase": "before",
+      "file": "before-door-close-night.png",
+      "bytes": 142186,
+      "contrast": 212.33333333333331,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "interior-wide",
+      "night": false,
+      "fire": false,
+      "calls": 186,
+      "triangles": 148591,
+      "geometries": 461,
+      "phase": "before",
+      "file": "before-interior-wide-day.png",
+      "bytes": 142145,
+      "contrast": 233.33333333333331,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "interior-wide",
+      "night": true,
+      "fire": false,
+      "calls": 186,
+      "triangles": 148591,
+      "geometries": 461,
+      "phase": "before",
+      "file": "before-interior-wide-night.png",
+      "bytes": 173123,
+      "contrast": 200,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "fireplace",
+      "night": false,
+      "fire": false,
+      "calls": 119,
+      "triangles": 150449,
+      "geometries": 461,
+      "phase": "before",
+      "file": "before-fireplace-day.png",
+      "bytes": 112214,
+      "contrast": 171,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "fireplace",
+      "night": true,
+      "fire": true,
+      "calls": 124,
+      "triangles": 150749,
+      "geometries": 462,
+      "phase": "before",
+      "file": "before-fireplace-night.png",
+      "bytes": 146211,
+      "contrast": 177,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "roof-interior",
+      "night": false,
+      "fire": false,
+      "calls": 192,
+      "triangles": 148598,
+      "geometries": 473,
+      "phase": "before",
+      "file": "before-roof-interior-day.png",
+      "bytes": 167365,
+      "contrast": 233.33333333333331,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "roof-interior",
+      "night": true,
+      "fire": false,
+      "calls": 192,
+      "triangles": 148598,
+      "geometries": 473,
+      "phase": "before",
+      "file": "before-roof-interior-night.png",
+      "bytes": 198032,
+      "contrast": 200.33333333333334,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "furniture",
+      "night": false,
+      "fire": false,
+      "calls": 157,
+      "triangles": 147567,
+      "geometries": 473,
+      "phase": "before",
+      "file": "before-furniture-day.png",
+      "bytes": 125216,
+      "contrast": 232.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "furniture",
+      "night": true,
+      "fire": false,
+      "calls": 157,
+      "triangles": 147567,
+      "geometries": 473,
+      "phase": "before",
+      "file": "before-furniture-night.png",
+      "bytes": 145868,
+      "contrast": 200,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "chimney-exterior",
+      "night": false,
+      "fire": false,
+      "calls": 315,
+      "triangles": 200063,
+      "geometries": 499,
+      "phase": "before",
+      "file": "before-chimney-exterior-day.png",
+      "bytes": 278405,
+      "contrast": 215.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "chimney-exterior",
+      "night": true,
+      "fire": false,
+      "calls": 316,
+      "triangles": 200231,
+      "geometries": 500,
+      "phase": "before",
+      "file": "before-chimney-exterior-night.png",
+      "bytes": 243895,
+      "contrast": 245.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "rear-wall",
+      "night": false,
+      "fire": false,
+      "calls": 149,
+      "triangles": 149133,
+      "geometries": 500,
+      "phase": "before",
+      "file": "before-rear-wall-day.png",
+      "bytes": 114279,
+      "contrast": 240.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "rear-wall",
+      "night": true,
+      "fire": false,
+      "calls": 149,
+      "triangles": 149133,
+      "geometries": 500,
+      "phase": "before",
+      "file": "before-rear-wall-night.png",
+      "bytes": 136417,
+      "contrast": 199.66666666666666,
+      "changedRatio": null,
+      "meanDelta": null
+    },
+    {
+      "name": "founder-front",
+      "night": false,
+      "fire": false,
+      "calls": 257,
+      "triangles": 164854,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-founder-front-day.png",
+      "bytes": 192988,
+      "contrast": 241.33333333333334,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-front",
+      "night": true,
+      "fire": false,
+      "calls": 257,
+      "triangles": 164854,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-founder-front-night.png",
+      "bytes": 199695,
+      "contrast": 241.33333333333334,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-side",
+      "night": false,
+      "fire": false,
+      "calls": 246,
+      "triangles": 170145,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-founder-side-day.png",
+      "bytes": 138604,
+      "contrast": 241.33333333333334,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-side",
+      "night": true,
+      "fire": false,
+      "calls": 246,
+      "triangles": 170145,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-founder-side-night.png",
+      "bytes": 128227,
+      "contrast": 242.33333333333334,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "door-close",
+      "night": false,
+      "fire": false,
+      "calls": 194,
+      "triangles": 156900,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-door-close-day.png",
+      "bytes": 104050,
+      "contrast": 235.66666666666669,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "door-close",
+      "night": true,
+      "fire": false,
+      "calls": 194,
+      "triangles": 156900,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-door-close-night.png",
+      "bytes": 142186,
+      "contrast": 212.33333333333331,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "interior-wide",
+      "night": false,
+      "fire": false,
+      "calls": 186,
+      "triangles": 148591,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-interior-wide-day.png",
+      "bytes": 142145,
+      "contrast": 233.33333333333331,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "interior-wide",
+      "night": true,
+      "fire": false,
+      "calls": 186,
+      "triangles": 148591,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-interior-wide-night.png",
+      "bytes": 173123,
+      "contrast": 200,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "fireplace",
+      "night": false,
+      "fire": false,
+      "calls": 119,
+      "triangles": 150449,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-fireplace-day.png",
+      "bytes": 112214,
+      "contrast": 171,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "fireplace",
+      "night": true,
+      "fire": true,
+      "calls": 124,
+      "triangles": 150749,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-fireplace-night.png",
+      "bytes": 146211,
+      "contrast": 177,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "roof-interior",
+      "night": false,
+      "fire": false,
+      "calls": 192,
+      "triangles": 148598,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-roof-interior-day.png",
+      "bytes": 167365,
+      "contrast": 233.33333333333331,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "roof-interior",
+      "night": true,
+      "fire": false,
+      "calls": 192,
+      "triangles": 148598,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-roof-interior-night.png",
+      "bytes": 198032,
+      "contrast": 200.33333333333334,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "furniture",
+      "night": false,
+      "fire": false,
+      "calls": 157,
+      "triangles": 147567,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-furniture-day.png",
+      "bytes": 125216,
+      "contrast": 232.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "furniture",
+      "night": true,
+      "fire": false,
+      "calls": 157,
+      "triangles": 147567,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-furniture-night.png",
+      "bytes": 145868,
+      "contrast": 200,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "chimney-exterior",
+      "night": false,
+      "fire": false,
+      "calls": 315,
+      "triangles": 200063,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-chimney-exterior-day.png",
+      "bytes": 278405,
+      "contrast": 215.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "chimney-exterior",
+      "night": true,
+      "fire": false,
+      "calls": 316,
+      "triangles": 200231,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-chimney-exterior-night.png",
+      "bytes": 243895,
+      "contrast": 245.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "rear-wall",
+      "night": false,
+      "fire": false,
+      "calls": 149,
+      "triangles": 149133,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-rear-wall-day.png",
+      "bytes": 114279,
+      "contrast": 240.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "rear-wall",
+      "night": true,
+      "fire": false,
+      "calls": 149,
+      "triangles": 149133,
+      "geometries": 500,
+      "phase": "after",
+      "file": "after-rear-wall-night.png",
+      "bytes": 136417,
+      "contrast": 199.66666666666666,
+      "changedRatio": 0,
+      "meanDelta": 0
+    }
+  ],
+  "details": [
+    {
+      "name": "pantry",
+      "night": false,
+      "fire": false,
+      "calls": 107,
+      "triangles": 155129,
+      "geometries": 504,
+      "file": "detail-pantry-day.png",
+      "bytes": 167216
+    },
+    {
+      "name": "pantry",
+      "night": true,
+      "fire": false,
+      "calls": 107,
+      "triangles": 155129,
+      "geometries": 504,
+      "file": "detail-pantry-night.png",
+      "bytes": 191529
+    },
+    {
+      "name": "amphora",
+      "night": false,
+      "fire": false,
+      "calls": 91,
+      "triangles": 149285,
+      "geometries": 504,
+      "file": "detail-amphora-day.png",
+      "bytes": 129204
+    },
+    {
+      "name": "amphora",
+      "night": true,
+      "fire": false,
+      "calls": 91,
+      "triangles": 149285,
+      "geometries": 504,
+      "file": "detail-amphora-night.png",
+      "bytes": 145593
+    },
+    {
+      "name": "crates-sacks",
+      "night": false,
+      "fire": false,
+      "calls": 108,
+      "triangles": 158001,
+      "geometries": 504,
+      "file": "detail-crates-sacks-day.png",
+      "bytes": 129420
+    },
+    {
+      "name": "crates-sacks",
+      "night": true,
+      "fire": false,
+      "calls": 108,
+      "triangles": 158001,
+      "geometries": 504,
+      "file": "detail-crates-sacks-night.png",
+      "bytes": 144833
+    },
+    {
+      "name": "hanging-herbs",
+      "night": false,
+      "fire": false,
+      "calls": 127,
+      "triangles": 161393,
+      "geometries": 504,
+      "file": "detail-hanging-herbs-day.png",
+      "bytes": 175952
+    },
+    {
+      "name": "hanging-herbs",
+      "night": true,
+      "fire": false,
+      "calls": 127,
+      "triangles": 161393,
+      "geometries": 504,
+      "file": "detail-hanging-herbs-night.png",
+      "bytes": 210005
+    },
+    {
+      "name": "service-alcove",
+      "night": false,
+      "fire": false,
+      "calls": 69,
+      "triangles": 138112,
+      "geometries": 504,
+      "file": "detail-service-alcove-day.png",
+      "bytes": 107517
+    },
+    {
+      "name": "service-alcove",
+      "night": true,
+      "fire": false,
+      "calls": 69,
+      "triangles": 138112,
+      "geometries": 504,
+      "file": "detail-service-alcove-night.png",
+      "bytes": 93907
+    },
+    {
+      "name": "rack-joints",
+      "night": false,
+      "fire": false,
+      "calls": 98,
+      "triangles": 153700,
+      "geometries": 504,
+      "file": "detail-rack-joints-day.png",
+      "bytes": 102794
+    },
+    {
+      "name": "rack-joints",
+      "night": true,
+      "fire": false,
+      "calls": 98,
+      "triangles": 153700,
+      "geometries": 504,
+      "file": "detail-rack-joints-night.png",
+      "bytes": 95836
+    },
+    {
+      "name": "olive-grove",
+      "night": false,
+      "fire": false,
+      "calls": 117,
+      "triangles": 152134,
+      "geometries": 504,
+      "file": "detail-olive-grove-day.png",
+      "bytes": 130140
+    },
+    {
+      "name": "olive-grove",
+      "night": true,
+      "fire": false,
+      "calls": 117,
+      "triangles": 152134,
+      "geometries": 504,
+      "file": "detail-olive-grove-night.png",
+      "bytes": 90622
+    },
+    {
+      "name": "pine-forest",
+      "night": false,
+      "fire": false,
+      "calls": 61,
+      "triangles": 133568,
+      "geometries": 506,
+      "file": "detail-pine-forest-day.png",
+      "bytes": 78027
+    },
+    {
+      "name": "pine-forest",
+      "night": true,
+      "fire": false,
+      "calls": 61,
+      "triangles": 133568,
+      "geometries": 506,
+      "file": "detail-pine-forest-night.png",
+      "bytes": 47364
+    },
+    {
+      "name": "resource-tree",
+      "night": false,
+      "fire": false,
+      "calls": 118,
+      "triangles": 148658,
+      "geometries": 524,
+      "file": "detail-resource-tree-day.png",
+      "bytes": 36244
+    },
+    {
+      "name": "resource-tree",
+      "night": true,
+      "fire": false,
+      "calls": 118,
+      "triangles": 148658,
+      "geometries": 524,
+      "file": "detail-resource-tree-night.png",
+      "bytes": 25571
+    },
+    {
+      "name": "district-overview",
+      "night": false,
+      "fire": false,
+      "calls": 649,
+      "triangles": 249353,
+      "geometries": 603,
+      "file": "detail-district-overview-day.png",
+      "bytes": 257464
+    },
+    {
+      "name": "district-overview",
+      "night": true,
+      "fire": false,
+      "calls": 649,
+      "triangles": 249353,
+      "geometries": 603,
+      "file": "detail-district-overview-night.png",
+      "bytes": 200396
+    },
+    {
+      "name": "district-gaius",
+      "night": false,
+      "fire": false,
+      "calls": 136,
+      "triangles": 151326,
+      "geometries": 617,
+      "file": "detail-district-gaius-day.png",
+      "bytes": 166118
+    },
+    {
+      "name": "district-gaius",
+      "night": true,
+      "fire": false,
+      "calls": 136,
+      "triangles": 151326,
+      "geometries": 617,
+      "file": "detail-district-gaius-night.png",
+      "bytes": 126140
+    },
+    {
+      "name": "district-titus",
+      "night": false,
+      "fire": false,
+      "calls": 128,
+      "triangles": 139318,
+      "geometries": 617,
+      "file": "detail-district-titus-day.png",
+      "bytes": 186407
+    },
+    {
+      "name": "district-titus",
+      "night": true,
+      "fire": false,
+      "calls": 128,
+      "triangles": 139318,
+      "geometries": 617,
+      "file": "detail-district-titus-night.png",
+      "bytes": 129473
+    },
+    {
+      "name": "district-livia",
+      "night": false,
+      "fire": false,
+      "calls": 220,
+      "triangles": 183948,
+      "geometries": 617,
+      "file": "detail-district-livia-day.png",
+      "bytes": 184349
+    },
+    {
+      "name": "district-livia",
+      "night": true,
+      "fire": false,
+      "calls": 220,
+      "triangles": 183948,
+      "geometries": 617,
+      "file": "detail-district-livia-night.png",
+      "bytes": 143518
+    },
+    {
+      "name": "district-lucius",
+      "night": false,
+      "fire": false,
+      "calls": 91,
+      "triangles": 155898,
+      "geometries": 620,
+      "file": "detail-district-lucius-day.png",
+      "bytes": 197438
+    },
+    {
+      "name": "district-lucius",
+      "night": true,
+      "fire": false,
+      "calls": 91,
+      "triangles": 155898,
+      "geometries": 620,
+      "file": "detail-district-lucius-night.png",
+      "bytes": 133896
+    },
+    {
+      "name": "district-marcus",
+      "night": false,
+      "fire": false,
+      "calls": 62,
+      "triangles": 136040,
+      "geometries": 623,
+      "file": "detail-district-marcus-day.png",
+      "bytes": 157889
+    },
+    {
+      "name": "district-marcus",
+      "night": true,
+      "fire": false,
+      "calls": 62,
+      "triangles": 136040,
+      "geometries": 623,
+      "file": "detail-district-marcus-night.png",
+      "bytes": 122126
+    },
+    {
+      "name": "district-dock",
+      "night": false,
+      "fire": false,
+      "calls": 137,
+      "triangles": 172081,
+      "geometries": 629,
+      "file": "detail-district-dock-day.png",
+      "bytes": 202190
+    },
+    {
+      "name": "district-dock",
+      "night": true,
+      "fire": false,
+      "calls": 137,
+      "triangles": 172081,
+      "geometries": 629,
+      "file": "detail-district-dock-night.png",
+      "bytes": 147887
+    },
+    {
+      "name": "district-herder",
+      "night": false,
+      "fire": false,
+      "calls": 58,
+      "triangles": 129444,
+      "geometries": 631,
+      "file": "detail-district-herder-day.png",
+      "bytes": 148575
+    },
+    {
+      "name": "district-herder",
+      "night": true,
+      "fire": false,
+      "calls": 58,
+      "triangles": 129444,
+      "geometries": 631,
+      "file": "detail-district-herder-night.png",
+      "bytes": 122043
+    },
+    {
+      "name": "district-cook",
+      "night": false,
+      "fire": false,
+      "calls": 65,
+      "triangles": 135598,
+      "geometries": 632,
+      "file": "detail-district-cook-day.png",
+      "bytes": 180887
+    },
+    {
+      "name": "district-cook",
+      "night": true,
+      "fire": false,
+      "calls": 65,
+      "triangles": 135598,
+      "geometries": 632,
+      "file": "detail-district-cook-night.png",
+      "bytes": 146166
+    },
+    {
+      "name": "village-gaius",
+      "night": false,
+      "fire": false,
+      "calls": 106,
+      "triangles": 153418,
+      "geometries": 635,
+      "file": "detail-village-gaius-day.png",
+      "bytes": 187596
+    },
+    {
+      "name": "village-gaius",
+      "night": true,
+      "fire": false,
+      "calls": 106,
+      "triangles": 153418,
+      "geometries": 635,
+      "file": "detail-village-gaius-night.png",
+      "bytes": 153030
+    },
+    {
+      "name": "village-titus",
+      "night": false,
+      "fire": false,
+      "calls": 114,
+      "triangles": 143448,
+      "geometries": 638,
+      "file": "detail-village-titus-day.png",
+      "bytes": 188535
+    },
+    {
+      "name": "village-titus",
+      "night": true,
+      "fire": false,
+      "calls": 114,
+      "triangles": 143448,
+      "geometries": 638,
+      "file": "detail-village-titus-night.png",
+      "bytes": 160375
+    },
+    {
+      "name": "village-livia",
+      "night": false,
+      "fire": false,
+      "calls": 160,
+      "triangles": 160170,
+      "geometries": 641,
+      "file": "detail-village-livia-day.png",
+      "bytes": 204792
+    },
+    {
+      "name": "village-livia",
+      "night": true,
+      "fire": false,
+      "calls": 160,
+      "triangles": 160170,
+      "geometries": 641,
+      "file": "detail-village-livia-night.png",
+      "bytes": 171797
+    },
+    {
+      "name": "village-roadA",
+      "night": false,
+      "fire": false,
+      "calls": 158,
+      "triangles": 156864,
+      "geometries": 642,
+      "file": "detail-village-roadA-day.png",
+      "bytes": 287084
+    },
+    {
+      "name": "village-roadA",
+      "night": true,
+      "fire": false,
+      "calls": 158,
+      "triangles": 156864,
+      "geometries": 642,
+      "file": "detail-village-roadA-night.png",
+      "bytes": 211877
+    },
+    {
+      "name": "village-roadB",
+      "night": false,
+      "fire": false,
+      "calls": 97,
+      "triangles": 148130,
+      "geometries": 643,
+      "file": "detail-village-roadB-day.png",
+      "bytes": 228264
+    },
+    {
+      "name": "village-roadB",
+      "night": true,
+      "fire": false,
+      "calls": 97,
+      "triangles": 148130,
+      "geometries": 643,
+      "file": "detail-village-roadB-night.png",
+      "bytes": 166606
+    },
+    {
+      "name": "village-granary",
+      "night": false,
+      "fire": false,
+      "calls": 119,
+      "triangles": 138556,
+      "geometries": 646,
+      "file": "detail-village-granary-day.png",
+      "bytes": 73422
+    },
+    {
+      "name": "village-granary",
+      "night": true,
+      "fire": false,
+      "calls": 119,
+      "triangles": 138556,
+      "geometries": 646,
+      "file": "detail-village-granary-night.png",
+      "bytes": 57670
+    },
+    {
+      "name": "house-casa",
+      "night": false,
+      "fire": false,
+      "calls": 100,
+      "triangles": 134994,
+      "geometries": 671,
+      "file": "detail-house-casa-day.png",
+      "bytes": 161668
+    },
+    {
+      "name": "house-casa",
+      "night": true,
+      "fire": false,
+      "calls": 100,
+      "triangles": 134994,
+      "geometries": 671,
+      "file": "detail-house-casa-night.png",
+      "bytes": 116634
+    },
+    {
+      "name": "house-officina",
+      "night": false,
+      "fire": false,
+      "calls": 110,
+      "triangles": 135134,
+      "geometries": 692,
+      "file": "detail-house-officina-day.png",
+      "bytes": 215668
+    },
+    {
+      "name": "house-officina",
+      "night": true,
+      "fire": false,
+      "calls": 110,
+      "triangles": 135134,
+      "geometries": 692,
+      "file": "detail-house-officina-night.png",
+      "bytes": 170328
+    },
+    {
+      "name": "house-domus",
+      "night": false,
+      "fire": false,
+      "calls": 116,
+      "triangles": 134278,
+      "geometries": 712,
+      "file": "detail-house-domus-day.png",
+      "bytes": 159005
+    },
+    {
+      "name": "house-domus",
+      "night": true,
+      "fire": false,
+      "calls": 116,
+      "triangles": 134278,
+      "geometries": 712,
+      "file": "detail-house-domus-night.png",
+      "bytes": 124658
+    },
+    {
+      "name": "house-villa",
+      "night": false,
+      "fire": false,
+      "calls": 137,
+      "triangles": 141713,
+      "geometries": 732,
+      "file": "detail-house-villa-day.png",
+      "bytes": 160312
+    },
+    {
+      "name": "house-villa",
+      "night": true,
+      "fire": false,
+      "calls": 137,
+      "triangles": 141713,
+      "geometries": 732,
+      "file": "detail-house-villa-night.png",
+      "bytes": 131570
+    },
+    {
+      "name": "house-interior",
+      "night": false,
+      "fire": false,
+      "calls": 82,
+      "triangles": 141454,
+      "geometries": 744,
+      "file": "detail-house-interior-day.png",
+      "bytes": 123166
+    },
+    {
+      "name": "house-interior",
+      "night": true,
+      "fire": false,
+      "calls": 82,
+      "triangles": 141454,
+      "geometries": 744,
+      "file": "detail-house-interior-night.png",
+      "bytes": 141673
+    },
+    {
+      "name": "house-porch",
+      "night": false,
+      "fire": false,
+      "calls": 86,
+      "triangles": 140298,
+      "geometries": 747,
+      "file": "detail-house-porch-day.png",
+      "bytes": 88872
+    },
+    {
+      "name": "house-porch",
+      "night": true,
+      "fire": false,
+      "calls": 86,
+      "triangles": 140298,
+      "geometries": 747,
+      "file": "detail-house-porch-night.png",
+      "bytes": 112837
+    },
+    {
+      "name": "house-bed-corner",
+      "night": false,
+      "fire": false,
+      "calls": 76,
+      "triangles": 127101,
+      "geometries": 747,
+      "file": "detail-house-bed-corner-day.png",
+      "bytes": 85225
+    },
+    {
+      "name": "house-bed-corner",
+      "night": true,
+      "fire": false,
+      "calls": 76,
+      "triangles": 127101,
+      "geometries": 747,
+      "file": "detail-house-bed-corner-night.png",
+      "bytes": 103689
+    },
+    {
+      "name": "house-kitchen-corner",
+      "night": false,
+      "fire": false,
+      "calls": 78,
+      "triangles": 137997,
+      "geometries": 747,
+      "file": "detail-house-kitchen-corner-day.png",
+      "bytes": 79587
+    },
+    {
+      "name": "house-kitchen-corner",
+      "night": true,
+      "fire": false,
+      "calls": 78,
+      "triangles": 137997,
+      "geometries": 747,
+      "file": "detail-house-kitchen-corner-night.png",
+      "bytes": 164929
+    },
+    {
+      "name": "house-chest-corner",
+      "night": false,
+      "fire": false,
+      "calls": 81,
+      "triangles": 129446,
+      "geometries": 748,
+      "file": "detail-house-chest-corner-day.png",
+      "bytes": 77427
+    },
+    {
+      "name": "house-chest-corner",
+      "night": true,
+      "fire": false,
+      "calls": 81,
+      "triangles": 129446,
+      "geometries": 748,
+      "file": "detail-house-chest-corner-night.png",
+      "bytes": 122780
+    },
+    {
+      "name": "house-livestock",
+      "night": false,
+      "fire": false,
+      "calls": 108,
+      "triangles": 147030,
+      "geometries": 770,
+      "file": "detail-house-livestock-day.png",
+      "bytes": 191921
+    },
+    {
+      "name": "house-livestock",
+      "night": true,
+      "fire": false,
+      "calls": 108,
+      "triangles": 147030,
+      "geometries": 770,
+      "file": "detail-house-livestock-night.png",
+      "bytes": 166762
+    },
+    {
+      "name": "house-fence-entry",
+      "night": false,
+      "fire": false,
+      "calls": 117,
+      "triangles": 144791,
+      "geometries": 773,
+      "file": "detail-house-fence-entry-day.png",
+      "bytes": 174879
+    },
+    {
+      "name": "house-fence-entry",
+      "night": true,
+      "fire": false,
+      "calls": 117,
+      "triangles": 144791,
+      "geometries": 773,
+      "file": "detail-house-fence-entry-night.png",
+      "bytes": 110712
+    },
+    {
+      "name": "masonry-market",
+      "night": false,
+      "fire": false,
+      "calls": 125,
+      "triangles": 142908,
+      "geometries": 773,
+      "file": "detail-masonry-market-day.png",
+      "bytes": 58073
+    },
+    {
+      "name": "masonry-market",
+      "night": true,
+      "fire": false,
+      "calls": 125,
+      "triangles": 142908,
+      "geometries": 773,
+      "file": "detail-masonry-market-night.png",
+      "bytes": 47487
+    },
+    {
+      "name": "masonry-workshop",
+      "night": false,
+      "fire": false,
+      "calls": 133,
+      "triangles": 143622,
+      "geometries": 773,
+      "file": "detail-masonry-workshop-day.png",
+      "bytes": 119310
+    },
+    {
+      "name": "masonry-workshop",
+      "night": true,
+      "fire": false,
+      "calls": 133,
+      "triangles": 143622,
+      "geometries": 773,
+      "file": "detail-masonry-workshop-night.png",
+      "bytes": 85110
+    },
+    {
+      "name": "masonry-farm",
+      "night": false,
+      "fire": false,
+      "calls": 115,
+      "triangles": 146466,
+      "geometries": 773,
+      "file": "detail-masonry-farm-day.png",
+      "bytes": 93483
+    },
+    {
+      "name": "masonry-farm",
+      "night": true,
+      "fire": false,
+      "calls": 115,
+      "triangles": 146466,
+      "geometries": 773,
+      "file": "detail-masonry-farm-night.png",
+      "bytes": 59687
+    },
+    {
+      "name": "masonry-forum",
+      "night": false,
+      "fire": false,
+      "calls": 96,
+      "triangles": 157990,
+      "geometries": 773,
+      "file": "detail-masonry-forum-day.png",
+      "bytes": 152483
+    },
+    {
+      "name": "masonry-forum",
+      "night": true,
+      "fire": false,
+      "calls": 96,
+      "triangles": 157990,
+      "geometries": 773,
+      "file": "detail-masonry-forum-night.png",
+      "bytes": 129009
+    },
+    {
+      "name": "masonry-port",
+      "night": false,
+      "fire": false,
+      "calls": 195,
+      "triangles": 160230,
+      "geometries": 774,
+      "file": "detail-masonry-port-day.png",
+      "bytes": 217614
+    },
+    {
+      "name": "masonry-port",
+      "night": true,
+      "fire": false,
+      "calls": 195,
+      "triangles": 160230,
+      "geometries": 774,
+      "file": "detail-masonry-port-night.png",
+      "bytes": 170869
+    },
+    {
+      "name": "masonry-legacy-house",
+      "night": false,
+      "fire": false,
+      "calls": 290,
+      "triangles": 173034,
+      "geometries": 784,
+      "file": "detail-masonry-legacy-house-day.png",
+      "bytes": 196782
+    },
+    {
+      "name": "masonry-legacy-house",
+      "night": true,
+      "fire": false,
+      "calls": 290,
+      "triangles": 173034,
+      "geometries": 784,
+      "file": "detail-masonry-legacy-house-night.png",
+      "bytes": 136244
+    },
+    {
+      "name": "masonry-private-storage",
+      "night": false,
+      "fire": false,
+      "calls": 86,
+      "triangles": 136761,
+      "geometries": 791,
+      "file": "detail-masonry-private-storage-day.png",
+      "bytes": 150054
+    },
+    {
+      "name": "masonry-private-storage",
+      "night": true,
+      "fire": false,
+      "calls": 86,
+      "triangles": 136761,
+      "geometries": 791,
+      "file": "detail-masonry-private-storage-night.png",
+      "bytes": 125455
+    },
+    {
+      "name": "evolution-workroom",
+      "night": false,
+      "fire": false,
+      "calls": 93,
+      "triangles": 135061,
+      "geometries": 800,
+      "file": "detail-evolution-workroom-day.png",
+      "bytes": 131957
+    },
+    {
+      "name": "evolution-workroom",
+      "night": true,
+      "fire": false,
+      "calls": 93,
+      "triangles": 135061,
+      "geometries": 800,
+      "file": "detail-evolution-workroom-night.png",
+      "bytes": 115543
+    },
+    {
+      "name": "evolution-family",
+      "night": false,
+      "fire": false,
+      "calls": 97,
+      "triangles": 135464,
+      "geometries": 810,
+      "file": "detail-evolution-family-day.png",
+      "bytes": 115670
+    },
+    {
+      "name": "evolution-family",
+      "night": true,
+      "fire": false,
+      "calls": 97,
+      "triangles": 135464,
+      "geometries": 810,
+      "file": "detail-evolution-family-night.png",
+      "bytes": 95928
+    },
+    {
+      "name": "evolution-villa",
+      "night": false,
+      "fire": false,
+      "calls": 105,
+      "triangles": 141621,
+      "geometries": 811,
+      "file": "detail-evolution-villa-day.png",
+      "bytes": 112123
+    },
+    {
+      "name": "evolution-villa",
+      "night": true,
+      "fire": false,
+      "calls": 105,
+      "triangles": 141621,
+      "geometries": 811,
+      "file": "detail-evolution-villa-night.png",
+      "bytes": 108859
+    },
+    {
+      "name": "citizen-gaius",
+      "night": false,
+      "fire": false,
+      "calls": 135,
+      "triangles": 143070,
+      "geometries": 811,
+      "file": "detail-citizen-gaius-day.png",
+      "bytes": 104082
+    },
+    {
+      "name": "citizen-gaius",
+      "night": true,
+      "fire": false,
+      "calls": 135,
+      "triangles": 143070,
+      "geometries": 811,
+      "file": "detail-citizen-gaius-night.png",
+      "bytes": 124729
+    },
+    {
+      "name": "citizen-titus",
+      "night": false,
+      "fire": false,
+      "calls": 128,
+      "triangles": 161321,
+      "geometries": 811,
+      "file": "detail-citizen-titus-day.png",
+      "bytes": 190577
+    },
+    {
+      "name": "citizen-titus",
+      "night": true,
+      "fire": false,
+      "calls": 128,
+      "triangles": 161321,
+      "geometries": 811,
+      "file": "detail-citizen-titus-night.png",
+      "bytes": 136079
+    },
+    {
+      "name": "citizen-livia",
+      "night": false,
+      "fire": false,
+      "calls": 118,
+      "triangles": 156710,
+      "geometries": 811,
+      "file": "detail-citizen-livia-day.png",
+      "bytes": 113836
+    },
+    {
+      "name": "citizen-livia",
+      "night": true,
+      "fire": false,
+      "calls": 118,
+      "triangles": 156710,
+      "geometries": 811,
+      "file": "detail-citizen-livia-night.png",
+      "bytes": 78819
+    },
+    {
+      "name": "titus-face",
+      "night": false,
+      "fire": false,
+      "calls": 130,
+      "triangles": 161873,
+      "geometries": 811,
+      "file": "detail-titus-face-day.png",
+      "bytes": 128706
+    },
+    {
+      "name": "titus-face",
+      "night": true,
+      "fire": false,
+      "calls": 130,
+      "triangles": 161873,
+      "geometries": 811,
+      "file": "detail-titus-face-night.png",
+      "bytes": 96819
+    },
+    {
+      "name": "titus-profile",
+      "night": false,
+      "fire": false,
+      "calls": 81,
+      "triangles": 134769,
+      "geometries": 819,
+      "file": "detail-titus-profile-day.png",
+      "bytes": 151701
+    },
+    {
+      "name": "titus-profile",
+      "night": true,
+      "fire": false,
+      "calls": 81,
+      "triangles": 134769,
+      "geometries": 819,
+      "file": "detail-titus-profile-night.png",
+      "bytes": 123760
+    },
+    {
+      "name": "titus-rear",
+      "night": false,
+      "fire": false,
+      "calls": 88,
+      "triangles": 154352,
+      "geometries": 824,
+      "file": "detail-titus-rear-day.png",
+      "bytes": 121181
+    },
+    {
+      "name": "titus-rear",
+      "night": true,
+      "fire": false,
+      "calls": 88,
+      "triangles": 154352,
+      "geometries": 824,
+      "file": "detail-titus-rear-night.png",
+      "bytes": 105514
+    },
+    {
+      "name": "citizen-lucius",
+      "night": false,
+      "fire": false,
+      "calls": 96,
+      "triangles": 147692,
+      "geometries": 824,
+      "file": "detail-citizen-lucius-day.png",
+      "bytes": 69712
+    },
+    {
+      "name": "citizen-lucius",
+      "night": true,
+      "fire": false,
+      "calls": 96,
+      "triangles": 147692,
+      "geometries": 824,
+      "file": "detail-citizen-lucius-night.png",
+      "bytes": 51801
+    },
+    {
+      "name": "citizen-marcus",
+      "night": false,
+      "fire": false,
+      "calls": 215,
+      "triangles": 166045,
+      "geometries": 824,
+      "file": "detail-citizen-marcus-day.png",
+      "bytes": 69347
+    },
+    {
+      "name": "citizen-marcus",
+      "night": true,
+      "fire": false,
+      "calls": 215,
+      "triangles": 166045,
+      "geometries": 824,
+      "file": "detail-citizen-marcus-night.png",
+      "bytes": 52534
+    },
+    {
+      "name": "citizen-dock",
+      "night": false,
+      "fire": false,
+      "calls": 73,
+      "triangles": 147428,
+      "geometries": 824,
+      "file": "detail-citizen-dock-day.png",
+      "bytes": 234301
+    },
+    {
+      "name": "citizen-dock",
+      "night": true,
+      "fire": false,
+      "calls": 73,
+      "triangles": 147428,
+      "geometries": 824,
+      "file": "detail-citizen-dock-night.png",
+      "bytes": 173368
+    },
+    {
+      "name": "animal-chicken",
+      "night": false,
+      "fire": false,
+      "calls": 105,
+      "triangles": 151058,
+      "geometries": 824,
+      "file": "detail-animal-chicken-day.png",
+      "bytes": 164879
+    },
+    {
+      "name": "animal-chicken",
+      "night": true,
+      "fire": false,
+      "calls": 105,
+      "triangles": 151058,
+      "geometries": 824,
+      "file": "detail-animal-chicken-night.png",
+      "bytes": 97739
+    },
+    {
+      "name": "animal-goat",
+      "night": false,
+      "fire": false,
+      "calls": 100,
+      "triangles": 151562,
+      "geometries": 824,
+      "file": "detail-animal-goat-day.png",
+      "bytes": 213052
+    },
+    {
+      "name": "animal-goat",
+      "night": true,
+      "fire": false,
+      "calls": 100,
+      "triangles": 151562,
+      "geometries": 824,
+      "file": "detail-animal-goat-night.png",
+      "bytes": 146426
+    },
+    {
+      "name": "animal-donkey",
+      "night": false,
+      "fire": false,
+      "calls": 245,
+      "triangles": 168206,
+      "geometries": 824,
+      "file": "detail-animal-donkey-day.png",
+      "bytes": 225534
+    },
+    {
+      "name": "animal-donkey",
+      "night": true,
+      "fire": false,
+      "calls": 245,
+      "triangles": 168206,
+      "geometries": 824,
+      "file": "detail-animal-donkey-night.png",
+      "bytes": 156184
+    }
+  ],
+  "errors": [],
+  "visualReview": "PENDING_CHATGPT",
+  "correctionStatus": "NO_CANDIDATES",
+  "geometry": {
+    "meshes": 2194,
+    "issues": []
+  },
+  "architecture": {
+    "results": [
+      {
+        "name": "Hearth named physical parts",
+        "pass": true,
+        "details": [
+          "foundation",
+          "leftPier",
+          "rightPier",
+          "shaft",
+          "hearth",
+          "back",
+          "sootLeft",
+          "sootRight",
+          "lintel",
+          "cap",
+          "hood"
+        ]
+      },
+      {
+        "name": "Foundation rests on finished floor",
+        "pass": true,
+        "details": -2.4139881205087477e-8
+      },
+      {
+        "name": "foundation joins hearth",
+        "pass": true,
+        "details": -3.725290298461914e-9
+      },
+      {
+        "name": "hearth joins leftPier",
+        "pass": true,
+        "details": 3.725290298461914e-9
+      },
+      {
+        "name": "hearth joins rightPier",
+        "pass": true,
+        "details": 3.725290298461914e-9
+      },
+      {
+        "name": "leftPier joins lintel",
+        "pass": true,
+        "details": -1.4901161193847656e-8
+      },
+      {
+        "name": "rightPier joins lintel",
+        "pass": true,
+        "details": -1.4901161193847656e-8
+      },
+      {
+        "name": "lintel joins hood",
+        "pass": true,
+        "details": 1.7881394143159923e-9
+      },
+      {
+        "name": "hood joins shaft",
+        "pass": true,
+        "details": -7.629394538355427e-8
+      },
+      {
+        "name": "shaft joins cap",
+        "pass": true,
+        "details": -6.705522537231445e-8
+      },
+      {
+        "name": "Usable fire opening",
+        "pass": true,
+        "details": {
+          "width": 0.9599990844726562,
+          "height": 0.8799999840557575
+        }
+      },
+      {
+        "name": "Chimney aligned with hearth",
+        "pass": true,
+        "details": [
+          -22.600000381469727,
+          3.934999942779541,
+          7.599999904632568
+        ]
+      },
+      {
+        "name": "Chimney is narrower than firebox",
+        "pass": true,
+        "details": [
+          0.5799999833106995,
+          2.6500000953674316,
+          0.4800001159310341
+        ]
+      },
+      {
+        "name": "Chimney reaches above roof",
+        "pass": true,
+        "details": {
+          "roofY": 4.268571383612496,
+          "top": 5.399999924004078
+        }
+      },
+      {
+        "name": "Chimney clear of rafter planes",
+        "pass": true,
+        "details": 0.28500038981437753
+      },
+      {
+        "name": "Tabletop height relative to player",
+        "pass": true,
+        "details": [
+          0.5950000528991223,
+          0.5950000528991223,
+          0.5950000528991223,
+          0.5950000528991223
+        ]
+      },
+      {
+        "name": "Table supported by four legs",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Decorative tree species grounded and batched",
+        "pass": true,
+        "details": [
+          {
+            "kind": "olive",
+            "count": 30,
+            "base": -0.1199999451637268,
+            "top": 4.213507652282715
+          },
+          {
+            "kind": "pine",
+            "count": 55,
+            "base": -0.1199999451637268,
+            "top": 7.752494812011719
+          },
+          {
+            "kind": "olive",
+            "count": 22,
+            "base": -0.1199999451637268,
+            "top": 4.213507652282715
+          },
+          {
+            "kind": "poplar",
+            "count": 45,
+            "base": -0.1199999451637268,
+            "top": 7.508355617523193
+          }
+        ]
+      },
+      {
+        "name": "Resource chunk bounds contain full growth envelope",
+        "pass": true,
+        "details": {
+          "forestChunks": 14,
+          "rockChunks": 41
+        }
+      },
+      {
+        "name": "Storage racks use supported levels",
+        "pass": true,
+        "details": [
+          "Founder pantry",
+          "Material warehouse",
+          "Lucius · Taberna Alimentaria",
+          "Marcus · Officina Materia",
+          "Integrated domus HR-001 2",
+          "Integrated domus HR-002 2",
+          "Integrated domus HR-003 2",
+          "Integrated domus HR-004 2"
+        ]
+      },
+      {
+        "name": "Pantry contains functional prop types",
+        "pass": true,
+        "details": 235
+      },
+      {
+        "name": "Drying rail cords descend from rail",
+        "pass": true,
+        "details": 5
+      },
+      {
+        "name": "Storage meshes use three merged groups",
+        "pass": true,
+        "details": 3
+      },
+      {
+        "name": "All residential porch columns meet beam",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "All six furnished modules preserve footprints",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Residential construction stage isolation",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Profession visibility all four roles",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Exclusive architectural level visibility",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Furniture wall clearance and no overlap",
+        "pass": true,
+        "details": [
+          {
+            "k": "bed",
+            "l": -5.5200000000000005,
+            "r": -3.12,
+            "b": -3.5300000000000002,
+            "t": -2.13
+          },
+          {
+            "k": "table",
+            "l": -1,
+            "r": 1,
+            "b": -3.58,
+            "t": -2.38
+          },
+          {
+            "k": "chair",
+            "l": 1.2950000000000002,
+            "r": 1.945,
+            "b": -3.285,
+            "t": -2.635
+          },
+          {
+            "k": "kitchen",
+            "l": 3.12,
+            "r": 5.5200000000000005,
+            "b": -3.53,
+            "t": -2.23
+          },
+          {
+            "k": "lamp",
+            "l": 4.8500000000000005,
+            "r": 5.45,
+            "b": 2.6300000000000003,
+            "t": 3.23
+          },
+          {
+            "k": "chest",
+            "l": -5.52,
+            "r": -4.02,
+            "b": 2.5050000000000003,
+            "t": 3.355
+          }
+        ]
+      },
+      {
+        "name": "Central aisle clear",
+        "pass": true,
+        "details": [
+          {
+            "k": "bed",
+            "l": -5.5200000000000005,
+            "r": -3.12,
+            "b": -3.5300000000000002,
+            "t": -2.13
+          },
+          {
+            "k": "table",
+            "l": -1,
+            "r": 1,
+            "b": -3.58,
+            "t": -2.38
+          },
+          {
+            "k": "chair",
+            "l": 1.2950000000000002,
+            "r": 1.945,
+            "b": -3.285,
+            "t": -2.635
+          },
+          {
+            "k": "kitchen",
+            "l": 3.12,
+            "r": 5.5200000000000005,
+            "b": -3.53,
+            "t": -2.23
+          },
+          {
+            "k": "lamp",
+            "l": 4.8500000000000005,
+            "r": 5.45,
+            "b": 2.6300000000000003,
+            "t": 3.23
+          },
+          {
+            "k": "chest",
+            "l": -5.52,
+            "r": -4.02,
+            "b": 2.5050000000000003,
+            "t": 3.355
+          }
+        ]
+      },
+      {
+        "name": "Furniture look-target matches each model",
+        "pass": true,
+        "details": [
+          "bed",
+          "table",
+          "chair",
+          "kitchen",
+          "lamp",
+          "chest"
+        ]
+      },
+      {
+        "name": "Fence and pen rail endpoints joined",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Fixed building vegetation excluded",
+        "pass": true,
+        "details": 28
+      },
+      {
+        "name": "Heritage masonry across all built sectors",
+        "pass": true,
+        "details": [
+          {
+            "sector": "founder",
+            "surfaces": 8
+          },
+          {
+            "sector": "residential",
+            "surfaces": 80
+          },
+          {
+            "sector": "founder-storage",
+            "surfaces": 6
+          },
+          {
+            "sector": "private-storage",
+            "surfaces": 24
+          },
+          {
+            "sector": "legacy-house",
+            "surfaces": 10
+          },
+          {
+            "sector": "farm",
+            "surfaces": 11
+          },
+          {
+            "sector": "market",
+            "surfaces": 1
+          },
+          {
+            "sector": "workshop",
+            "surfaces": 2
+          },
+          {
+            "sector": "forum",
+            "surfaces": 2
+          },
+          {
+            "sector": "port",
+            "surfaces": 17
+          },
+          {
+            "sector": "livestock",
+            "surfaces": 32
+          }
+        ]
+      },
+      {
+        "name": "Home evolution adds distinct usable floor areas",
+        "pass": true,
+        "details": [
+          [
+            68,
+            109.08,
+            162
+          ],
+          [
+            68,
+            109.08,
+            162
+          ],
+          [
+            67.99999999999997,
+            109.08000000000003,
+            162
+          ],
+          [
+            67.99999999999997,
+            109.08000000000003,
+            162
+          ]
+        ]
+      },
+      {
+        "name": "Citizen homes have passable entrances and level floors",
+        "pass": true,
+        "details": [
+          [
+            -73.75,
+            124.17000000000002
+          ],
+          [
+            -60.55,
+            103.57000000000001
+          ],
+          [
+            -38.9,
+            125.97
+          ]
+        ]
+      },
+      {
+        "name": "Citizen routines and live interaction coordinates",
+        "pass": true,
+        "details": [
+          "gaius",
+          "titus",
+          "livia"
+        ]
+      },
+      {
+        "name": "Citizen commute reaches home entrance",
+        "pass": true,
+        "details": [
+          "gaius",
+          "titus",
+          "livia"
+        ]
+      },
+      {
+        "name": "Titus bespoke faceted rig and mobile budget",
+        "pass": true,
+        "details": {
+          "meshes": 2,
+          "triangles": 4952
+        }
+      },
+      {
+        "name": "Titus continuous skeletal skin",
+        "pass": true,
+        "details": {
+          "bones": 13,
+          "vertices": 14784
+        }
+      },
+      {
+        "name": "Titus gait actually flexes knees and lifts swing foot",
+        "pass": true,
+        "details": {
+          "maxKneeDegrees": 79.09179343752223,
+          "maxLift": 0.1448452518030061
+        }
+      },
+      {
+        "name": "Titus stance sole height and swing clearance",
+        "pass": true,
+        "details": {
+          "maxError": 4.440892098500626e-16
+        }
+      },
+      {
+        "name": "Titus unified face and scalp topology",
+        "pass": true,
+        "details": {
+          "rows": 16,
+          "segments": 32,
+          "faces": 1020,
+          "faceSamples": 456,
+          "hairFaces": 286,
+          "faceMisses": 0,
+          "sharedHairBoundary": 32,
+          "headMeshes": 1,
+          "curlCount": 18,
+          "maxHairVolume": 0.05307703162769092,
+          "rootedCurls": 18,
+          "minRowGap": 0.003202960275510938
+        }
+      },
+      {
+        "name": "Titus sculpted curls have rooted locks and actual relief",
+        "pass": true,
+        "details": {
+          "rows": 16,
+          "segments": 32,
+          "faces": 1020,
+          "faceSamples": 456,
+          "hairFaces": 286,
+          "faceMisses": 0,
+          "sharedHairBoundary": 32,
+          "headMeshes": 1,
+          "curlCount": 18,
+          "maxHairVolume": 0.05307703162769092,
+          "rootedCurls": 18,
+          "minRowGap": 0.003202960275510938
+        }
+      },
+      {
+        "name": "Six unique heritage NPC profiles",
+        "pass": true,
+        "details": [
+          {
+            "role": "lucius",
+            "height": 0.94,
+            "triangles": 4110
+          },
+          {
+            "role": "marcus",
+            "height": 1.03,
+            "triangles": 3632
+          },
+          {
+            "role": "dock",
+            "height": 1.01,
+            "triangles": 3812
+          },
+          {
+            "role": "gaius",
+            "height": 0.99,
+            "triangles": 3888
+          },
+          {
+            "role": "titus",
+            "height": 1,
+            "triangles": 4928
+          },
+          {
+            "role": "livia",
+            "height": 0.93,
+            "triangles": 4032
+          }
+        ]
+      },
+      {
+        "name": "All heritage NPCs within mobile budget",
+        "pass": true,
+        "details": 6
+      },
+      {
+        "name": "Heritage physical profiles differ and weights valid",
+        "pass": true,
+        "details": [
+          "lucius",
+          "marcus",
+          "dock",
+          "gaius",
+          "titus",
+          "livia"
+        ]
+      },
+      {
+        "name": "Animal rigs remain articulated",
+        "pass": true,
+        "details": 35
+      },
+      {
+        "name": "Heritage atlases shared and bounded",
+        "pass": true,
+        "details": 193
+      }
+    ],
+    "failed": 0
+  },
+  "correction": {
+    "count": 0,
+    "ids": [],
+    "applied": false
+  },
+  "applied": {
+    "count": 0,
+    "ids": [],
+    "applied": true
+  },
+  "afterGeometry": {
+    "meshes": 2194,
+    "issues": []
+  },
+  "afterArchitecture": {
+    "results": [
+      {
+        "name": "Hearth named physical parts",
+        "pass": true,
+        "details": [
+          "foundation",
+          "leftPier",
+          "rightPier",
+          "shaft",
+          "hearth",
+          "back",
+          "sootLeft",
+          "sootRight",
+          "lintel",
+          "cap",
+          "hood"
+        ]
+      },
+      {
+        "name": "Foundation rests on finished floor",
+        "pass": true,
+        "details": -2.4139881205087477e-8
+      },
+      {
+        "name": "foundation joins hearth",
+        "pass": true,
+        "details": -3.725290298461914e-9
+      },
+      {
+        "name": "hearth joins leftPier",
+        "pass": true,
+        "details": 3.725290298461914e-9
+      },
+      {
+        "name": "hearth joins rightPier",
+        "pass": true,
+        "details": 3.725290298461914e-9
+      },
+      {
+        "name": "leftPier joins lintel",
+        "pass": true,
+        "details": -1.4901161193847656e-8
+      },
+      {
+        "name": "rightPier joins lintel",
+        "pass": true,
+        "details": -1.4901161193847656e-8
+      },
+      {
+        "name": "lintel joins hood",
+        "pass": true,
+        "details": 1.7881394143159923e-9
+      },
+      {
+        "name": "hood joins shaft",
+        "pass": true,
+        "details": -7.629394538355427e-8
+      },
+      {
+        "name": "shaft joins cap",
+        "pass": true,
+        "details": -6.705522537231445e-8
+      },
+      {
+        "name": "Usable fire opening",
+        "pass": true,
+        "details": {
+          "width": 0.9599990844726562,
+          "height": 0.8799999840557575
+        }
+      },
+      {
+        "name": "Chimney aligned with hearth",
+        "pass": true,
+        "details": [
+          -22.600000381469727,
+          3.934999942779541,
+          7.599999904632568
+        ]
+      },
+      {
+        "name": "Chimney is narrower than firebox",
+        "pass": true,
+        "details": [
+          0.5799999833106995,
+          2.6500000953674316,
+          0.4800001159310341
+        ]
+      },
+      {
+        "name": "Chimney reaches above roof",
+        "pass": true,
+        "details": {
+          "roofY": 4.268571383612496,
+          "top": 5.399999924004078
+        }
+      },
+      {
+        "name": "Chimney clear of rafter planes",
+        "pass": true,
+        "details": 0.28500038981437753
+      },
+      {
+        "name": "Tabletop height relative to player",
+        "pass": true,
+        "details": [
+          0.5950000528991223,
+          0.5950000528991223,
+          0.5950000528991223,
+          0.5950000528991223
+        ]
+      },
+      {
+        "name": "Table supported by four legs",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Decorative tree species grounded and batched",
+        "pass": true,
+        "details": [
+          {
+            "kind": "olive",
+            "count": 30,
+            "base": -0.1199999451637268,
+            "top": 4.213507652282715
+          },
+          {
+            "kind": "pine",
+            "count": 55,
+            "base": -0.1199999451637268,
+            "top": 7.752494812011719
+          },
+          {
+            "kind": "olive",
+            "count": 22,
+            "base": -0.1199999451637268,
+            "top": 4.213507652282715
+          },
+          {
+            "kind": "poplar",
+            "count": 45,
+            "base": -0.1199999451637268,
+            "top": 7.508355617523193
+          }
+        ]
+      },
+      {
+        "name": "Resource chunk bounds contain full growth envelope",
+        "pass": true,
+        "details": {
+          "forestChunks": 14,
+          "rockChunks": 41
+        }
+      },
+      {
+        "name": "Storage racks use supported levels",
+        "pass": true,
+        "details": [
+          "Founder pantry",
+          "Material warehouse",
+          "Lucius · Taberna Alimentaria",
+          "Marcus · Officina Materia",
+          "Integrated domus HR-001 2",
+          "Integrated domus HR-002 2",
+          "Integrated domus HR-003 2",
+          "Integrated domus HR-004 2"
+        ]
+      },
+      {
+        "name": "Pantry contains functional prop types",
+        "pass": true,
+        "details": 235
+      },
+      {
+        "name": "Drying rail cords descend from rail",
+        "pass": true,
+        "details": 5
+      },
+      {
+        "name": "Storage meshes use three merged groups",
+        "pass": true,
+        "details": 3
+      },
+      {
+        "name": "All residential porch columns meet beam",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "All six furnished modules preserve footprints",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Residential construction stage isolation",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Profession visibility all four roles",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Exclusive architectural level visibility",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Furniture wall clearance and no overlap",
+        "pass": true,
+        "details": [
+          {
+            "k": "bed",
+            "l": -5.5200000000000005,
+            "r": -3.12,
+            "b": -3.5300000000000002,
+            "t": -2.13
+          },
+          {
+            "k": "table",
+            "l": -1,
+            "r": 1,
+            "b": -3.58,
+            "t": -2.38
+          },
+          {
+            "k": "chair",
+            "l": 1.2950000000000002,
+            "r": 1.945,
+            "b": -3.285,
+            "t": -2.635
+          },
+          {
+            "k": "kitchen",
+            "l": 3.12,
+            "r": 5.5200000000000005,
+            "b": -3.53,
+            "t": -2.23
+          },
+          {
+            "k": "lamp",
+            "l": 4.8500000000000005,
+            "r": 5.45,
+            "b": 2.6300000000000003,
+            "t": 3.23
+          },
+          {
+            "k": "chest",
+            "l": -5.52,
+            "r": -4.02,
+            "b": 2.5050000000000003,
+            "t": 3.355
+          }
+        ]
+      },
+      {
+        "name": "Central aisle clear",
+        "pass": true,
+        "details": [
+          {
+            "k": "bed",
+            "l": -5.5200000000000005,
+            "r": -3.12,
+            "b": -3.5300000000000002,
+            "t": -2.13
+          },
+          {
+            "k": "table",
+            "l": -1,
+            "r": 1,
+            "b": -3.58,
+            "t": -2.38
+          },
+          {
+            "k": "chair",
+            "l": 1.2950000000000002,
+            "r": 1.945,
+            "b": -3.285,
+            "t": -2.635
+          },
+          {
+            "k": "kitchen",
+            "l": 3.12,
+            "r": 5.5200000000000005,
+            "b": -3.53,
+            "t": -2.23
+          },
+          {
+            "k": "lamp",
+            "l": 4.8500000000000005,
+            "r": 5.45,
+            "b": 2.6300000000000003,
+            "t": 3.23
+          },
+          {
+            "k": "chest",
+            "l": -5.52,
+            "r": -4.02,
+            "b": 2.5050000000000003,
+            "t": 3.355
+          }
+        ]
+      },
+      {
+        "name": "Furniture look-target matches each model",
+        "pass": true,
+        "details": [
+          "bed",
+          "table",
+          "chair",
+          "kitchen",
+          "lamp",
+          "chest"
+        ]
+      },
+      {
+        "name": "Fence and pen rail endpoints joined",
+        "pass": true,
+        "details": 4
+      },
+      {
+        "name": "Fixed building vegetation excluded",
+        "pass": true,
+        "details": 28
+      },
+      {
+        "name": "Heritage masonry across all built sectors",
+        "pass": true,
+        "details": [
+          {
+            "sector": "founder",
+            "surfaces": 8
+          },
+          {
+            "sector": "residential",
+            "surfaces": 80
+          },
+          {
+            "sector": "founder-storage",
+            "surfaces": 6
+          },
+          {
+            "sector": "private-storage",
+            "surfaces": 24
+          },
+          {
+            "sector": "legacy-house",
+            "surfaces": 10
+          },
+          {
+            "sector": "farm",
+            "surfaces": 11
+          },
+          {
+            "sector": "market",
+            "surfaces": 1
+          },
+          {
+            "sector": "workshop",
+            "surfaces": 2
+          },
+          {
+            "sector": "forum",
+            "surfaces": 2
+          },
+          {
+            "sector": "port",
+            "surfaces": 17
+          },
+          {
+            "sector": "livestock",
+            "surfaces": 32
+          }
+        ]
+      },
+      {
+        "name": "Home evolution adds distinct usable floor areas",
+        "pass": true,
+        "details": [
+          [
+            68,
+            109.08,
+            162
+          ],
+          [
+            68,
+            109.08,
+            162
+          ],
+          [
+            67.99999999999997,
+            109.08000000000003,
+            162
+          ],
+          [
+            67.99999999999997,
+            109.08000000000003,
+            162
+          ]
+        ]
+      },
+      {
+        "name": "Citizen homes have passable entrances and level floors",
+        "pass": true,
+        "details": [
+          [
+            -73.75,
+            124.17000000000002
+          ],
+          [
+            -60.55,
+            103.57000000000001
+          ],
+          [
+            -38.9,
+            125.97
+          ]
+        ]
+      },
+      {
+        "name": "Citizen routines and live interaction coordinates",
+        "pass": true,
+        "details": [
+          "gaius",
+          "titus",
+          "livia"
+        ]
+      },
+      {
+        "name": "Citizen commute reaches home entrance",
+        "pass": true,
+        "details": [
+          "gaius",
+          "titus",
+          "livia"
+        ]
+      },
+      {
+        "name": "Titus bespoke faceted rig and mobile budget",
+        "pass": true,
+        "details": {
+          "meshes": 2,
+          "triangles": 4952
+        }
+      },
+      {
+        "name": "Titus continuous skeletal skin",
+        "pass": true,
+        "details": {
+          "bones": 13,
+          "vertices": 14784
+        }
+      },
+      {
+        "name": "Titus gait actually flexes knees and lifts swing foot",
+        "pass": true,
+        "details": {
+          "maxKneeDegrees": 79.09179343752223,
+          "maxLift": 0.1448452518030061
+        }
+      },
+      {
+        "name": "Titus stance sole height and swing clearance",
+        "pass": true,
+        "details": {
+          "maxError": 4.440892098500626e-16
+        }
+      },
+      {
+        "name": "Titus unified face and scalp topology",
+        "pass": true,
+        "details": {
+          "rows": 16,
+          "segments": 32,
+          "faces": 1020,
+          "faceSamples": 456,
+          "hairFaces": 286,
+          "faceMisses": 0,
+          "sharedHairBoundary": 32,
+          "headMeshes": 1,
+          "curlCount": 18,
+          "maxHairVolume": 0.05307703162769092,
+          "rootedCurls": 18,
+          "minRowGap": 0.003202960275510938
+        }
+      },
+      {
+        "name": "Titus sculpted curls have rooted locks and actual relief",
+        "pass": true,
+        "details": {
+          "rows": 16,
+          "segments": 32,
+          "faces": 1020,
+          "faceSamples": 456,
+          "hairFaces": 286,
+          "faceMisses": 0,
+          "sharedHairBoundary": 32,
+          "headMeshes": 1,
+          "curlCount": 18,
+          "maxHairVolume": 0.05307703162769092,
+          "rootedCurls": 18,
+          "minRowGap": 0.003202960275510938
+        }
+      },
+      {
+        "name": "Six unique heritage NPC profiles",
+        "pass": true,
+        "details": [
+          {
+            "role": "lucius",
+            "height": 0.94,
+            "triangles": 4110
+          },
+          {
+            "role": "marcus",
+            "height": 1.03,
+            "triangles": 3632
+          },
+          {
+            "role": "dock",
+            "height": 1.01,
+            "triangles": 3812
+          },
+          {
+            "role": "gaius",
+            "height": 0.99,
+            "triangles": 3888
+          },
+          {
+            "role": "titus",
+            "height": 1,
+            "triangles": 4928
+          },
+          {
+            "role": "livia",
+            "height": 0.93,
+            "triangles": 4032
+          }
+        ]
+      },
+      {
+        "name": "All heritage NPCs within mobile budget",
+        "pass": true,
+        "details": 6
+      },
+      {
+        "name": "Heritage physical profiles differ and weights valid",
+        "pass": true,
+        "details": [
+          "lucius",
+          "marcus",
+          "dock",
+          "gaius",
+          "titus",
+          "livia"
+        ]
+      },
+      {
+        "name": "Animal rigs remain articulated",
+        "pass": true,
+        "details": 35
+      },
+      {
+        "name": "Heritage atlases shared and bounded",
+        "pass": true,
+        "details": 193
+      }
+    ],
+    "failed": 0
+  },
+  "comparison": [
+    {
+      "name": "founder-front",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-front",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-side",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "founder-side",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "door-close",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "door-close",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "interior-wide",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "interior-wide",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "fireplace",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "fireplace",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "roof-interior",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "roof-interior",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "furniture",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "furniture",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "chimney-exterior",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "chimney-exterior",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "rear-wall",
+      "night": false,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    },
+    {
+      "name": "rear-wall",
+      "night": true,
+      "drawCallDelta": 0,
+      "triangleDelta": 0,
+      "changedRatio": 0,
+      "meanDelta": 0
+    }
+  ],
+  "technicalPass": true
+}

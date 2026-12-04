@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "commit": "55693bca0a4ec0b46e8427818a311e2c22018675",
+  "technicalPass": true,
+  "files": {
+    "after-chimney-exterior-day.jpg.b64": {
+      "bytes": 51424,
+      "sha256": "b630d5e2f37bcae455e1f336cf800395203f29814180d230cde2d51a8521e0d2"
+    },
+    "after-chimney-exterior-night.jpg.b64": {
+      "bytes": 33864,
+      "sha256": "89cff6c2aa1eebe3e346208dee073c15d8b50311cd2d374cbd714ad19b0a3a49"
+    },
+    "after-door-close-day.jpg.b64": {
+      "bytes": 29584,
+      "sha256": "80e764ec0bef089a850e596beda7a77b63a38be813223888506f70fea2036f24"
+    },
+    "after-door-close-night.jpg.b64": {
+      "bytes": 27924,
+      "sha256": "38988b12ddeef40b825d7f948984c04bfe26a0dba91c4be32e98c7b786571696"
+    },
+    "after-fireplace-day.jpg.b64": {
+      "bytes": 25528,
+      "sha256": "ed69a010f4d99b35dc8f2e541ea14312bc3ff220705d8a9cd80d48b7290fa2f1"
+    },
+    "after-fireplace-night.jpg.b64": {
+      "bytes": 28816,
+      "sha256": "c6a05b249dd9c77e86885dda836b12ffcbb0834d615b7048bfb46db64d0ae952"
+    },
+    "after-founder-front-day.jpg.b64": {
+      "bytes": 32740,
+      "sha256": "972835322e79176b06d2c47229f20bf0d72fcb65657bdabf4649718c08fd6974"
+    },
+    "after-founder-front-night.jpg.b64": {
+      "bytes": 26824,
+      "sha256": "47d3d209b53f671ff239b7da7ad6d7824309c8db3f47292034e80bdd8cd73881"
+    },
+    "after-founder-side-day.jpg.b64": {
+      "bytes": 24344,
+      "sha256": "95d3248186a59e716df21da340f7bfe8fe80968214ff1b1a5445588be52a4dc8"
+    },
+    "after-founder-side-night.jpg.b64": {
+      "bytes": 20020,
+      "sha256": "98c7c3330639f1e3536ea42c9d2294fca4e725b59ba5e3c739df328014053c0d"
+    },
+    "after-furniture-day.jpg.b64": {
+      "bytes": 32716,
+      "sha256": "889251c5055402355863f75090055c31e4a5787aac7963dc9ffd076819f18bff"
+    },
+    "after-furniture-night.jpg.b64": {
+      "bytes": 28640,
+      "sha256": "fc12e727b25c7d5e1251646529554b426a5ead860d03328373b7a8fb975d56e0"
+    },
+    "after-interior-wide-day.jpg.b64": {
+      "bytes": 32636,
+      "sha256": "2d4c1c6494c4aa85d0257c48b7cb4546960e681e5747dc88344b8f4f0c9a6b45"
+    },
+    "after-interior-wide-night.jpg.b64": {
+      "bytes": 31544,
+      "sha256": "41c89d9afb3b7d46dd1147de50e8533e6de6efc947264c84f90599a2d85d6028"
+    },
+    "after-rear-wall-day.jpg.b64": {
+      "bytes": 27740,
+      "sha256": "25c64b4dcbbefbdbbee3cbe152fe109713f55f5be9a519559b4037918ba4454a"
+    },
+    "after-rear-wall-night.jpg.b64": {
+      "bytes": 26452,
+      "sha256": "043aba35b5e1c59d5bf5f0b5a2b3fb4e93d9188a9dc944cb820c3929f5e9627e"
+    },
+    "after-roof-interior-day.jpg.b64": {
+      "bytes": 29120,
+      "sha256": "e89f7afcf25c0d38764d26c619e1d0f9723ab281cde026c8dbc96c713c88f049"
+    },
+    "after-roof-interior-night.jpg.b64": {
+      "bytes": 31212,
+      "sha256": "f3322e9f2f17acf552e3f66ad2e3700eccfb9bf2997a632d67ed5fba482a883a"
+    },
+    "before-chimney-exterior-day.jpg.b64": {
+      "bytes": 51424,
+      "sha256": "b630d5e2f37bcae455e1f336cf800395203f29814180d230cde2d51a8521e0d2"
+    },
+    "before-chimney-exterior-night.jpg.b64": {
+      "bytes": 33864,
+      "sha256": "89cff6c2aa1eebe3e346208dee073c15d8b50311cd2d374cbd714ad19b0a3a49"
+    },
+    "before-door-close-day.jpg.b64": {
+      "bytes": 29584,
+      "sha256": "80e764ec0bef089a850e596beda7a77b63a38be813223888506f70fea2036f24"
+    },
+    "before-door-close-night.jpg.b64": {
+      "bytes": 27924,
+      "sha256": "38988b12ddeef40b825d7f948984c04bfe26a0dba91c4be32e98c7b786571696"
+    },
+    "before-fireplace-day.jpg.b64": {
+      "bytes": 25528,
+      "sha256": "ed69a010f4d99b35dc8f2e541ea14312bc3ff220705d8a9cd80d48b7290fa2f1"
+    },
+    "before-fireplace-night.jpg.b64": {
+      "bytes": 28816,
+      "sha256": "c6a05b249dd9c77e86885dda836b12ffcbb0834d615b7048bfb46db64d0ae952"
+    },
+    "before-founder-front-day.jpg.b64": {
+      "bytes": 32740,
+      "sha256": "972835322e79176b06d2c47229f20bf0d72fcb65657bdabf4649718c08fd6974"
+    },
+    "before-founder-front-night.jpg.b64": {
+      "bytes": 26824,
+      "sha256": "47d3d209b53f671ff239b7da7ad6d7824309c8db3f47292034e80bdd8cd73881"
+    },
+    "before-founder-side-day.jpg.b64": {
+      "bytes": 24344,
+      "sha256": "95d3248186a59e716df21da340f7bfe8fe80968214ff1b1a5445588be52a4dc8"
+    },
+    "before-founder-side-night.jpg.b64": {
+      "bytes": 20020,
+      "sha256": "98c7c3330639f1e3536ea42c9d2294fca4e725b59ba5e3c739df328014053c0d"
+    },
+    "before-furniture-day.jpg.b64": {
+      "bytes": 32716,
+      "sha256": "889251c5055402355863f75090055c31e4a5787aac7963dc9ffd076819f18bff"
+    },
+    "before-furniture-night.jpg.b64": {
+      "bytes": 28640,
+      "sha256": "fc12e727b25c7d5e1251646529554b426a5ead860d03328373b7a8fb975d56e0"
+    },
+    "before-interior-wide-day.jpg.b64": {
+      "bytes": 32636,
+      "sha256": "2d4c1c6494c4aa85d0257c48b7cb4546960e681e5747dc88344b8f4f0c9a6b45"
+    },
+    "before-interior-wide-night.jpg.b64": {
+      "bytes": 31544,
+      "sha256": "41c89d9afb3b7d46dd1147de50e8533e6de6efc947264c84f90599a2d85d6028"
+    },
+    "before-rear-wall-day.jpg.b64": {
+      "bytes": 27740,
+      "sha256": "25c64b4dcbbefbdbbee3cbe152fe109713f55f5be9a519559b4037918ba4454a"
+    },
+    "before-rear-wall-night.jpg.b64": {
+      "bytes": 26452,
+      "sha256": "043aba35b5e1c59d5bf5f0b5a2b3fb4e93d9188a9dc944cb820c3929f5e9627e"
+    },
+    "before-roof-interior-day.jpg.b64": {
+      "bytes": 29120,
+      "sha256": "e89f7afcf25c0d38764d26c619e1d0f9723ab281cde026c8dbc96c713c88f049"
+    },
+    "before-roof-interior-night.jpg.b64": {
+      "bytes": 31212,
+      "sha256": "f3322e9f2f17acf552e3f66ad2e3700eccfb9bf2997a632d67ed5fba482a883a"
+    },
+    "detail-amphora-day.jpg.b64": {
+      "bytes": 32412,
+      "sha256": "ac7fc07c2bac277cc59842e93d8447b2805c55919b218891516fd68898df8938"
+    },
+    "detail-amphora-night.jpg.b64": {
+      "bytes": 29836,
+      "sha256": "0f916d3fecf9c6bccc085d8073f08b5d7c1de062dc3d5d27da4082ec5de6bfb8"
+    },
+    "detail-animal-chicken-day.jpg.b64": {
+      "bytes": 27200,
+      "sha256": "271d3e543fab0e2de214deb4cdc51a68cde984860a4aad75360439f172914798"
+    },
+    "detail-animal-chicken-night.jpg.b64": {
+      "bytes": 15664,
+      "sha256": "e82980824c06d06fc16aa3748b2505a24dc468db619e5081896c846e12b54d1e"
+    },
+    "detail-animal-donkey-day.jpg.b64": {
+      "bytes": 31176,
+      "sha256": "c6f8ef8361c1644c6aabb3c04378641e3b2b2b5e39c527587ab6517433a10de0"
+    },
+    "detail-animal-donkey-night.jpg.b64": {
+      "bytes": 18324,
+      "sha256": "c25ed24b58375fcb142ae59e1aa39a3f3d58f5319b007c5e08a57a43e943321e"
+    },
+    "detail-animal-goat-day.jpg.b64": {
+      "bytes": 35208,
+      "sha256": "5381fec2195872b0c95867e6e6885d28f8bab877ae8c793771b07bb475394f5c"
+    },
+    "detail-animal-goat-night.jpg.b64": {
+      "bytes": 20780,
+      "sha256": "cf4f67177c5d60e67931f6518dccd7463058f51f6e768a22dfeb459ef87d0feb"
+    },
+    "detail-citizen-dock-day.jpg.b64": {
+      "bytes": 33760,
+      "sha256": "577393ce06982048b1d509ecbb924448596ebb1087b94ebb4d092d4d862c82c4"
+    },
+    "detail-citizen-dock-night.jpg.b64": {
+      "bytes": 17860,
+      "sha256": "6f6d21933a7a1c8d5207bfeb95f8141627dce19209004007fe1537f4decb9113"
+    },
+    "detail-citizen-gaius-day.jpg.b64": {
+      "bytes": 31648,
+      "sha256": "034a9e2bf87fe01cadcab3b72a37939bf4ab3d93660d42f568f0bde29247de34"
+    },
+    "detail-citizen-gaius-night.jpg.b64": {
+      "bytes": 28128,
+      "sha256": "5597b2ee835b81b1cb3a63f4236e03cb04d4dd77f111799a05113999ded8212a"
+    },
+    "detail-citizen-livia-day.jpg.b64": {
+      "bytes": 27264,
+      "sha256": "71018bdcabd217eed366a937d94c219aec6ae8d8036894a45daaa3b3992f7f60"
+    },
+    "detail-citizen-livia-night.jpg.b64": {
+      "bytes": 16780,
+      "sha256": "9da0337f9d01c3989a3d3af2ff89471aed51383aa594f4082ca82b5c4f7c6759"
+    },
+    "detail-citizen-lucius-day.jpg.b64": {
+      "bytes": 19704,
+      "sha256": "c32dde87a9513b667cd73fc725fe6a62199ddf3cfb3298cc105d7f29395a3b50"
+    },
+    "detail-citizen-lucius-night.jpg.b64": {
+      "bytes": 12476,
+      "sha256": "c298d491f2d4a3837d8d149eb42d46c7f09502ab6130acbefbf1a9721936330e"
+    },
+    "detail-citizen-marcus-day.jpg.b64": {
+      "bytes": 17640,
+      "sha256": "80057f1df4d07a803f4bb2093348c4b555aede55b1afe821a73d2fe98f4d695d"
+    },
+    "detail-citizen-marcus-night.jpg.b64": {
+      "bytes": 12940,
+      "sha256": "4fe9636c0a5118c5b221e0d65284fc089d7b9380c0f9c0a74a791ccc626caf4b"
+    },
+    "detail-citizen-titus-day.jpg.b64": {
+      "bytes": 29036,
+      "sha256": "4096f38c1e4e4c9b820da0a1ece41976145e21d30aef7504a237d1e98ec8b130"
+    },
+    "detail-citizen-titus-night.jpg.b64": {
+      "bytes": 17188,
+      "sha256": "51f3bb58b9be217ba8870cbd8a18feec529b11200781c91f4570b4df0367f1e8"
+    },
+    "detail-crates-sacks-day.jpg.b64": {
+      "bytes": 31024,
+      "sha256": "206c5a7353e5dc0b8c4aadbeb167e96bc10c60c210d10ee619220d61645b3b40"
+    },
+    "detail-crates-sacks-night.jpg.b64": {
+      "bytes": 28948,
+      "sha256": "58b4f5e5bb10e1eaf7d41ae2c601d76f368373335f071930517d8e1df8364d2e"
+    },
+    "detail-district-cook-day.jpg.b64": {
+      "bytes": 46756,
+      "sha256": "06fd56b0ad6ed9f1ad0cb02b85964908a73342c70291500188deb666a9383801"
+    },
+    "detail-district-cook-night.jpg.b64": {
+      "bytes": 29312,
+      "sha256": "aef6f048d4fe4f24065b119132004be2f745014ce9bb469ad6dde839b09c53a3"
+    },
+    "detail-district-dock-day.jpg.b64": {
+      "bytes": 31088,
+      "sha256": "22af3e58e38541e18fde49a73d972fc4c03ad998c45bd627676ac7b59b810b05"
+    },
+    "detail-district-dock-night.jpg.b64": {
+      "bytes": 20784,
+      "sha256": "c279ab14189ef2f7dedd9526a047239516575276b6a5298f2bf04b6e6ba99ab8"
+    },
+    "detail-district-gaius-day.jpg.b64": {
+      "bytes": 32560,
+      "sha256": "921e4d5382eafd1ddb60b5cac8f190d8aa9af3f03c4f7f66614501c24a72bd76"
+    },
+    "detail-district-gaius-night.jpg.b64": {
+      "bytes": 22640,
+      "sha256": "b83a62001845a6e1948e1d51e887cd8ed12c9f7ea3a2473e02b97dc8ea9ce117"
+    },
+    "detail-district-herder-day.jpg.b64": {
+      "bytes": 45820,
+      "sha256": "12e99162b1857d48f78a70c58b6e50e3b2e9f03b1dbb316cc8c5440f6023d331"
+    },
+    "detail-district-herder-night.jpg.b64": {
+      "bytes": 29984,
+      "sha256": "e1467d0ec4d8d3a421a01855c61f946952be24d3cf61e387d7d160b27d821ae1"
+    },
+    "detail-district-livia-day.jpg.b64": {
+      "bytes": 30100,
+      "sha256": "08fad76c86a67a79fe8e7806f570b2b71a26ac899d47d76e5f317f09974da253"
+    },
+    "detail-district-livia-night.jpg.b64": {
+      "bytes": 19828,
+      "sha256": "cad010c3c86ccaefa68bb35071a37434ed0258d89a6e8c24a43b979e4c104c67"
+    },
+    "detail-district-lucius-day.jpg.b64": {
+      "bytes": 51688,
+      "sha256": "f21e3808ba34f7dcab16da64c258c8f33dbd738d6587bc60d9a77da5adbb8e72"
+    },
+    "detail-district-lucius-night.jpg.b64": {
+      "bytes": 34068,
+      "sha256": "ec99f11bcf1cbba1fcd4a5881454ff75ddbed1cac753f7e75fd0f854d0abd0e6"
+    },
+    "detail-district-marcus-day.jpg.b64": {
+      "bytes": 49200,
+      "sha256": "72a68ec5212a387f584825db6ecf6b3c18efbdd7e30b19c9395b2867ee872c95"
+    },
+    "detail-district-marcus-night.jpg.b64": {
+      "bytes": 31664,
+      "sha256": "90452e6c795d5c2f88fce35fb08ed58c89d3a9ef2eb4b04e0f1ad93f51a3da31"
+    },
+    "detail-district-overview-day.jpg.b64": {
+      "bytes": 35232,
+      "sha256": "0f88a028675806472712f412a4d52b30b594f03a9de8933ed1ccbb1ba021a1ac"
+    },
+    "detail-district-overview-night.jpg.b64": {
+      "bytes": 23968,
+      "sha256": "033e4370b18b84d1bf1caf64ab70ea94b83949330590fddc5de03330d95296ff"
+    },
+    "detail-district-titus-day.jpg.b64": {
+      "bytes": 30604,
+      "sha256": "76350bdc93df40d5c7f5232c8b7b3c97dfc6424fa945881994a89baeaa335989"
+    },
+    "detail-district-titus-night.jpg.b64": {
+      "bytes": 21488,
+      "sha256": "99fafab018303208eb567a5bf5515c125a7fedcfb48b38153b228f2ac7428f6e"
+    },
+    "detail-evolution-family-day.jpg.b64": {
+      "bytes": 28196,
+      "sha256": "16569990e371f2ef867d0ad1eb27468a287a15594dc91cb8b9f5fbe3bca3f398"
+    },
+    "detail-evolution-family-night.jpg.b64": {
+      "bytes": 17068,
+      "sha256": "0958b9a76e7043270ac07125a80f359c76856bb81705d4431a3b320fc8844099"
+    },
+    "detail-evolution-villa-day.jpg.b64": {
+      "bytes": 28328,
+      "sha256": "5cc7e6bc097a0572d3a2b780763022077f33e4b9be4fefbd58ddb8692c59a034"
+    },
+    "detail-evolution-villa-night.jpg.b64": {
+      "bytes": 19124,
+      "sha256": "6398f25ac88a3c7e4bcea6d23a00100705f9ef60b8e9e397bc7f5208b8217527"
+    },
+    "detail-evolution-workroom-day.jpg.b64": {
+      "bytes": 31908,
+      "sha256": "330e51e346fc4fa5f5a55c00034598d7804b887a8a174e8500c304785fe603d0"
+    },
+    "detail-evolution-workroom-night.jpg.b64": {
+      "bytes": 22620,
+      "sha256": "efa489fd14d9f49c7c2de2d53d0e32ec5d3bd764b6695051b6e04d2f449dee06"
+    },
+    "detail-hanging-herbs-day.jpg.b64": {
+      "bytes": 35572,
+      "sha256": "09dff3edae5f249625934294fddcbe1090eafa29eb9ea810ff0f509ef5fa80fc"
+    },
+    "detail-hanging-herbs-night.jpg.b64": {
+      "bytes": 36488,
+      "sha256": "100726fedefa116284648c8eb048fef3fc23503c69d6d4fea9318cb4a23de6d7"
+    },
+    "detail-house-bed-corner-day.jpg.b64": {
+      "bytes": 19928,
+      "sha256": "4c1ef6e59f601038d72ff5907b54e26eedf03d39d19cd5581cc469432e1a6236"
+    },
+    "detail-house-bed-corner-night.jpg.b64": {
+      "bytes": 27800,
+      "sha256": "3c82fd9591aa993c718563d6669293b371c2b53f2a9a8183a764436670db5a6a"
+    },
+    "detail-house-casa-day.jpg.b64": {
+      "bytes": 21456,
+      "sha256": "ca0d2acb78e71f101ac9790d2b3a34ebe57b85b9422e3b6c8f5b2ca410171ffd"
+    },
+    "detail-house-casa-night.jpg.b64": {
+      "bytes": 16960,
+      "sha256": "f6ad294d8c8ccf4763f170071b866e70dfdbe48bed86773569b39f4cc77563cb"
+    },
+    "detail-house-chest-corner-day.jpg.b64": {
+      "bytes": 16160,
+      "sha256": "12e21145d8ae3fc755359f9bf948927ab2e38496599b046273143bdc447ff2b0"
+    },
+    "detail-house-chest-corner-night.jpg.b64": {
+      "bytes": 26112,
+      "sha256": "c71df7e89e63073cd60a04edd87d16105da138506f49bed67531695cc171e7ac"
+    },
+    "detail-house-domus-day.jpg.b64": {
+      "bytes": 25540,
+      "sha256": "0223d31a012febfd998da471901be18ba612b3cef12bce40d730090c8e93f04b"
+    },
+    "detail-house-domus-night.jpg.b64": {
+      "bytes": 17172,
+      "sha256": "9ce832829a9ac41cda30910027d006a5f193929e1ba93840562e019762ed4b7d"
+    },
+    "detail-house-fence-entry-day.jpg.b64": {
+      "bytes": 25644,
+      "sha256": "280e458dd69809eaddc008c5ccb74a0916ac2aa7da35a195ef09c6f14e319c58"
+    },
+    "detail-house-fence-entry-night.jpg.b64": {
+      "bytes": 13864,
+      "sha256": "04a33695c467433a2187dc7b68e4c5724a5fcd4a6d465f21058e5a5d603bf8d8"
+    },
+    "detail-house-interior-day.jpg.b64": {
+      "bytes": 18976,
+      "sha256": "42229d0e9b52fa95e19b2f379105bd276ddfb4896d307f69ccc771864bbe67a0"
+    },
+    "detail-house-interior-night.jpg.b64": {
+      "bytes": 31736,
+      "sha256": "bccc0ac89cffd30597ce772cb04db91ba5f8a9a1366b38c3eed6529e9a5a4c49"
+    },
+    "detail-house-kitchen-corner-day.jpg.b64": {
+      "bytes": 18068,
+      "sha256": "12c3ea636e683f7f4be8755e391702dd8b68f5cef0448f04da48e643379ea61f"
+    },
+    "detail-house-kitchen-corner-night.jpg.b64": {
+      "bytes": 29356,
+      "sha256": "87a2e92126c2b1d0bae75c52c81952fccdbf93a87e49c7fad4841c6108d53a65"
+    },
+    "detail-house-livestock-day.jpg.b64": {
+      "bytes": 27244,
+      "sha256": "ee4c92c6df5be39629ba3b87ffe90f40f7427d609e9da79b2163a5a5fe55d143"
+    },
+    "detail-house-livestock-night.jpg.b64": {
+      "bytes": 18492,
+      "sha256": "504ed83ddde1b592012fe8732e256b830c75b7654e79ad7361fb2387fa347127"
+    },
+    "detail-house-officina-day.jpg.b64": {
+      "bytes": 33152,
+      "sha256": "60faf4bca0a6434d90eacfda7dedcc62a3e7bc38640d9f04776fe9bf3fee5336"
+    },
+    "detail-house-officina-night.jpg.b64": {
+      "bytes": 20780,
+      "sha256": "e7d716112d13e16bc6e384d2f5e778fe1700002610b1e3149326b3e1ca04dc67"
+    },
+    "detail-house-porch-day.jpg.b64": {
+      "bytes": 23252,
+      "sha256": "0dd03acc0acd0efdc70ec484c0963a4a2c1cdf417b699679cb20558747c9184f"
+    },
+    "detail-house-porch-night.jpg.b64": {
+      "bytes": 25368,
+      "sha256": "43eeb52aa07c8a0f262ef8a4cb443a6aa063220bc0522cf43a5b2a7b4a396816"
+    },
+    "detail-house-villa-day.jpg.b64": {
+      "bytes": 28012,
+      "sha256": "4cb0e57e74aaa37aa3b49e83094896cd85849d260fc869a7a48506b6a64e3465"
+    },
+    "detail-house-villa-night.jpg.b64": {
+      "bytes": 19168,
+      "sha256": "2a2fef737300b4842004a46c15734f8f3711b64ce6178d9eff858ff390c3dcb4"
+    },
+    "detail-masonry-farm-day.jpg.b64": {
+      "bytes": 11384,
+      "sha256": "f90bee5b9a8b88e49758af4ea014f44548063646efbcc33794256ebffeab5c4d"
+    },
+    "detail-masonry-farm-night.jpg.b64": {
+      "bytes": 8200,
+      "sha256": "01541458dc9b794d133ec19c2e6e7dad2da8f642231707533e45ba61e8999994"
+    },
+    "detail-masonry-forum-day.jpg.b64": {
+      "bytes": 27668,
+      "sha256": "90c17a6af035faa678db9b46f88e75fd7d9e9c7fbc4c95d613ae726680b7fda3"
+    },
+    "detail-masonry-forum-night.jpg.b64": {
+      "bytes": 19540,
+      "sha256": "50c7a4d629ca37de1aa6528796e478e7fca54817f5327132d6fdc8e9253695f4"
+    },
+    "detail-masonry-legacy-house-day.jpg.b64": {
+      "bytes": 25936,
+      "sha256": "288adf48a518c5ed002091f70c02a6d21fdf5a0e1d2993ad3037c25d91553f69"
+    },
+    "detail-masonry-legacy-house-night.jpg.b64": {
+      "bytes": 16216,
+      "sha256": "ac4b8d49f35275266b61f0cb7e04ea8065fdf59adb94b8837450b5e75b791f54"
+    },
+    "detail-masonry-market-day.jpg.b64": {
+      "bytes": 25992,
+      "sha256": "7bdb914834ffcc81c5bcdf88537bf214ed371b651f13e6e969a636046707fda0"
+    },
+    "detail-masonry-market-night.jpg.b64": {
+      "bytes": 17976,
+      "sha256": "1153b1e99a41a59846b6d99c497bc3bed964d6e72b067b732f6c0b8118076744"
+    },
+    "detail-masonry-port-day.jpg.b64": {
+      "bytes": 34816,
+      "sha256": "b6ab0afe88ef7b73bc905b39cc224f23b61e0ef21c37e1eb3dfb3c235bce3d06"
+    },
+    "detail-masonry-port-night.jpg.b64": {
+      "bytes": 21008,
+      "sha256": "4bbf287023de4535c5fe5e9cbb6fbd8557d8ecebc22c36173cae4b2795cb2045"
+    },
+    "detail-masonry-private-storage-day.jpg.b64": {
+      "bytes": 23504,
+      "sha256": "7db0bdc04b87de31a2b89cb88547acba236a638ca732e348a4dcefd07425d267"
+    },
+    "detail-masonry-private-storage-night.jpg.b64": {
+      "bytes": 17680,
+      "sha256": "2f47c65dce4d206dee675589ed743ace10f0f2d06eca69925ff5299d74a4c821"
+    },
+    "detail-masonry-workshop-day.jpg.b64": {
+      "bytes": 29424,
+      "sha256": "4c7be52d696b64044cc34e5ff935c09439874a889649cb02623bc52c63f87ead"
+    },
+    "detail-masonry-workshop-night.jpg.b64": {
+      "bytes": 18632,
+      "sha256": "aff42e5b5f8907b44802fdf66f23df7ed3dc9e7edd0fcf8bbb322c880dd30438"
+    },
+    "detail-olive-grove-day.jpg.b64": {
+      "bytes": 26768,
+      "sha256": "70738f98cd3a873a51bd3dadee9245561d9c489204ba3042b803dd9de502a80d"
+    },
+    "detail-olive-grove-night.jpg.b64": {
+      "bytes": 16628,
+      "sha256": "9a5ff3006954198ff2950b1382a17f4bd0bdf5a38a370d365ec5b1df6b945ba0"
+    },
+    "detail-pantry-day.jpg.b64": {
+      "bytes": 36624,
+      "sha256": "fde49903b97348fd8a2a6b18b7c97eed3ead606f2044dc77deb2c6bf13ff9cfe"
+    },
+    "detail-pantry-night.jpg.b64": {
+      "bytes": 35188,
+      "sha256": "e0cf649f37fa4db5a879fa7fd466defc281513c3a316c67a52f3bc9ef6631d15"
+    },
+    "detail-pine-forest-day.jpg.b64": {
+      "bytes": 11072,
+      "sha256": "b1a0111ea7472439b140734cc93af6c3763babd94ce6a985813c2490ea01f734"
+    },
+    "detail-pine-forest-night.jpg.b64": {
+      "bytes": 7216,
+      "sha256": "63165553a98c52a641bc1382e334b8806ca7295af7a9de121092299f0a5a6f0d"
+    },
+    "detail-rack-joints-day.jpg.b64": {
+      "bytes": 28808,
+      "sha256": "93d3a09355302274f568ad2fb36d7ed38cf403791030092d6a7689292000b4c4"
+    },
+    "detail-rack-joints-night.jpg.b64": {
+      "bytes": 20728,
+      "sha256": "4cb4a23a38d5c9ae1f548f19a5238c9878a2917a29089aca85b53091bcb77b91"
+    },
+    "detail-resource-tree-day.jpg.b64": {
+      "bytes": 5596,
+      "sha256": "cfa770ae8e9d08edfb56715e99d00acd47df719cf084c6bf311d3aefe95c7373"
+    },
+    "detail-resource-tree-night.jpg.b64": {
+      "bytes": 4448,
+      "sha256": "5b60bd4ab6c77f7b06713934520e1cca972843554fc268783c951f8cee3faae8"
+    },
+    "detail-service-alcove-day.jpg.b64": {
+      "bytes": 26200,
+      "sha256": "a48a0921c73bdc5679b1c6ea11d5eca2928962dffb757a3e1820f25e05fede69"
+    },
+    "detail-service-alcove-night.jpg.b64": {
+      "bytes": 17332,
+      "sha256": "1850bdb2e0fdbd30a398130f5ca4e4e0f6d123c56f1951dfae2099f0ff1753c4"
+    },
+    "detail-titus-face-day.jpg.b64": {
+      "bytes": 32272,
+      "sha256": "4d40eabecd98970ecf64721407f2dbab35c5fe7e0be1bd15f749b779c4ab58da"
+    },
+    "detail-titus-face-night.jpg.b64": {
+      "bytes": 18980,
+      "sha256": "8e292b7403ac366912397d565162eb7a2b6105fc8408a224a9bd65bddfa212cd"
+    },
+    "detail-titus-profile-day.jpg.b64": {
+      "bytes": 34332,
+      "sha256": "274a2604a438fa4355854a97fb8b5fc98e844232b3c12d8ac67c3b3f5b7d7a34"
+    },
+    "detail-titus-profile-night.jpg.b64": {
+      "bytes": 21300,
+      "sha256": "729f8a7e58f0ffa55dd9382c022392785c6faaf8af716b7075ff5e8d89d5f960"
+    },
+    "detail-titus-rear-day.jpg.b64": {
+      "bytes": 25176,
+      "sha256": "f8c28d8d9a36b6f3ac7085cb8e1a01d871150dc032f18096a1a6d93cffb42576"
+    },
+    "detail-titus-rear-night.jpg.b64": {
+      "bytes": 16848,
+      "sha256": "5fa09f6bea181ac270027c612bfef323c0fb6aa777b650b7ba80d50be5de3f2a"
+    },
+    "detail-village-gaius-day.jpg.b64": {
+      "bytes": 34024,
+      "sha256": "5c2a76e92dec652bfc5406f6f425a6537dbe372c8245cc61a28e66e21e8f2b1e"
+    },
+    "detail-village-gaius-night.jpg.b64": {
+      "bytes": 21784,
+      "sha256": "4c86dc8c9502c8d227f110a1b0ef772dd017317904b820b276e89c326a24ecf3"
+    },
+    "detail-village-granary-day.jpg.b64": {
+      "bytes": 22756,
+      "sha256": "1e6578a793874794164c03c39c4fd97ab34120bec9981ca88b3d1403b4376e92"
+    },
+    "detail-village-granary-night.jpg.b64": {
+      "bytes": 15972,
+      "sha256": "e736339cf1ea41780a671f621c130ebea199e5aef204fbc31bd7d73f1003efa3"
+    },
+    "detail-village-livia-day.jpg.b64": {
+      "bytes": 36992,
+      "sha256": "8bbbe825fa67edf99313bfce6478dae8de2772fc387a885c7381d2f95760e9af"
+    },
+    "detail-village-livia-night.jpg.b64": {
+      "bytes": 22052,
+      "sha256": "9275f172e28ef10b306524e454090c5ea5a7ef13b172e052ce10b698b7fb77d7"
+    },
+    "detail-village-roadA-day.jpg.b64": {
+      "bytes": 36200,
+      "sha256": "1b9a9e7011c7e4bebe47420f15d5a73ecbd4f88ed64ffd6e1338a4de2b80a545"
+    },
+    "detail-village-roadA-night.jpg.b64": {
+      "bytes": 24004,
+      "sha256": "0e2ebd18d867760fc2d468e8560aa68c55daa9d0231cb335a95583484819e4c8"
+    },
+    "detail-village-roadB-day.jpg.b64": {
+      "bytes": 27172,
+      "sha256": "e208f9791c8fadb6010a433c773def9be63531313cc37b66c908e025b3e42288"
+    },
+    "detail-village-roadB-night.jpg.b64": {
+      "bytes": 19172,
+      "sha256": "cf18cec6d3d80012d4315ef431841f80d47c3a58a9308edc8fc5d3f19d3dc43d"
+    },
+    "detail-village-titus-day.jpg.b64": {
+      "bytes": 37456,
+      "sha256": "36e011e7019c041407482d77eb33ce9b9e18e749c3e9688be0c065658d49e6a7"
+    },
+    "detail-village-titus-night.jpg.b64": {
+      "bytes": 25652,
+      "sha256": "15a59488b0a76fd33af34374e411ce8f26bbcd35cb5cf260bba2e08368c851ef"
+    },
+    "patrol-hr-001.jpg.b64": {
+      "bytes": 25700,
+      "sha256": "6c63ddc15406ca664292f968f7aa82b6bd08b659f469f9ad1277aff86f367d17"
+    },
+    "patrol-hr-002.jpg.b64": {
+      "bytes": 32388,
+      "sha256": "153a8e8b92bb0524e03944664f2688c085cdf972a09569cfbc1ec629bdaef792"
+    },
+    "patrol-hr-003.jpg.b64": {
+      "bytes": 25532,
+      "sha256": "a07b0e38582a2e90aa36471c9715f22416c6992d5079ddf59d71473147fa08eb"
+    },
+    "patrol-hr-004.jpg.b64": {
+      "bytes": 30400,
+      "sha256": "438459b2541b694adbd8ff86698edff9dca0b688e22b35955cd8ddda893d7bc3"
+    },
+    "patrol-spawn.jpg.b64": {
+      "bytes": 27644,
+      "sha256": "bce1fd5f985917be3dcd14f1475012f94f2248008528229ce91c05768fd8a89e"
+    },
+    "quality.json": {
+      "bytes": 9475,
+      "sha256": "9c8c33bdac0168db465f6432afaafffd261ca1d5615dc2d3ef1f43b8dbe8d397"
+    },
+    "report.json": {
+      "bytes": 67846,
+      "sha256": "4d25b1f1f3494c686b164061f178a55c2002e4b1a9b2edc2131ac9755531102b"
+    }
+  }
+}

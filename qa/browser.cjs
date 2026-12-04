@@ -16,6 +16,8 @@ creatorResults.push({name:'Creator automatic face focus, rotation and zoom',pass
 await page.locator('#pvzoom').fill('1');await page.waitForTimeout(100);await page.locator('#pv').screenshot({path:'qa-visual/creator-face.png',timeout:10000});
 await page.locator('#tabs button').nth(3).click();await page.locator('[data-option="ts"][data-value="7"]').click();await page.locator('[data-option="tc"][data-value="9"]').click();await page.locator('[data-option="ac"][data-value="3"]').click();const wardrobe=await page.evaluate(()=>RCQA.creatorState());creatorResults.push({name:'Creator outfit selection and independent colors',pass:wardrobe.view==='outfit'&&wardrobe.options===12&&wardrobe.wardrobe==='toga'&&wardrobe.appearance.ts===7&&wardrobe.appearance.tc===9&&wardrobe.appearance.ac===3});
 await page.locator('[data-view="body"]').click();await page.waitForTimeout(100);await page.locator('#pv').screenshot({path:'qa-visual/creator-toga.png',timeout:10000});await page.locator('[data-angle="180"]').click();await page.waitForTimeout(100);await page.locator('#pv').screenshot({path:'qa-visual/creator-toga-rear.png',timeout:10000});
+await page.locator('#pvwalk').click();const walking=await page.evaluate(()=>RCQA.creatorState());await page.waitForTimeout(150);await page.locator('#pvwalk').click();const standing=await page.evaluate(()=>RCQA.creatorState());creatorResults.push({name:'Creator walk preview starts and stops',pass:walking.walking===true&&standing.walking===false});
+const galleries=await page.evaluate(()=>RCQA.creatorGallery());for(const shot of galleries)fs.writeFileSync('qa-visual/'+shot.name,Buffer.from(shot.data,'base64'));creatorResults.push({name:'Creator rendered 72 outfit views across six contact sheets',pass:galleries.length===6&&galleries.every(x=>x.data.length>10000)});
 await page.locator('#rn').fill('QA Citizen');await page.locator('#rgo').click();const saved=await page.evaluate(()=>RCQA.creatorState().saved);await page.locator('#chg').click();const reopened=await page.evaluate(()=>RCQA.creatorState());await page.locator('#rgo').click();const savedAgain=await page.evaluate(()=>RCQA.creatorState().saved);
 creatorResults.push({name:'Creator saves and reopens outfit without changing citizen ID',pass:!!saved?.id&&saved.version===4&&saved.id===savedAgain.id&&reopened.appearance.ts===7&&reopened.appearance.tc===9&&reopened.appearance.ac===3&&JSON.stringify(saved.appearance)===JSON.stringify(savedAgain.appearance)});
 await page.locator('#go').click();
@@ -60,5 +62,5 @@ if(page)try{await page.screenshot({path:'qa-screen.png',timeout:10000})}catch(e)
 fs.writeFileSync('qa-report.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
 if(browser)await browser.close();
-if(report.fatal||report.errors.length||report.results.length!==237||report.results.some(r=>!r.pass))process.exitCode=1;
+if(report.fatal||report.errors.length||report.results.length!==242||report.results.some(r=>!r.pass))process.exitCode=1;
 }})().catch(e=>{console.error(e);process.exitCode=1});

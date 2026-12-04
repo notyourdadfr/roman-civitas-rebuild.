@@ -1222,14 +1222,14 @@ function buildTitus(role='titus',appearance=null){
  // Use the actual mesh surface as the fitting source, not a second approximated ellipse.
  const cloth=rings(fabric,24,fold),probe=new THREE.Mesh(cloth,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));probe.updateMatrixWorld(true);const cast=new THREE.Raycaster();
  const top=fabric[fabric.length-1][0],fitQA={shoulder:fit.shoulder,chest:fit.chest,waist:fit.waist,hip:fit.hip,thigh:fit.thigh,arm:fit.arm,neck:fit.headY-top,hem,anchorSamples:0,anchorMisses:0,minClearance:1};
- function surface(y,a,lift=.017){const yy=Math.max(hem+.0008,Math.min(top-.0008,y)),dir=new THREE.Vector3(Math.sin(a),0,Math.cos(a));cast.set(dir.clone().multiplyScalar(2).setY(yy),dir.clone().negate());const hit=cast.intersectObject(probe,false)[0];fitQA.anchorSamples++;if(!hit){fitQA.anchorMisses++;return [dir.x*(fit.hip+lift),y,dir.z*(.17+lift)];}const pt=hit.point.clone().addScaledVector(dir,lift);pt.y=y;fitQA.minClearance=Math.min(fitQA.minClearance,lift);return pt.toArray();}
+ function garmentSurface(y,a,lift=.017){const yy=Math.max(hem+.0008,Math.min(top-.0008,y)),dir=new THREE.Vector3(Math.sin(a),0,Math.cos(a));cast.set(dir.clone().multiplyScalar(2).setY(yy),dir.clone().negate());const hit=cast.intersectObject(probe,false)[0];fitQA.anchorSamples++;if(!hit){fitQA.anchorMisses++;return [dir.x*(fit.hip+lift),y,dir.z*(.17+lift)];}const pt=hit.point.clone().addScaledVector(dir,lift);pt.y=y;fitQA.minClearance=Math.min(fitQA.minClearance,lift);return pt.toArray();}
  add(cloth.clone(),body,C.cloth,garmentWeight);dressEnd=P.length/3;
  // Tessellated drape: follow exact fitted base at each sampled point. Build a true
  // rim at the edges; do not duplicate coincident front/back triangles.
  function drape(rows,col,steps=10,pleat=.010,lift=.024){
   const dense=[];for(let k=0;k<rows.length-1;k++){const a=rows[k],b=rows[k+1],n=Math.max(1,Math.ceil((b[0]-a[0])/.056));for(let j=0;j<n;j++){const t=j/n;dense.push(a.map((v,i)=>v+(b[i]-v)*t));}}dense.push(rows[rows.length-1]);
   const p=[],f=[],stride=steps+1;for(const [y,center,half] of dense)for(let j=0;j<=steps;j++){const u=j/steps*2-1,a=center+u*half;
-   p.push(surface(y,a,lift+pleat*(.5+.5*Math.cos(u*3*Math.PI+y*4))));}
+   p.push(garmentSurface(y,a,lift+pleat*(.5+.5*Math.cos(u*3*Math.PI+y*4))));}
   for(let i=0;i<dense.length-1;i++)for(let j=0;j<steps;j++){const a=i*stride+j,b=a+1,c=b+stride,d=a+stride;f.push([a,b,c],[a,c,d]);}
   // Each edge folds toward the cloth by 5 mm, giving it a visible rim without an intersecting duplicate.
   const edges=[Array.from({length:stride},(_,i)=>i),Array.from({length:dense.length},(_,i)=>i*stride+steps),Array.from({length:stride},(_,i)=>(dense.length-1)*stride+steps-i),Array.from({length:dense.length},(_,i)=>(dense.length-1-i)*stride)];
@@ -1237,10 +1237,10 @@ function buildTitus(role='titus',appearance=null){
   add(patch(p,f),body,col,garmentWeight);
  }
  function band(y,h,col,lift=.018){drape([[y-h/2,0,Math.PI],[y+h/2,0,Math.PI]],col,24,0,lift);}
- function buckle(y=waistY){const p=surface(y,0,.037);box(body,.066,.043,.022,0xb28b4d,...p);box(body,.040,.023,.025,C.belt,p[0],p[1],p[2]+.006);}
+ function buckle(y=waistY){const p=garmentSurface(y,0,.037);box(body,.066,.043,.022,0xb28b4d,...p);box(body,.040,.023,.025,C.belt,p[0],p[1],p[2]+.006);}
  function belt(col=C.belt){band(waistY,.047,col,.021);buckle();}
- function pouch(side=1){const p=surface(.03,side*.9,.045);const q=rings([[-.07,.044,.036],[-.045,.054,.041],[.043,.054,.041],[.065,.042,.034]],10);q.rotateY(side*.38);q.translate(...p);add(q,body,C.belt);box(body,.094,.032,.067,C.hem,p[0],p[1]+.058,p[2]);}
- function brooch(y=.455,a=.75){const p=surface(y,a,.045),q=new THREE.IcosahedronGeometry(.030,1);q.scale(1,.94,.5);q.rotateY(a);q.translate(...p);add(q,body,0xc6a15c);}
+ function pouch(side=1){const p=garmentSurface(.03,side*.9,.045);const q=rings([[-.07,.044,.036],[-.045,.054,.041],[.043,.054,.041],[.065,.042,.034]],10);q.rotateY(side*.38);q.translate(...p);add(q,body,C.belt);box(body,.094,.032,.067,C.hem,p[0],p[1]+.058,p[2]);}
+ function brooch(y=.455,a=.75){const p=garmentSurface(y,a,.045),q=new THREE.IcosahedronGeometry(.030,1);q.scale(1,.94,.5);q.rotateY(a);q.translate(...p);add(q,body,0xc6a15c);}
  function cape(long=false){const lower=long?hem+.014:Math.max(hem+.018,-.17);drape([[lower,Math.PI,1.03],[.03,Math.PI,1.18],[.28,Math.PI,1.15],[shoulderY-.015,Math.PI,1.30],[top-.012,Math.PI,1.23]],C.hem,12,.027,long?.048:.034);drape([[.385,.80,.22],[top-.015,1.10,.23]],C.hem,5,.004,.027);brooch();}
  if(kind==='plain'){band(hem+.027,.021,new THREE.Color(C.cloth).multiplyScalar(.78).getHex());}
  if(kind==='belt'){belt();band(hem+.035,.025,C.hem);}
@@ -1254,7 +1254,7 @@ function buildTitus(role='titus',appearance=null){
  if(kind==='toga'){const ivory=new THREE.Color(C.hem).lerp(new THREE.Color(0xe0d0b0),.72).getHex();drape([[hem+.025,-.15,1.37],[-.14,-.14,1.43],[.035,.16,1.32],[.25,.41,.81],[top-.015,.82,.34]],ivory,14,.028,.036);drape([[hem+.045,Math.PI,.99],[.11,Math.PI,.9],[top-.017,2.06,.44]],ivory,10,.022,.034);brooch();}
  if(kind==='guard'){const leather=0x65493a;drape([[.085,0,1.34],[.26,0,1.28],[.43,0,1.12],[top-.021,0,.71]],leather,12,.003,.025);drape([[.085,Math.PI,1.3],[.39,Math.PI,1.18],[top-.021,Math.PI,.70]],leather,10,.003,.025);for(let j=0;j<3;j++){const y=.18+j*.082;drape([[y,0,1.13],[y+.024,0,1.13]],0x9a7955,10,.001,.045);}belt();for(let i=0;i<6;i++)drape([[hem+.018,(i-2.5)*.36,.145],[.079,(i-2.5)*.36,.16]],leather,3,.002,.025);}
  if(kind==='traveler'){cape(true);belt();pouch(-1);}
- if(kind==='fisher'){band(waistY,.031,0xb09a77);const p=surface(waistY,0,.030);box(body,.055,.077,.031,0xb09a77,p[0]+.04,p[1]-.033,p[2],0,0,.22);pouch(-1);}
+ if(kind==='fisher'){band(waistY,.031,0xb09a77);const p=garmentSurface(waistY,0,.030);box(body,.055,.077,.031,0xb09a77,p[0]+.04,p[1]-.033,p[2],0,0,.22);pouch(-1);}
  if(kind==='formal'){band(hem+.028,.028,C.hem);band(waistY,.048,C.hem);drape([[hem+.048,0,.14],[.12,0,.14],[.43,0,.16]],C.hem,5,.005,.024);band(.49,.018,C.hem);}
  probe.material.dispose();cloth.dispose();
  g.userData.fitQA=fitQA;
@@ -1328,11 +1328,11 @@ function buildTitus(role='titus',appearance=null){
  // Hair keeps sculpted wave facets, while the face retains softened lighting.
  {const n=face.attributes.normal,v=new THREE.Vector3(),w=new THREE.Vector3();for(let f=0;f<regions.length;f++)if(regions[f]==='hair')for(let k=0;k<3;k++){const i=f*3+k;v.fromBufferAttribute(n,i);w.fromArray(hardNormals,i*3);v.lerp(w,.58).normalize();n.setXYZ(i,v.x,v.y,v.z);}n.needsUpdate=true;}
  const sample=new THREE.Mesh(face,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));sample.updateMatrixWorld(true);const ray=new THREE.Raycaster();
- let faceMisses=0;function surface(x,y,lift){ray.set(new THREE.Vector3(x,y,1),new THREE.Vector3(0,0,-1));const hit=ray.intersectObject(sample,false)[0];if(!hit)faceMisses++;return [x,y,(hit?hit.point.z:.10)+lift];}
+ let faceMisses=0,faceSamples=0;function facialSurface(x,y,lift){faceSamples++;ray.set(new THREE.Vector3(x,y,1),new THREE.Vector3(0,0,-1));const hit=ray.intersectObject(sample,false)[0];if(!hit)faceMisses++;return [x,y,(hit?hit.point.z:.10)+lift];}
  // Subdivide facial details before projection so they follow the surface instead of cutting through it.
  const accents=[];
  function mark(pts,fs,col,lift=.002){const vv=[],ff=[];for(const [i,j,k] of fs){const a=pts[i],b=pts[j],c=pts[k],ab=[(a[0]+b[0])/2,(a[1]+b[1])/2],bc=[(b[0]+c[0])/2,(b[1]+c[1])/2],ca=[(c[0]+a[0])/2,(c[1]+a[1])/2],q=vv.length;
-  vv.push(...[a,b,c,ab,bc,ca].map(p=>surface(p[0],p[1],lift)));ff.push([q,q+3,q+5],[q+3,q+1,q+4],[q+5,q+4,q+2],[q+3,q+4,q+5]);}
+  vv.push(...[a,b,c,ab,bc,ca].map(p=>facialSurface(p[0],p[1],lift)));ff.push([q,q+3,q+5],[q+3,q+1,q+4],[q+5,q+4,q+2],[q+3,q+4,q+5]);}
   const geo=patch(vv,ff);soften(geo,.6);accents.push([geo,col]);}
  function almond(x,y,w,h,col,lift){const pts=[[x,y]],fs=[];for(let j=0;j<8;j++){const a=j*Math.PI/4;pts.push([x+w*Math.cos(a),y+h*Math.sin(a)*(Math.sin(a)<0?.68:1)]);fs.push([0,j+1,(j+1)%8+1]);}mark(pts,fs,col,lift);}
  for(const k of [-1,1]){const x=k*.061;
@@ -1386,7 +1386,7 @@ function buildTitus(role='titus',appearance=null){
  if(app.hw===2){
   // The caping encloses the actual crown and curls. The inner crown reaches the scalp.
   const brim=.230,crown=Math.max(.34,maxY+.023),r=Math.max(.148,maxR+.012);
-  const hat=rings([[brim-.009,.225,.210,-.012],[brim,.232,.216,-.012],[brim+.023,r*1.07,r*.95,-.012],[crown-.038,r*.58,r*.55,-.012],[crown,.012,.012,-.012]],16);
+  const hat=rings([[brim-.009,.225,.210,-.012],[brim,.232,.216,-.012],[brim+.023,r*1.07,r*1.07,-.012],[Math.max(brim+.042,maxY+.003),r*.78,r*.78,-.012],[crown,.012,.012,-.012]],16);
   add(hat,head,(x,y,z)=>y<brim+.018?0x9b7b47:0xb49a60);const liner=rings([[brim-.010,r*.93,r*.86,-.012],[brim+.025,r*.94,r*.87,-.012]],16);add(liner,head,0x816437);g.userData.hatFit={brim,crown,maxY,maxR,r};
  }else{
   const y=.220,r=Math.max(.132,maxR+.003),q=new THREE.TorusGeometry(r,app.hw===1?.010:.015,5,24);q.rotateX(Math.PI/2);q.translate(0,y,-.012);add(q,head,app.hw===1?0x697841:0x963b30);
@@ -1396,7 +1396,7 @@ function buildTitus(role='titus',appearance=null){
  for(const [geo,c] of accents){geo.scale(profile.head,1,profile.head);add(geo,head,c);}sample.material.dispose();
  for(const k of [-1,1]){const ear=new THREE.IcosahedronGeometry(1,custom?1:0);ear.scale(custom?.019:.022,custom?.034:.039,.021);ear.translate(k*.148*profile.head,.115,-.012);add(ear,head,C.skin);}
  // Record topological seam evidence for automated QA. No separate hair cap exists.
- const headQA={rows,segments:hs,faces:tris.length,hairFaces:regions.filter(r=>r==='hair').length,faceMisses,sharedHairBoundary:hs,headMeshes:1,curlCount:curls.length,maxHairVolume:curls.length?Math.max(...curls.map(v=>v.relief)):0,rootedCurls:curls.filter(v=>v.rootDepth<0&&v.tipDepth<0).length,minRowGap:Math.min(...Array.from({length:rows-1},(_,j)=>Array.from({length:hs},(_,i)=>sv[(j+1)*hs+i][1]-sv[j*hs+i][1])).flat())};
+ const headQA={rows,segments:hs,faces:tris.length,faceSamples,hairFaces:regions.filter(r=>r==='hair').length,faceMisses,sharedHairBoundary:hs,headMeshes:1,curlCount:curls.length,maxHairVolume:curls.length?Math.max(...curls.map(v=>v.relief)):0,rootedCurls:curls.filter(v=>v.rootDepth<0&&v.tipDepth<0).length,minRowGap:Math.min(...Array.from({length:rows-1},(_,j)=>Array.from({length:hs},(_,i)=>sv[(j+1)*hs+i][1]-sv[j*hs+i][1])).flat())};
  // Continuous skin across elbow and knee joints via two-bone weights.
  for(let i=0;i<2;i++){const k=i?1:-1,a=arms[i],e=elbows[i],l=legs[i],n=knees[i],blend=(joint,y0,span)=>y=>[joint,Math.max(0,Math.min(1,(y0-y)/span+.5))];
   if(custom){const style=outfit.sleeve,covered=style==='long'?-.49:style==='none'||(style==='one'&&i===1)?.02:-.18;
@@ -1470,11 +1470,23 @@ function villagePeopleTick(dt){const mode=citizenPhase(T);for(const n of village
  if(n.activity==='social'){const other=villagePeople.find(p=>p!==n&&p.mode==='social'&&Math.hypot(p.x-n.x,p.z-n.z)<3.2);if(other){turn(other.x,other.z);if(n.id<other.id&&n.socialDay!==Math.floor(T/DAYLEN)){n.socialDay=Math.floor(T/DAYLEN);livingLog(n.name+' berbincang dengan '+other.name);}}}
  n.g.position.set(n.x,gY(n.x,n.z),n.z);n.g.rotation.x=0;n.g.visible=dist<65;if(n.g.visible){citizenPose(n,moving,n.activity,dt);if(n.activity==='sleep'){n.g.rotation.set(-Math.PI/2,0,0,'YXZ');n.g.position.y=n.home.y+.62;}}
  }livingEconomyTick(dt);}
-RCQA.creatorState=()=>({view:pvView,angle:pvRot,zoom:pvZoom,spin:pvSpin,frameHeight:pvC?pvC.top-pvC.bottom:0,w:pvW,h:pvH,appearance:{...av},saved:cz?{id:cz.id,version:cz.v,appearance:{...cz.av}}:null,options:WARDROBE.length,wardrobe:pvA?.userData.wardrobe});
+RCQA.creatorState=()=>({view:pvView,angle:pvRot,zoom:pvZoom,spin:pvSpin,frameHeight:pvC?pvC.top-pvC.bottom:0,w:pvW,h:pvH,appearance:{...av},saved:cz?{id:cz.id,version:cz.v,appearance:{...cz.av}}:null,options:WARDROBE.length,wardrobe:pvA?.userData.wardrobe,walking:pvWalk});
+RCQA.creatorGallery=()=>{if(!pvR||!pvA)throw Error('Creator stage not initialized');const old={a:pvA,angle:pvRot,w:pvW,h:pvH,view:pvView,zoom:pvZoom,walk:pvWalk,spin:pvSpin};const pages=[];
+ const tileW=216,tileH=300;
+ try{pvS.remove(old.a);pvWalk=false;pvSpin=false;pvW=tileW;pvH=tileH-24;pvR.setSize(pvW,pvH,false);
+ for(let g=0;g<2;g++)for(let page=0;page<3;page++){const c=document.createElement('canvas');c.width=tileW*3;c.height=tileH*4+32;const ctx=c.getContext('2d');ctx.fillStyle='#222823';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#e9d9b4';ctx.font='bold 15px sans-serif';ctx.fillText((g?'Wanita':'Pria')+' — '+(page+1)+'/3 · Depan / Samping / Belakang',12,22);
+ for(let row=0;row<4;row++){const ts=page*4+row,model=buildAvatar({...DEF,g,ts,hs:g?4:2,hc:1,tc:[1,0,2,6,1,2,4,0,4,3,2,5][ts],ac:0});pvA=model;pvS.add(model);try{creatorMotion(model,0,false);for(let col=0;col<3;col++){pvRot=col*Math.PI/2;pvFrame('body',1);pvDraw();ctx.drawImage(pvR.domElement,col*tileW,32+row*tileH,tileW,tileH-24);ctx.fillStyle='#e9d9b4';ctx.font='12px sans-serif';ctx.fillText(WARDROBE[ts].name,col*tileW+10,32+row*tileH+tileH-8);}}finally{pvS.remove(model);disposeAvatar(model);pvA=null;}}
+ pages.push({name:'creator-'+(g?'female':'male')+'-'+(page+1)+'.png',data:c.toDataURL('image/png').split(',')[1]});}
+ }finally{pvA=old.a;pvS.add(pvA);pvRot=old.angle;pvW=old.w;pvH=old.h;pvWalk=old.walk;pvSpin=old.spin;pvR.setSize(pvW,pvH,false);pvFrame(old.view,old.zoom);pvDirty=true;pvDraw();}
+ return pages;};
 RCQA.creatorTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,pass:!!f()})}catch(e){out.push({name,pass:false,error:String(e)})}};
  test('Creator face framing magnifies face at mobile aspect ratios',()=>[320/390,393/375,430/390,1.4].every(a=>{const f=creatorFrame('face',1,a),b=creatorFrame('body',1,a),o=creatorFrame('outfit',1,a);return b.h/f.h>3&&f.center===1.67&&o.h<b.h&&creatorFrame('face',1,a,1.5).h<f.h}));
  test('Creator preserves legacy outfits and validates new palette',()=>{for(let ts=0;ts<4;ts++){const a=sanitizeAvatar({ts,tc:7,sk:3});if(a.ts!==ts||a.tc!==7||a.sk!==3||a.ac!==DEF.ac)return false;}const a=sanitizeAvatar({ts:11,tc:11,ac:5}),bad=sanitizeAvatar({ts:12,tc:12,ac:6});return a.ts===11&&a.tc===11&&a.ac===5&&bad.ts===DEF.ts&&bad.tc===DEF.tc&&bad.ac===DEF.ac});
- test('Creator 24 distinct outfit geometries and normalized weights',()=>{const before=buildTitus.registry.length;for(let g=0;g<2;g++){const signatures=new Set();for(let ts=0;ts<WARDROBE.length;ts++){const a=buildAvatar({...DEF,g,ts,hs:2,hw:1,tc:9,ac:3});try{const r=a.userData.artisan,m=r.mesh.geometry,p=m.attributes.position.array,w=m.attributes.skinWeight;let signature=0;for(let i=0;i<p.length;i++){if(!Number.isFinite(p[i]))return false;signature+=(i%97+1)*p[i];}for(let i=0;i<w.count;i++)if(Math.abs(w.getX(i)+w.getY(i)+w.getZ(i)+w.getW(i)-1)>.0001)return false;if(p.length/9>6500||r.headQA.faceMisses||a.userData.wardrobe!==WARDROBE[ts].detail)return false;signatures.add(Math.round(signature*1000));}finally{disposeAvatar(a);}}if(signatures.size!==12)return false;}return buildTitus.registry.length===before;});return out;};
+ test('Creator 24 distinct outfit geometries and normalized weights',()=>{const before=buildTitus.registry.length;for(let g=0;g<2;g++){const signatures=new Set();for(let ts=0;ts<WARDROBE.length;ts++){const a=buildAvatar({...DEF,g,ts,hs:2,hw:1,tc:9,ac:3});try{const r=a.userData.artisan,m=r.mesh.geometry,p=m.attributes.position.array,w=m.attributes.skinWeight;let signature=0;for(let i=0;i<p.length;i++){if(!Number.isFinite(p[i]))return false;signature+=(i%97+1)*p[i];}for(let i=0;i<w.count;i++)if(Math.abs(w.getX(i)+w.getY(i)+w.getZ(i)+w.getW(i)-1)>.0001)return false;if(p.length/9>6500||r.headQA.faceMisses||a.userData.wardrobe!==WARDROBE[ts].detail)return false;signatures.add(Math.round(signature*1000));}finally{disposeAvatar(a);}}if(signatures.size!==12)return false;}return buildTitus.registry.length===before;});
+ test('Creator independent male and female anatomical anchors',()=>{const m=buildAvatar({...DEF,g:0}),f=buildAvatar({...DEF,g:1});try{const a=m.userData.fitQA,b=f.userData.fitQA;return a.shoulder>b.shoulder&&a.chest>b.chest&&a.waist>b.waist&&a.hip<b.hip&&a.thigh>b.thigh&&a.arm>b.arm&&a.neck<.09&&b.neck<.09&&b.hem<a.hem&&m.userData.artisan.arms[1].position.x>f.userData.artisan.arms[1].position.x&&m.userData.artisan.legs[1].position.x<f.userData.artisan.legs[1].position.x;}finally{disposeAvatar(m);disposeAvatar(f);}});
+ test('Creator all outfits independently fit surface, face and caping',()=>{for(let g=0;g<2;g++)for(let ts=0;ts<12;ts++){const m=buildAvatar({...DEF,g,ts,hs:2,hw:2,tc:9,ac:3});try{const a=m.userData.fitQA,h=m.userData.hatFit,r=m.userData.artisan;if(a.anchorMisses||a.anchorSamples<20||a.minClearance<.012||r.headQA.faceMisses||r.headQA.faceSamples<100||h.crown<=h.maxY||h.brim>=h.maxY||r.mesh.geometry.attributes.position.count/3>8000)return false;}finally{disposeAvatar(m);}}return true;});
+ test('Creator male/female walking uses individual stride, swing and bent knees',()=>{const m=buildAvatar({...DEF,g:0,ts:0}),f=buildAvatar({...DEF,g:1,ts:0}),d=buildAvatar({...DEF,g:1,ts:3});try{const a=m.userData.artisan,b=f.userData.artisan,c=d.userData.artisan,mp=creatorMotion(m,.81,true),fp=creatorMotion(f,.81,true),dp=creatorMotion(d,.81,true);return a.fit.stride>b.fit.stride&&a.fit.swing>b.fit.swing&&b.fit.sway>a.fit.sway&&Math.max(...mp.legs.map(l=>l.knee))>.5&&Math.max(...fp.legs.map(l=>l.knee))>.5&&Math.max(...dp.legs.map(l=>l.lift))<=.075&&c.longDress&&[...a.knees,...b.knees,...c.knees].every(x=>Number.isFinite(x.rotation.x));}finally{disposeAvatar(m);disposeAvatar(f);disposeAvatar(d);}});
+ return out;};
 RCQA.livingTest=()=>{const out=[],test=(name,f)=>{try{out.push({name,pass:!!f()})}catch(e){out.push({name,pass:false,error:String(e)})}};
  test('Living schedule covers four activities and repeats',()=>{const a=Array.from({length:360},(_,i)=>livingSchedule(i));return new Set(a).size===4&&a.every((p,i)=>p===livingSchedule(i+360))});
  test('Living migration clamps invalid storage',()=>{const s=livingNormalize({stock:{gandum:999,sayur:-2},rep:{titus:101},events:Array(25).fill({text:'x'})});return s.stock.gandum===40&&s.stock.sayur===0&&s.rep.titus===100&&s.events.length===12});

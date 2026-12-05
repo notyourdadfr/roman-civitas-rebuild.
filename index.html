@@ -152,6 +152,12 @@ body.rc-fishing-active #prompt,body.rc-fishing-active #act,body.rc-fishing-activ
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
+// Preserve the established public save namespace. Recover the short-lived public beta namespace only if the original slot is absent.
+function restorePublicSave(store){
+ const slots=[['rc_progress_v1','rc_public_progress_v1'],['rc_citizen_v1','rc_public_identity_v1'],['rc_q','rc_public_q']];
+ for(const [key,previous] of slots){try{if(store.getItem(key)!==null)continue;const value=store.getItem(previous);if(value===null)continue;if(key==='rc_q'){if(!['auto','hi','mid','lo'].includes(value))continue;}else{const parsed=JSON.parse(value);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))continue;}store.setItem(key,value);}catch(e){}}
+}
+try{restorePublicSave(localStorage)}catch(e){}
 const HX=-20,HZ=10;
 const districtArea=(x,z,pad=0)=>x>=-82-pad&&x<=-5+pad&&z>=94-pad&&z<=162+pad;
 const inForum=(x,z)=>x>=-57&&x<=-31&&z>=59&&z<=91;
@@ -672,7 +678,7 @@ const fixedBuildingFootprint=(x,z)=>(Math.abs(x-HX)<4.65&&z>HZ-3.15&&z<HZ+5.4)||
 let hiddenDecor=0;{const m=new THREE.Matrix4(),pos=new THREE.Vector3(),zero=new THREE.Vector3(0,0,0);for(const [a,b] of [[gr,null],[fw,fst]])for(let i=0;i<a.count;i++){a.getMatrixAt(i,m);pos.setFromMatrixPosition(m);if(!fixedBuildingFootprint(pos.x,pos.z))continue;m.scale(zero);a.setMatrixAt(i,m);if(b){b.getMatrixAt(i,m);m.scale(zero);b.setMatrixAt(i,m);}hiddenDecor++;}gr.instanceMatrix.needsUpdate=fw.instanceMatrix.needsUpdate=fst.instanceMatrix.needsUpdate=true;}
 // Kualitas grafis: otomatis (turun bertahap jika fps rendah) atau manual
 const QT={hi:{d:9,sh:1024,g:1,f:1,fog:240,pl:3},mid:{d:1,sh:512,g:.45,f:.45,fog:170,pl:2},lo:{d:.85,sh:0,g:.25,f:.25,fog:120,pl:1}},QORD=['hi','mid','lo'],GI=gr.count,FI=fw.count,TOUCH='ontouchstart' in window;
-let qSel='auto',qCur='hi',qLow=0,qStart=performance.now()+8000;try{qSel=localStorage.getItem('rc_public_q')||'auto'}catch(e){}
+let qSel='auto',qCur='hi',qLow=0,qStart=performance.now()+8000;try{qSel=localStorage.getItem('rc_q')||'auto'}catch(e){}
 if(!['auto','hi','mid','lo'].includes(qSel))qSel='auto';
 function applyQ(q){qCur=q;const c=QT[q];dpr=Math.min(devicePixelRatio||1,TOUCH?1.4:1.5,c.d);ren.setPixelRatio(dpr);rs();
   if(c.sh===0)sun.castShadow=false;else{sun.castShadow=true;if(sun.shadow.mapSize.x!==c.sh){sun.shadow.mapSize.set(c.sh,c.sh);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
@@ -681,7 +687,7 @@ function qAuto(f){if(qSel!=='auto'||performance.now()<qStart)return;if(f<48)qLow
   if(qLow>=4){const i=QORD.indexOf(qCur);if(i<QORD.length-1)applyQ(QORD[i+1]);qLow=0}}
 applyQ(qSel==='auto'?'hi':qSel);
 {const bs=document.querySelectorAll('#qsel button'),mark=()=>bs.forEach(b=>b.classList.toggle('on',b.dataset.q===qSel));mark();
- bs.forEach(b=>b.addEventListener('click',()=>{qSel=b.dataset.q;try{localStorage.setItem('rc_public_q',qSel)}catch(e){}applyQ(qSel==='auto'?'hi':qSel);mark()}))}
+ bs.forEach(b=>b.addEventListener('click',()=>{qSel=b.dataset.q;try{localStorage.setItem('rc_q',qSel)}catch(e){}applyQ(qSel==='auto'?'hi':qSel);mark()}))}
 // Interaksi
 const inv={air:0,gandum:0,sayur:0,kayu:0,sup:0,telur:0,susu:0,benihS:0,benihG:0,ikanK:0,ikanB:0,belut:0,umpan:0,garum:0,batu:0,papan:0,balok:0};
 // ===== Ekonomi awal (ANGKA UJI, belum final). Timer berbasis jam nyata, jadi tetap jalan saat offline =====
@@ -721,7 +727,7 @@ function orderMenu(){modal('Pesanan Forum','<p>Pesanan harian · serahkan seluru
 function sSell(it,q){if(!Object.hasOwnProperty.call(EC.price,it)||!Number.isInteger(q)||q<1)return 0;const stock=economyStock(it,false);q=Math.min(q,inv[it]|0,stock.q);if(!q)return 0;const quote=marketQuote(it,EC.price[it],q,false);inv[it]-=q;wal.d+=quote.total;stock.q-=q;tradeLog(it,q,quote.total,false,'Lucius');marketApply(it,quote);return quote.total}
 function sBuy(it,q){if(!Object.hasOwnProperty.call(EC.seed,it)||!Number.isInteger(q)||q<1)return false;const quote=marketQuote(it,EC.seed[it],q,true);const stock=economyStock(it,true);if(wal.d<quote.total||room(it)<q||stock.q<q)return false;wal.d-=quote.total;inv[it]+=q;stock.q-=q;tradeLog(it,q,quote.total,true,'Lucius');marketApply(it,quote);return true}
 const legacy={rod:false,stage:0,chronicle:[],contribution:0,storage:{},merchantStock:{},caught:0,boat:false};
-const work={nelayan:0,petani:0,kayu:0,bahan:0,buruh:0},JN={nelayan:'Nelayan',petani:'Petani',kayu:'Pencari kayu',bahan:'Pengumpul bahan',buruh:'Buruh'},JOB={'Panen gandum':'petani','Petik sayur':'petani','Ambil kayu':'kayu','Ambil air':'bahan','Ambil telur':'bahan','Beri makan ayam':'buruh','Beri makan kambing':'buruh'},PK='rc_public_progress_v1';
+const work={nelayan:0,petani:0,kayu:0,bahan:0,buruh:0},JN={nelayan:'Nelayan',petani:'Petani',kayu:'Pencari kayu',bahan:'Pengumpul bahan',buruh:'Buruh'},JOB={'Panen gandum':'petani','Petik sayur':'petani','Ambil kayu':'kayu','Ambil air':'bahan','Ambil telur':'bahan','Beri makan ayam':'buruh','Beri makan kambing':'buruh'},PK='rc_progress_v1';
 {let sv=null;try{sv=JSON.parse(localStorage.getItem(PK))}catch(e){}if(sv){for(const k in inv)if(Number.isFinite(sv.inv&&sv.inv[k]))inv[k]=sv.inv[k];for(const k in work)if(Number.isFinite(sv.work&&sv.work[k]))work[k]=sv.work[k];if(Number.isFinite(sv.wal))wal.d=sv.wal;loadEco(sv.eco);if(sv.legacy&&typeof sv.legacy==='object')Object.assign(legacy,sv.legacy);for(const k in CAP)inv[k]=Math.min(inv[k]|0,CAP[k])}}
 if(!legacy.playtestFishingKit){legacy.rod=true;inv.umpan=Math.max(inv.umpan,20);legacy.playtestFishingKit=true;saveP()}
 if(!legacy.qaStarter){legacy.qaStarter=true;wal.d+=2000;saveP()}
@@ -812,7 +818,7 @@ rb.addEventListener('click',()=>{runL=!runL;rb.classList.toggle('on',runL);navig
 mb.addEventListener('click',()=>{sid=lid=null;stick.active=stick.run=false;stick.x=stick.y=0;stk.style.display='none';runL=false;rb.classList.remove('on');try{document.exitPointerLock()}catch(e){}intro.style.display=''});
 const intro=document.getElementById('intro');
 // ===== Fondasi akses warga (lokal, tanpa database) =====
-const RCK='rc_public_identity_v1';
+const RCK='rc_citizen_v1';
 const SKN=['#f0c9a4','#e0ac84','#c78d62','#a86f46','#8a5733','#6a3f26'],HCOL=['#15110c','#3a2414','#6a4526','#a8762f','#b8b2a4','#8a3a2a'],TCOL=['#b86a3e','#c9b27a','#6f8a56','#7a8c9c','#8a3a3a','#3f5f8a','#e8e0d0','#5a3a7a','#546b64','#b99a67','#363d50','#a36e73'];
 const WARDROBE=[
  {name:'Tunika',desc:'Linen sederhana, lengan pendek, lipatan ringan.',hem:-.16,sleeve:'short',detail:'plain'},
